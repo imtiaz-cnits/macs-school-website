@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-heading: var(--font-hind-siliguri), var(--font-plus-jakarta), sans-serif;
+  --font-sans: var(--font-noto-bengali), var(--font-plus-jakarta), sans-serif;
+  --font-english: var(--font-plus-jakarta), sans-serif;
+}
+
+@theme {
+  /* Emerald Brand Palette */
+  --color-emerald-brand-50: #ecfdf5;
+  --color-emerald-brand-100: #d1fae5;
+  --color-emerald-brand-200: #a7f3d0;
+  --color-emerald-brand-500: #10b981;
+  --color-emerald-brand-600: #059669;
+  --color-emerald-brand-700: #047857;
+  --color-emerald-brand-800: #065f46;
+  --color-emerald-brand-900: #064e3b;
+  --color-emerald-brand-950: #033629;
+
+  /* Amber Brand Palette */
+  --color-amber-brand-50: #fffbeb;
+  --color-amber-brand-100: #fef3c7;
+  --color-amber-brand-300: #fcd34d;
+  --color-amber-brand-400: #fbbf24;
+  --color-amber-brand-500: #f59e0b;
+  --color-amber-brand-600: #d97706;
+  --color-amber-brand-700: #b45309;
+  --color-amber-brand-800: #92400e;
+  --color-amber-brand-900: #78350f;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px -5px rgba(6, 95, 70, 0.08);
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+
+  /* Lightweight Built-in Theme Animations */
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-fade-in: fadeIn 0.25s ease-out both;
+  --animate-scale-in: scaleIn 0.22s ease-out both;
+  --animate-slide-up: slideUp 0.28s ease-out both;
+  --animate-preloader-bar: preloaderBar 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-float-gentle: floatGentle 3s ease-in-out infinite;
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.96) translateY(6px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes preloaderBar {
+    0% {
+      transform: scaleX(0);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes floatGentle {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+}
