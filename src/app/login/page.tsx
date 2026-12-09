@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import { StudentLoginPageClient } from "@/components/sections/StudentLoginPageClient";
+
+export const metadata: Metadata = {
+  title: "শিক্ষার্থী লগইন | MACS School & College — ম্যাকস স্কুল এন্ড কলেজ",
+  description:
+    "ম্যাকস স্কুল এন্ড কলেজের শিক্ষার্থীদের জন্য নির্ধারিত স্টুডেন্ট পোর্টাল লগইন। প্রতিষ্ঠান প্রদত্ত ইউজার আইডি ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।",
+};
+
+export default function LoginPage() {
+  return <StudentLoginPageClient />;
+}

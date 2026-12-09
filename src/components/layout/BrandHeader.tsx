@@ -12,41 +12,41 @@ export function BrandHeader() {
   const { openAdmissionModal, language } = useSiteUI();
 
   return (
-    <div className="print:hidden relative h-[124px] sm:h-[185px] md:h-[215px] overflow-hidden border-b border-emerald-brand-200/80 bg-gradient-to-b from-amber-brand-50 via-emerald-brand-50/40 to-emerald-brand-100/40">
+    <div className="print:hidden relative h-[132px] sm:h-[190px] md:h-[215px] overflow-hidden border-b border-emerald-brand-200/80 bg-gradient-to-b from-amber-brand-50 via-emerald-brand-50/40 to-emerald-brand-100/40">
       {/* Full-Width Animated Rural Bangladeshi Landscape Background */}
-      <RuralHeaderScene />
+      <RuralHeaderScene language={language} />
 
       {/* Top-Aligned Frosted School Identity Card & Compact Action Buttons */}
       <Container className="relative z-10 pt-2 sm:pt-3 flex items-start justify-center md:justify-between gap-2.5">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 sm:gap-3 bg-white/75 sm:bg-white/85 backdrop-blur-xs border border-emerald-brand-200/80 shadow-sm hover:shadow-md rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 transition-all duration-200 group max-w-full sm:max-w-none"
+          className="w-full max-w-[395px] sm:w-auto sm:max-w-none inline-flex items-center justify-center sm:justify-start gap-3 sm:gap-3.5 bg-white/75 sm:bg-white/85 backdrop-blur-xs border border-emerald-brand-200/80 shadow-sm hover:shadow-md rounded-2xl px-3.5 py-2 sm:px-5 sm:py-2.5 transition-all duration-200 group"
         >
-          <BrandEmblem sizeClass="w-9 h-9 sm:w-12 sm:h-12" />
+          <BrandEmblem sizeClass="w-12 h-12 sm:w-14 sm:h-14 md:w-[60px] md:h-[60px]" />
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span
+              className={`block font-extrabold text-[19px] sm:text-2xl md:text-[26px] tracking-tight text-emerald-brand-900 group-hover:text-emerald-brand-700 transition-colors leading-tight truncate ${
+                language === "en" ? "font-english" : "font-heading"
+              }`}
+            >
+              {tText(SITE_INFO.name, language)}
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1">
               <span
-                className={`font-extrabold text-[14px] sm:text-lg md:text-xl tracking-tight text-emerald-brand-900 group-hover:text-emerald-brand-700 transition-colors leading-tight truncate ${
-                  language === "en" ? "font-english" : "font-heading"
+                className={`text-[11.5px] sm:text-[13px] font-medium text-slate-700 leading-tight truncate ${
+                  language === "en" ? "font-english-secondary" : "font-heading"
                 }`}
               >
-                {tText(SITE_INFO.name, language)}
+                {tText(SITE_INFO.location, language)}
               </span>
               <span
-                className={`inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-brand-100/90 border border-emerald-brand-200 text-emerald-brand-800 text-[9.5px] sm:text-[10.5px] font-bold leading-none shrink-0 ${
+                className={`inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-brand-100/90 border border-emerald-brand-200 text-emerald-brand-800 text-[10px] sm:text-[11px] font-bold leading-none shrink-0 ${
                   language === "en" ? "font-english" : "font-heading"
                 }`}
               >
                 {tText(SITE_INFO.establishedBadge, language)}
               </span>
             </div>
-            <p
-              className={`text-[10.5px] sm:text-xs font-medium text-slate-700 mt-0.5 leading-tight truncate ${
-                language === "en" ? "font-english-secondary" : "font-heading"
-              }`}
-            >
-              {tText(SITE_INFO.location, language)}
-            </p>
           </div>
         </Link>
 

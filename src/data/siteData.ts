@@ -75,6 +75,7 @@ export const UI_LABELS = {
     notices: { bn: "নোটিশ", en: "Notices" },
     login: { bn: "লগইন", en: "Login" },
     portalLogin: { bn: "পোর্টাল লগইন", en: "Portal Login" },
+    contact: { bn: "যোগাযোগ", en: "Contact" },
     download: { bn: "ডাউনলোড", en: "Download" },
     menu: { bn: "মেনু", en: "Menu" },
     onlineForm: { bn: "অনলাইন ফর্মফিলাপ", en: "Online Form Fill-up" },
@@ -86,22 +87,6 @@ export const UI_LABELS = {
     pillPrefix: {
       bn: "জালালপুর, পাবনা সদর • ইনস্টিটিউট কোড:",
       en: "Jalalpur, Pabna Sadar • Institute Code:",
-    },
-    titleStart: {
-      bn: "মানসম্মত শিক্ষা, নৈতিক মূল্যবোধ ও ",
-      en: "Quality Education, Moral Values & ",
-    },
-    titleHighlight: {
-      bn: "আধুনিক প্রযুক্তির",
-      en: "Modern Technology",
-    },
-    titleEnd: {
-      bn: " সমন্বয়ে গড়া প্রিয় বিদ্যাপীঠ",
-      en: " in One Trusted Institution",
-    },
-    description: {
-      bn: "শিক্ষার্থীদের মেধা বিকাশ, শৃঙ্খলাবোধ এবং সৃজনশীল নেতৃত্ব গঠনে পাবনা সদরের একটি বিশ্বস্ত ও আধুনিক শিক্ষাপ্রতিষ্ঠান।",
-      en: "is a trusted and modern educational institution in Pabna Sadar dedicated to nurturing talent, discipline, and creative leadership.",
     },
     viewResult: { bn: "ফলাফল দেখুন", en: "Check Results" },
     onlineAdmission: { bn: "অনলাইন ভর্তি", en: "Online Admission" },
@@ -133,7 +118,7 @@ export const UI_LABELS = {
     importantTab: { bn: "ইম্পর্ট্যান্ট", en: "Important" },
     holidayTab: { bn: "হলিডে", en: "Holiday" },
     examTab: { bn: "এক্সাম", en: "Exam" },
-    othersTab: { bn: "আদার্স", en: "Others" },
+    othersTab: { bn: "অন্যান্য", en: "Others" },
   },
   resultSearch: {
     badge: { bn: "রিয়েল-টাইম রেজাল্ট পোর্টাল", en: "Real-Time Result Portal" },
@@ -281,43 +266,61 @@ export const HERO_STATS: HeroStat[] = [
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "slide-auditorium",
-    badge: { bn: "ম্যাকস ক্যাম্পাস ও অডিটোরিয়াম", en: "MACS Campus & Auditorium" },
-    title: {
-      bn: "ম্যাকস অডিটোরিয়াম ও ক্যাম্পাস",
-      en: "MACS Auditorium & Campus",
+    id: "slide-campus",
+    slideNumber: { bn: "০১", en: "01" },
+    badge: { bn: "ম্যাকস স্কুল এন্ড কলেজ", en: "MACS School & College" },
+    slogan: {
+      bn: "শিক্ষার আলোয় বিকশিত করাই যার লক্ষ্য",
+      en: "Enlightening Minds Through the Light of Education",
     },
     subtitle: {
-      bn: "জালালপুর, পাবনা সদরে সুশৃঙ্খল প্রাত্যহিক সমাবেশ ও আধুনিক একাডেমিক পরিবেশ।",
-      en: "Disciplined daily assemblies and a modern learning environment in Jalalpur, Pabna Sadar.",
+      bn: "জালালপুর, পাবনা সদরে মানসম্মত শিক্ষা, সুশৃঙ্খল ক্যাম্পাস ও আধুনিক একাডেমিক পরিবেশ।",
+      en: "Quality education, disciplined campus life, and modern academics in Jalalpur, Pabna Sadar.",
     },
-    gradient: "from-emerald-brand-900 via-emerald-brand-800 to-teal-900",
-    accent: { bn: "ম্যাকস অডিটোরিয়াম", en: "MACS Auditorium" },
+    shortLabel: { bn: "শিক্ষার আলোয় বিকশিত", en: "Light of Education" },
+    imageAlt: {
+      bn: "ম্যাকস স্কুল এন্ড কলেজ ক্যাম্পাস ও শিক্ষার্থীবৃন্দ",
+      en: "MACS School & College campus courtyard and students",
+    },
+    imageKey: "hero-1",
   },
   {
-    id: "slide-olympiad",
-    badge: { bn: "বিজ্ঞান ও উদ্ভাবন", en: "Science & Innovation" },
-    title: {
-      bn: "৪১ সায়েন্স অলিম্পিয়াড প্রাইজ গিভিং সেরিমনি",
-      en: "41 Science Olympiad Prize Giving Ceremony",
+    id: "slide-smart-lab",
+    slideNumber: { bn: "০২", en: "02" },
+    badge: { bn: "স্মার্ট ক্লাসরুম ও আইসিটি ল্যাব", en: "Smart Classrooms & ICT Lab" },
+    slogan: {
+      bn: "জ্ঞান, শৃঙ্খলা ও প্রযুক্তিতে আগামীর নেতৃত্ব",
+      en: "Shaping Tomorrow's Leaders with Knowledge & Technology",
     },
     subtitle: {
-      bn: "৪১তম বিজ্ঞান অলিম্পিয়াডে বিজয়ী শিক্ষার্থীদের পুরস্কার বিতরণ ও সংবর্ধনা।",
-      en: "Awarding and honoring winners of the 41st Science Olympiad.",
+      bn: "মাল্টিমিডিয়া শ্রেণিকক্ষ, আধুনিক কম্পিউটার ও বিজ্ঞান ল্যাবে হাতে-কলমে পাঠদান।",
+      en: "Hands-on learning in multimedia classrooms and modern science & ICT laboratories.",
     },
-    gradient: "from-slate-900 via-emerald-brand-900 to-cyan-900",
-    accent: { bn: "সায়েন্স অলিম্পিয়াড", en: "Science Olympiad" },
+    shortLabel: { bn: "প্রযুক্তিনির্ভর শিক্ষা", en: "Smart & Digital Learning" },
+    imageAlt: {
+      bn: "ম্যাকস স্কুল এন্ড কলেজের আধুনিক স্মার্ট ক্লাসরুম ও আইসিটি ল্যাব",
+      en: "Modern smart classroom and ICT lab at MACS School & College",
+    },
+    imageKey: "hero-2",
   },
   {
-    id: "slide-ceremony",
-    badge: { bn: "বর্ষপূর্তি উদযাপন", en: "Anniversary Celebration" },
-    title: { bn: "১৯তম ইয়ার সেরিমনি", en: "19th Year Ceremony" },
-    subtitle: {
-      bn: "ম্যাকস স্কুল এন্ড কলেজের ১৯তম বর্ষপূর্তি উপলক্ষে আলোচনা সভা ও সাংস্কৃতিক অনুষ্ঠান।",
-      en: "Discussion seminar, alumni reunion, and cultural showcase marking 19 glorious years.",
+    id: "slide-merit",
+    slideNumber: { bn: "০৩", en: "03" },
+    badge: { bn: "ধারাবাহিক সাফল্য ও অর্জন", en: "Academic Pride & Excellence" },
+    slogan: {
+      bn: "নৈতিক মূল্যবোধ ও মেধা বিকাশে অনন্য বিদ্যাপীঠ",
+      en: "Nurturing Moral Values and Academic Excellence",
     },
-    gradient: "from-emerald-brand-950 via-emerald-brand-800 to-amber-brand-900",
-    accent: { bn: "১৯তম ইয়ার সেরিমনি", en: "19th Year Ceremony" },
+    subtitle: {
+      bn: "কৃতি শিক্ষার্থী সংবর্ধনা, শতভাগ পাসের ধারা ও সহশিক্ষাক্রমিক কার্যক্রমে অনন্য অবদান।",
+      en: "Celebrating meritorious students, outstanding board results, and holistic co-curricular growth.",
+    },
+    shortLabel: { bn: "মেধা ও নৈতিকতা", en: "Merit & Values" },
+    imageAlt: {
+      bn: "ম্যাকস স্কুল এন্ড কলেজের কৃতি শিক্ষার্থী সংবর্ধনা ও পুরস্কার বিতরণ",
+      en: "Merit student award ceremony at MACS School & College",
+    },
+    imageKey: "hero-3",
   },
 ];
 
@@ -477,7 +480,7 @@ export const NOTICES_DATA: NoticeItem[] = [
       en: "Notice for 19th Year Ceremony (Anniversary Celebration) & Cultural Program",
     },
     category: "others",
-    catLabel: { bn: "আদার্স", en: "Others" },
+    catLabel: { bn: "অন্যান্য", en: "Others" },
     date: { bn: "০১ ডিসেম্বর ২০২৫", en: "01 Dec 2025" },
     isoDate: "2025-12-01",
     issuedBy: { bn: "উদযাপন কমিটি, ম্যাকস স্কুল এন্ড কলেজ", en: "Celebration Committee, MACS School & College" },
@@ -566,7 +569,7 @@ export const NOTICES_DATA: NoticeItem[] = [
       en: "Guardians' Assembly & Monthly Student Progress Review Meeting",
     },
     category: "others",
-    catLabel: { bn: "আদার্স", en: "Others" },
+    catLabel: { bn: "অন্যান্য", en: "Others" },
     date: { bn: "০৪ নভেম্বর ২০২৫", en: "04 Nov 2025" },
     isoDate: "2025-11-04",
     issuedBy: { bn: "একাডেমিক সমন্বয়কারী", en: "Academic Coordinator" },
@@ -641,7 +644,7 @@ export const NOTICES_DATA: NoticeItem[] = [
       en: "Recruitment Notice for Assistant Teachers & Lab Assistants",
     },
     category: "others",
-    catLabel: { bn: "আদার্স", en: "Others" },
+    catLabel: { bn: "অন্যান্য", en: "Others" },
     date: { bn: "০৫ আগস্ট ২০২৫", en: "05 Aug 2025" },
     isoDate: "2025-08-05",
     issuedBy: { bn: "পরিচালনা পর্ষদ, ম্যাকস স্কুল এন্ড কলেজ", en: "Governing Body, MACS School & College" },
@@ -742,7 +745,7 @@ export const NOTICES_DATA: NoticeItem[] = [
       en: "Annual Science Fair & ICT Project Exhibition 2025",
     },
     category: "others",
-    catLabel: { bn: "আদার্স", en: "Others" },
+    catLabel: { bn: "অন্যান্য", en: "Others" },
     date: { bn: "২৪ এপ্রিল ২০২৫", en: "24 Apr 2025" },
     isoDate: "2025-04-24",
     issuedBy: { bn: "বিজ্ঞান ও আইসিটি ক্লাব", en: "Science & ICT Club" },
@@ -867,7 +870,7 @@ export const NOTICES_DATA: NoticeItem[] = [
       en: "Annual Sports Competition & Prize Distribution Ceremony 2025",
     },
     category: "others",
-    catLabel: { bn: "আদার্স", en: "Others" },
+    catLabel: { bn: "অন্যান্য", en: "Others" },
     date: { bn: "২৮ জানুয়ারি ২০২৫", en: "28 Jan 2025" },
     isoDate: "2025-01-28",
     issuedBy: { bn: "ক্রীড়া ও সহশিক্ষা কমিটি", en: "Sports & Co-Curricular Committee" },

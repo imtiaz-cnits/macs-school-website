@@ -23,7 +23,8 @@ export type NavMenuKey =
   | "results"
   | "links"
   | "notices"
-  | "login";
+  | "login"
+  | "contact";
 
 export interface SelectOption {
   value: string;
@@ -42,11 +43,14 @@ export interface TickerItem {
 
 export interface HeroSlide {
   id: string;
+  slideNumber: LocalizedText;
   badge: LocalizedText;
-  title: LocalizedText;
+  slogan: LocalizedText;
   subtitle: LocalizedText;
-  gradient: string;
-  accent: LocalizedText;
+  shortLabel: LocalizedText;
+  imageAlt: LocalizedText;
+  imageKey: "hero-1" | "hero-2" | "hero-3";
+  imageUrl?: string;
 }
 
 export interface HeroStat {

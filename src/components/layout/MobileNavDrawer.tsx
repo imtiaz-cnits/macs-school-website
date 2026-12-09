@@ -10,6 +10,7 @@ import {
   Home,
   LogIn,
   Megaphone,
+  PhoneCall,
   X,
 } from "lucide-react";
 import { BrandEmblem } from "./BrandEmblem";
@@ -39,7 +40,6 @@ export function MobileNavDrawer() {
     isMobileMenuOpen,
     closeMobileMenu,
     openAdmissionModal,
-    openLoginModal,
     openInfoModal,
     setActiveMessageTab,
     setActiveRecordTab,
@@ -551,11 +551,31 @@ export function MobileNavDrawer() {
             <span className="w-2 h-2 rounded-full bg-amber-brand-500" />
           </Link>
 
-          {/* 8. লগইন */}
-          <button
-            type="button"
-            onClick={openLoginModal}
-            className={`w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl border font-heading text-sm transition-colors cursor-pointer ${
+          {/* 8. যোগাযোগ / Contact */}
+          <Link
+            href="/contact"
+            onClick={() => {
+              selectNavKey("contact");
+              closeMobileMenu();
+            }}
+            className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl border font-heading text-sm transition-colors ${
+              activeNavKey === "contact"
+                ? "bg-emerald-brand-50 text-emerald-brand-900 font-bold border-emerald-brand-200/70"
+                : "bg-white hover:bg-emerald-brand-50 text-slate-800 font-semibold border-slate-200/80"
+            }`}
+          >
+            <PhoneCall className="w-4 h-4 text-emerald-brand-700" />
+            <span>{tText(UI_LABELS.nav.contact, language)}</span>
+          </Link>
+
+          {/* 9. লগইন / Student Login */}
+          <Link
+            href="/login"
+            onClick={() => {
+              selectNavKey("login");
+              closeMobileMenu();
+            }}
+            className={`w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl border font-heading text-sm transition-colors ${
               activeNavKey === "login"
                 ? "bg-emerald-brand-50 text-emerald-brand-900 font-bold border-emerald-brand-200/70"
                 : "bg-white hover:bg-emerald-brand-50 text-slate-800 font-semibold border-slate-200/80"
@@ -563,7 +583,7 @@ export function MobileNavDrawer() {
           >
             <LogIn className="w-4 h-4 text-emerald-brand-700" />
             <span>{tText(UI_LABELS.nav.portalLogin, language)}</span>
-          </button>
+          </Link>
         </nav>
 
         {/* Drawer Bottom Quick Actions */}

@@ -4,12 +4,12 @@ import Link from "next/link";
 import {
   Award,
   ChevronDown,
-  Download,
   FileSpreadsheet,
   Image as ImageIcon,
   Laptop,
   LogIn,
   Menu,
+  PhoneCall,
   UserCheck,
   Video,
 } from "lucide-react";
@@ -31,7 +31,6 @@ export function MainNavbar() {
     selectNavKey,
     openMobileMenu,
     openAdmissionModal,
-    openLoginModal,
     openInfoModal,
     setActiveMessageTab,
     setActiveRecordTab,
@@ -75,22 +74,31 @@ export function MainNavbar() {
           <div className="flex items-center gap-1.5 sm:gap-2">
             <LanguageSwitcher variant="navbar" />
             <Link
-              href="/#downloads-links-hub"
-              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-amber-brand-500 hover:bg-amber-brand-400 text-slate-950 font-heading font-bold text-[11px] sm:text-xs shadow-sm transition-colors"
+              href="/contact"
+              onClick={() => selectNavKey("contact")}
+              className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full font-heading font-bold text-[11px] sm:text-xs shadow-sm transition-colors ${
+                activeNavKey === "contact"
+                  ? "bg-amber-brand-300 text-slate-950 ring-2 ring-white/50"
+                  : "bg-amber-brand-500 hover:bg-amber-brand-400 text-slate-950"
+              }`}
             >
-              <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <PhoneCall className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               <span className="hidden xs:inline">
-                {tText(UI_LABELS.nav.download, language)}
+                {tText(UI_LABELS.nav.contact, language)}
               </span>
             </Link>
-            <button
-              type="button"
-              onClick={openLoginModal}
-              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-brand-950/70 hover:bg-emerald-brand-950 border border-white/20 text-emerald-100 font-heading font-semibold text-[11px] sm:text-xs transition-colors cursor-pointer"
+            <Link
+              href="/login"
+              onClick={() => selectNavKey("login")}
+              className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border font-heading font-semibold text-[11px] sm:text-xs transition-colors ${
+                activeNavKey === "login"
+                  ? "bg-amber-brand-500/25 border-amber-brand-400 text-amber-brand-300"
+                  : "bg-emerald-brand-950/70 hover:bg-emerald-brand-950 border-white/20 text-emerald-100"
+              }`}
             >
               <LogIn className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-brand-300" />
               <span>{tText(UI_LABELS.nav.login, language)}</span>
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -532,26 +540,31 @@ export function MainNavbar() {
 
           {/* 8. লগইন / Login */}
           <li className="border-r border-white/15">
-            <button
-              type="button"
-              onClick={openLoginModal}
-              className={`${navLinkClass("login")} cursor-pointer`}
+            <Link
+              href="/login"
+              onClick={() => selectNavKey("login")}
+              className={navLinkClass("login")}
             >
               <span>{tText(UI_LABELS.nav.login, language)}</span>
               <span className={navBarClass("login")} />
-            </button>
+            </Link>
           </li>
         </ul>
 
-        {/* Desktop Right-Aligned Modern Controls: Language Selector + Download */}
+        {/* Desktop Right-Aligned Modern Controls: Language Selector + Contact */}
         <div className="hidden lg:flex items-center gap-2 shrink-0">
           <LanguageSwitcher variant="navbar" />
           <Link
-            href="/#downloads-links-hub"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-brand-500 hover:bg-amber-brand-400 text-slate-950 font-heading font-bold text-xs xl:text-sm shadow-sm transition-colors"
+            href="/contact"
+            onClick={() => selectNavKey("contact")}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-heading font-bold text-xs xl:text-sm shadow-sm transition-all ${
+              activeNavKey === "contact"
+                ? "bg-amber-brand-300 text-slate-950 ring-2 ring-white/60"
+                : "bg-amber-brand-500 hover:bg-amber-brand-400 text-slate-950"
+            }`}
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>{tText(UI_LABELS.nav.download, language)}</span>
+            <PhoneCall className="w-3.5 h-3.5" />
+            <span>{tText(UI_LABELS.nav.contact, language)}</span>
           </Link>
         </div>
       </Container>

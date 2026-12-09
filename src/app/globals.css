@@ -86,6 +86,16 @@
   --animate-paper-plane: paperPlaneGlide 24s linear infinite;
   --animate-signal-ping: signalPing 2.8s ease-out infinite;
 
+  /* Footer Ambient Gradient Orb Animations */
+  --animate-footer-orb: footerOrbDrift 14s ease-in-out infinite;
+  --animate-footer-orb-alt: footerOrbDriftAlt 18s ease-in-out infinite;
+
+  /* Widescreen Hero Slider Animations (Ken Burns, Caption Reveal, Shimmer, Progress) */
+  --animate-ken-burns: kenBurnsSlow 7.5s ease-out forwards;
+  --animate-caption-reveal: slideCaptionReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-liquid-shimmer: liquidShimmer 0.85s ease-in-out;
+  --animate-hero-progress: heroProgress 6s linear forwards;
+
   @keyframes marquee {
     0% {
       transform: translateX(0%);
@@ -562,6 +572,66 @@
     100% {
       transform: scale(2.1);
       opacity: 0;
+    }
+  }
+
+  @keyframes footerOrbDrift {
+    0%,
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+      transform: translate(38px, -24px) scale(1.12);
+    }
+  }
+
+  @keyframes footerOrbDriftAlt {
+    0%,
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+      transform: translate(-36px, 22px) scale(1.1);
+    }
+  }
+
+  @keyframes kenBurnsSlow {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+    }
+  }
+
+  @keyframes slideCaptionReveal {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+      filter: blur(4px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes liquidShimmer {
+    0% {
+      transform: translateX(-140%) skewX(-20deg);
+    }
+    100% {
+      transform: translateX(260%) skewX(-20deg);
+    }
+  }
+
+  @keyframes heroProgress {
+    0% {
+      transform: scaleX(0);
+    }
+    100% {
+      transform: scaleX(1);
     }
   }
 }

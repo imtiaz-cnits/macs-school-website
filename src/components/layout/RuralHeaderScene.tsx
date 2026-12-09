@@ -1,11 +1,19 @@
-export function RuralHeaderScene() {
+import type { Language } from "@/types";
+
+interface RuralHeaderSceneProps {
+  language: Language;
+}
+
+export function RuralHeaderScene({ language }: RuralHeaderSceneProps) {
+  const isBn = language === "bn";
+
   return (
     <div
       className="absolute inset-0 pointer-events-none select-none overflow-hidden"
       aria-hidden="true"
     >
       <svg
-        className="w-full h-full object-cover"
+        className="relative left-1/2 -translate-x-[685px] w-[1121px] max-w-none h-full sm:static sm:left-auto sm:translate-x-0 sm:w-full object-cover"
         viewBox="-180 -22 1800 212"
         preserveAspectRatio="xMidYMax slice"
         xmlns="http://www.w3.org/2000/svg"
@@ -66,6 +74,22 @@ export function RuralHeaderScene() {
             <stop offset="0%" stopColor="#E5DAC7" />
             <stop offset="55%" stopColor="#D3C4AC" />
             <stop offset="100%" stopColor="#C0AE91" />
+          </linearGradient>
+
+          {/* Rustic Wooden Signboard Gradients */}
+          <linearGradient id="woodPostGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#6D3B1A" />
+            <stop offset="50%" stopColor="#9A5B2C" />
+            <stop offset="100%" stopColor="#5A2E12" />
+          </linearGradient>
+          <linearGradient id="woodPlankGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#B87A44" />
+            <stop offset="50%" stopColor="#9A5E2E" />
+            <stop offset="100%" stopColor="#7C461E" />
+          </linearGradient>
+          <linearGradient id="woodPlankBottomGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#A66B38" />
+            <stop offset="100%" stopColor="#743F1A" />
           </linearGradient>
         </defs>
 
@@ -374,7 +398,7 @@ export function RuralHeaderScene() {
         </g>
 
         {/* 7B. VILLAGE HOME ON FAR RIGHT ROADSIDE */}
-        <g transform="translate(1340, 108)">
+        <g transform="translate(1252, 108)">
           <rect x="14" y="5" width="5" height="11" fill="#78350F" />
           <circle
             cx="16.5"
@@ -422,8 +446,8 @@ export function RuralHeaderScene() {
           />
         </g>
 
-        {/* 8. RED-ROOFED SCHOOL BUILDING WITH WAVING BANGLADESH FLAG */}
-        <g transform="translate(1225, 108)">
+        {/* 8. RED-ROOFED SCHOOL BUILDING WITH WAVING BANGLADESH FLAG (Closer to Tree & Signboard) */}
+        <g transform="translate(1126, 108)">
           <line
             x1="12"
             y1="2"
@@ -660,8 +684,8 @@ export function RuralHeaderScene() {
           </g>
         </g>
 
-        {/* Tree #3 */}
-        <g transform="translate(980, 88)">
+        {/* Tree #3 (Right of Pond) */}
+        <g transform="translate(945, 88)">
           <path
             d="M25 68 Q30 63 31 43 L37 43 Q38 63 43 68 Z"
             fill="url(#treeTrunkGrad)"
@@ -694,6 +718,110 @@ export function RuralHeaderScene() {
             <circle cx="44" cy="21" r="10.5" fill="#4ADE80" opacity="0.65" />
             <circle cx="33" cy="10" r="9.5" fill="#86EFAC" opacity="0.45" />
           </g>
+        </g>
+
+        {/* 9B. RUSTIC DOUBLE-POST WOODEN SIGNBOARD BESIDE TREE #3 (Dynamic Bilingual School Name) */}
+        <g transform="translate(1018, 114)">
+          {/* Ground Shadows */}
+          <ellipse cx="17" cy="42.5" rx="6.5" ry="1.6" fill="#065F46" opacity="0.32" />
+          <ellipse cx="81" cy="42.5" rx="6.5" ry="1.6" fill="#065F46" opacity="0.32" />
+          {/* Two Sturdy Wooden Posts */}
+          <rect
+            x="14"
+            y="1"
+            width="6"
+            height="41"
+            rx="1.2"
+            fill="url(#woodPostGrad)"
+            stroke="#451A03"
+            strokeWidth="0.7"
+          />
+          <rect
+            x="78"
+            y="1"
+            width="6"
+            height="41"
+            rx="1.2"
+            fill="url(#woodPostGrad)"
+            stroke="#451A03"
+            strokeWidth="0.7"
+          />
+          {/* Upper Weathered Jagged Wooden Plank */}
+          <path
+            d="M3 4 L95 4 L92 7 L98 10 L94 14 L98 18 L93 21 L96 24 L4 24 L1 20 L5 16 L0 12 L4 8 Z"
+            fill="url(#woodPlankGrad)"
+            stroke="#451A03"
+            strokeWidth="0.85"
+            strokeLinejoin="round"
+          />
+          {/* Subtle Wood Grain Lines */}
+          <path
+            d="M8 8 Q32 6.5 64 8.5 T91 7.8 M9 20.5 Q42 22 72 19.5 T90 21"
+            fill="none"
+            stroke="#5A2E12"
+            strokeWidth="0.55"
+            opacity="0.45"
+          />
+          {/* Nail Heads */}
+          <circle cx="17" cy="8.5" r="0.9" fill="#3B1A08" />
+          <circle cx="81" cy="8.5" r="0.9" fill="#3B1A08" />
+          <circle cx="17" cy="20" r="0.9" fill="#3B1A08" />
+          <circle cx="81" cy="20" r="0.9" fill="#3B1A08" />
+
+          {/* Carved / Painted Dynamic School Name on Upper Plank */}
+          <text
+            x="49"
+            y="16.8"
+            textAnchor="middle"
+            fill="#3B1A08"
+            fontSize={isBn ? "7.7" : "6.8"}
+            fontWeight="800"
+            className={isBn ? "font-heading" : "font-english"}
+          >
+            {isBn ? "ম্যাকস স্কুল এন্ড কলেজ" : "MACS School & College"}
+          </text>
+          <text
+            x="48.5"
+            y="16.3"
+            textAnchor="middle"
+            fill="#FFFBEB"
+            fontSize={isBn ? "7.7" : "6.8"}
+            fontWeight="800"
+            className={isBn ? "font-heading" : "font-english"}
+          >
+            {isBn ? "ম্যাকস স্কুল এন্ড কলেজ" : "MACS School & College"}
+          </text>
+
+          {/* Lower Slender Rustic Wooden Plank */}
+          <path
+            d="M6 27 L91 27 L96 31.5 L90 36 L5 36 L8 31.5 Z"
+            fill="url(#woodPlankBottomGrad)"
+            stroke="#451A03"
+            strokeWidth="0.75"
+            strokeLinejoin="round"
+          />
+          <circle cx="17" cy="31.5" r="0.8" fill="#3B1A08" />
+          <circle cx="81" cy="31.5" r="0.8" fill="#3B1A08" />
+          <text
+            x="49"
+            y="33.8"
+            textAnchor="middle"
+            fill="#FEF3C7"
+            fontSize="5.4"
+            fontWeight="700"
+            className={isBn ? "font-heading" : "font-english"}
+          >
+            {isBn ? "জালালপুর, পাবনা • স্থাপিত ২০০৭" : "Jalalpur, Pabna • Est. 2007"}
+          </text>
+
+          {/* Tiny Grass Tufts at Post Bases */}
+          <path
+            d="M12 42 Q14 38 16 42 M18 42 Q20 39 22 42 M76 42 Q78 38 80 42 M82 42 Q84 39 86 42"
+            stroke="#15803D"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            fill="none"
+          />
         </g>
 
         {/* Extra Edge Foliage for Wide Screens */}

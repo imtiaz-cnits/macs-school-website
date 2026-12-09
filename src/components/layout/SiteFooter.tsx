@@ -15,10 +15,45 @@ export function SiteFooter() {
   return (
     <footer
       id="footer-contact"
-      className="print:hidden scroll-mt-[114px] sm:scroll-mt-[110px] bg-slate-950 text-slate-300 pt-8 pb-6 sm:pt-14 sm:pb-8 border-t border-slate-800"
+      className="print:hidden relative overflow-hidden scroll-mt-[114px] sm:scroll-mt-[110px] bg-slate-950 text-slate-300 pt-8 pb-6 sm:pt-14 sm:pb-8 border-t border-emerald-brand-900/60"
     >
-      <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-7 sm:pb-10 border-b border-slate-800">
+      {/* Animated Ambient Gradient Glow Orbs & Subtle Grid Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+      >
+        {/* Left Drifting Emerald-Indigo Luminous Glow */}
+        <div className="absolute -top-28 -left-24 w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] rounded-full bg-gradient-to-br from-emerald-brand-700/35 via-emerald-brand-500/20 to-transparent blur-3xl animate-footer-orb" />
+        {/* Right Drifting Teal-Emerald Luminous Glow */}
+        <div className="absolute top-12 -right-24 w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] rounded-full bg-gradient-to-tl from-teal-500/30 via-emerald-brand-600/20 to-transparent blur-3xl animate-footer-orb-alt" />
+        {/* Soft Center Warm Amber Accent Shimmer */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[340px] h-[220px] sm:w-[560px] sm:h-[260px] rounded-full bg-gradient-to-t from-amber-brand-500/15 via-emerald-brand-600/10 to-transparent blur-3xl animate-footer-orb [animation-delay:-6s]" />
+        {/* Ultra-Faint Architectural Grid Lines */}
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[0.045]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <pattern
+              id="footerGridPattern"
+              width="56"
+              height="56"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M 56 0 L 0 0 0 56"
+                fill="none"
+                stroke="#A7F3D0"
+                strokeWidth="1"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#footerGridPattern)" />
+        </svg>
+      </div>
+
+      <Container className="relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-7 sm:pb-10 border-b border-white/10">
           {/* Col 1: Campus Address & Live Google Map Embed */}
           <div className="space-y-3">
             <h4 className="font-heading text-white font-bold text-base">
@@ -157,8 +192,23 @@ export function SiteFooter() {
           </div>
         </div>
 
+        {/* Giant Bilingual School Name Watermark with Smooth Bottom Fade Overlay */}
+        <div
+          aria-hidden="true"
+          className="relative pt-6 pb-1 sm:pt-10 sm:pb-2 overflow-hidden select-none text-center"
+        >
+          <p
+            className={`font-extrabold tracking-tight leading-[1.06] bg-gradient-to-b from-white via-emerald-100/85 to-slate-950/15 bg-clip-text text-transparent whitespace-nowrap text-[clamp(1.75rem,6.6vw,6rem)] ${
+              language === "en" ? "font-english" : "font-heading"
+            }`}
+          >
+            {tText(SITE_INFO.name, language)}
+          </p>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent" />
+        </div>
+
         {/* Bottom Copyright (Dynamic Year) & Highlighted Developer Credit */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs text-slate-400 text-center sm:text-left">
+        <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs text-slate-400 text-center sm:text-left">
           <p className="font-english text-center sm:text-left">
             Copyright © {currentYear} MACS School &amp; College. All Rights
             Reserved

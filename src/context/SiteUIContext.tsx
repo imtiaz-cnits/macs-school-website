@@ -204,11 +204,15 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
-  const activeNavKey: NavMenuKey = isLoginOpen
+  const activeNavKey: NavMenuKey = pathname.startsWith("/login")
     ? "login"
-    : pathname.startsWith("/notices")
-      ? "notices"
-      : homeActiveNav;
+    : pathname.startsWith("/contact")
+      ? "contact"
+      : pathname.startsWith("/notices")
+        ? "notices"
+        : isLoginOpen
+          ? "login"
+          : homeActiveNav;
 
   const setLanguage = useCallback((nextLang: Language) => {
     setIsLangTransitioning(true);
