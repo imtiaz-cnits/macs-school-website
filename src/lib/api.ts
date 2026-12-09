@@ -55,7 +55,7 @@ export function triggerResourceDownload(params: {
   }
 
   const content = [
-    "MACS SCHOOL AND COLLEGE",
+    "MACS SCHOOL & COLLEGE",
     "Jalalpur, Pabna Sadar, Pabna | Institute Code: T374I1S1000",
     "================================================================",
     `Category : ${params.categoryLabel}`,

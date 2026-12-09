@@ -5,9 +5,11 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import type {
   DownloadCategory,
   GalleryCategory,
@@ -15,6 +17,7 @@ import type {
   Language,
   MarksheetViewData,
   MessageTabKey,
+  NavMenuKey,
   RecordTabKey,
   ResultCategoryKey,
 } from "@/types";
@@ -23,6 +26,10 @@ interface SiteUIContextValue {
   language: Language;
   setLanguage: (lang: Language) => void;
   isLangTransitioning: boolean;
+
+  activeNavKey: NavMenuKey;
+  selectNavKey: (key: NavMenuKey) => void;
+  registerNavSection: (sectionId: string, navKey: NavMenuKey, el: HTMLElement | null) => void;
 
   isMobileMenuOpen: boolean;
   openMobileMenu: () => void;
@@ -71,9 +78,17 @@ const SiteUIContext = createContext<SiteUIContextValue | null>(null);
 const LANG_STORAGE_KEY = "macs_site_language";
 
 export function SiteUIProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
   // Always defaults to Bangla ("bn") on first visit
   const [language, setLanguageState] = useState<Language>("bn");
   const [isLangTransitioning, setIsLangTransitioning] = useState(false);
+
+  const [homeActiveNav, setHomeActiveNav] = useState<NavMenuKey>("home");
+  const sectionsMapRef = useRef<Map<string, { el: HTMLElement; navKey: NavMenuKey }>>(
+    new Map(),
+  );
+  const manualNavLockUntilRef = useRef<number>(0);
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAdmissionOpen, setIsAdmissionOpen] = useState(false);
@@ -115,6 +130,85 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
       }
     }
   }, []);
+
+  const registerNavSection = useCallback(
+    (sectionId: string, navKey: NavMenuKey, el: HTMLElement | null) => {
+      if (el) {
+        sectionsMapRef.current.set(sectionId, { el, navKey });
+      } else {
+        sectionsMapRef.current.delete(sectionId);
+      }
+    },
+    [],
+  );
+
+  const selectNavKey = useCallback((key: NavMenuKey) => {
+    manualNavLockUntilRef.current = Date.now() + 850;
+    setHomeActiveNav(key);
+  }, []);
+
+  // ScrollSpy on Homepage ("/") to highlight active menu item as sections scroll into view
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    let rafId = 0;
+
+    const detectActiveSection = () => {
+      rafId = 0;
+      if (Date.now() < manualNavLockUntilRef.current) return;
+
+      const scrollY = window.scrollY;
+      if (scrollY < 160) {
+        setHomeActiveNav((prev) => (prev === "home" ? prev : "home"));
+        return;
+      }
+
+      const activationOffset = 175;
+      const entries = Array.from(sectionsMapRef.current.values())
+        .map(({ el, navKey }) => ({
+          navKey,
+          top: el.getBoundingClientRect().top,
+        }))
+        .sort((a, b) => a.top - b.top);
+
+      let detected: NavMenuKey = "home";
+      for (const entry of entries) {
+        if (entry.top <= activationOffset) {
+          detected = entry.navKey;
+        }
+      }
+
+      // If near the very bottom of the page, activate the last registered section ("links")
+      const docHeight = document.documentElement.scrollHeight;
+      if (window.innerHeight + scrollY >= docHeight - 40 && entries.length > 0) {
+        detected = entries[entries.length - 1].navKey;
+      }
+
+      setHomeActiveNav((prev) => (prev === detected ? prev : detected));
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(detectActiveSection);
+      }
+    };
+
+    rafId = requestAnimationFrame(detectActiveSection);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [pathname]);
+
+  const activeNavKey: NavMenuKey = isLoginOpen
+    ? "login"
+    : pathname.startsWith("/notices")
+      ? "notices"
+      : homeActiveNav;
 
   const setLanguage = useCallback((nextLang: Language) => {
     setIsLangTransitioning(true);
@@ -179,6 +273,9 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
         language,
         setLanguage,
         isLangTransitioning,
+        activeNavKey,
+        selectNavKey,
+        registerNavSection,
         isMobileMenuOpen,
         openMobileMenu,
         closeMobileMenu,

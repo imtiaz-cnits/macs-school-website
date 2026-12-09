@@ -61,7 +61,7 @@ export function Modal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className={`fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-fade-in ${
+      className={`fixed inset-0 z-[70] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-fade-in ${
         printable
           ? "print:static print:inset-auto print:z-auto print:bg-white print:backdrop-blur-none print:p-0 print:block print:overflow-visible"
           : "print:hidden"

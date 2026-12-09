@@ -27,14 +27,14 @@ export function tText(text: LocalizedText, lang: Language): string {
 export const SITE_INFO = {
   name: {
     bn: "ম্যাকস স্কুল এন্ড কলেজ",
-    en: "MACS School And College",
+    en: "MACS School & College",
   },
   shortName: {
     bn: "ম্যাকস স্কুল এন্ড কলেজ",
     en: "MACS School & College",
   },
   establishedBadge: {
-    bn: "ইএসটি. ২০০৭",
+    bn: "স্থাপিত ২০০৭",
     en: "Est. 2007",
   },
   establishedYear: {
@@ -69,18 +69,17 @@ export const UI_LABELS = {
     home: { bn: "সূচনা", en: "Home" },
     activities: { bn: "কার্যাবলী", en: "Activities" },
     info: { bn: "তথ্যাবলি", en: "Information" },
-    gallery: { bn: "দৃশ্যাবলী", en: "Gallery" },
+    gallery: { bn: "গ্যালারী", en: "Gallery" },
     results: { bn: "ফলাফল", en: "Results" },
     links: { bn: "লিংক সমূহ", en: "Links" },
     notices: { bn: "নোটিশ", en: "Notices" },
     login: { bn: "লগইন", en: "Login" },
     portalLogin: { bn: "পোর্টাল লগইন", en: "Portal Login" },
     download: { bn: "ডাউনলোড", en: "Download" },
-    mobileApp: { bn: "মোবাইল অ্যাপ", en: "Mobile App" },
     menu: { bn: "মেনু", en: "Menu" },
     onlineForm: { bn: "অনলাইন ফর্মফিলাপ", en: "Online Form Fill-up" },
     formDownload: { bn: "ফর্ম ডাউনলোড", en: "Download Form" },
-    admissionGoingOn: { bn: "এডমিশন গোয়িং অন", en: "Admission Going On" },
+    admissionGoingOn: { bn: "ভর্তি চলছে", en: "Admission Going On" },
     latestUpdate: { bn: "সর্বশেষ আপডেট", en: "Latest Updates" },
   },
   hero: {
@@ -229,7 +228,7 @@ export const TICKER_ITEMS: TickerItem[] = [
     id: "ticker-1",
     date: { bn: "০২ ডিসেম্বর ২০২৫", en: "02 Dec 2025" },
     text: {
-      bn: "এডমিশন গোয়িং অন — নতুন শিক্ষাবর্ষে অনলাইন ভর্তি আবেদন চলছে",
+      bn: "ভর্তি চলছে — নতুন শিক্ষাবর্ষে অনলাইন ভর্তি আবেদন চলছে",
       en: "Admission Going On — Online admission application is now open",
     },
     badgeTone: "amber",
@@ -437,6 +436,7 @@ export const NEWS_EVENTS: NewsEventItem[] = [
 export const NOTICES_DATA: NoticeItem[] = [
   {
     id: 1,
+    memoNo: "MACS/ADM/2025/118",
     title: {
       bn: "নতুন শিক্ষাবর্ষে ভর্তি ও অনলাইন ফর্মফিলাপ সংক্রান্ত জরুরি বিজ্ঞপ্তি",
       en: "Urgent Notice Regarding New Session Admission & Online Form Fill-up",
@@ -444,52 +444,470 @@ export const NOTICES_DATA: NoticeItem[] = [
     category: "important",
     catLabel: { bn: "ইম্পর্ট্যান্ট", en: "Important" },
     date: { bn: "০২ ডিসেম্বর ২০২৫", en: "02 Dec 2025" },
+    isoDate: "2025-12-02",
+    issuedBy: { bn: "অধ্যক্ষ, ম্যাকস স্কুল এন্ড কলেজ", en: "Principal, MACS School & College" },
+    targetAudience: { bn: "ভর্তিচ্ছু শিক্ষার্থী ও অভিভাবক", en: "Prospective Students & Guardians" },
     summary: {
-      bn: 'ম্যাকস স্কুল এন্ড কলেজে নতুন শিক্ষাবর্ষে ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকগণ ওয়েবসাইটের "অনলাইন ফর্মফিলাপ" বাটন থেকে আবেদন সম্পন্ন করতে পারবেন।',
-      en: 'Admission for the new academic session has commenced at MACS School & College. Guardians may complete applications using the "Online Form Fill-up" button.',
+      bn: 'ম্যাকস স্কুল এন্ড কলেজে নতুন শিক্ষাবর্ষে প্রথম থেকে পঞ্চম শ্রেণিতে ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকগণ ওয়েবসাইটের "অনলাইন ফর্মফিলাপ" বাটন থেকে আবেদন সম্পন্ন করতে পারবেন।',
+      en: 'Admission for the new academic session (Class 1 to Class 5) has commenced at MACS School & College. Guardians may complete applications via the "Online Form Fill-up" portal.',
     },
+    details: [
+      {
+        bn: "আবেদনের সাথে শিক্ষার্থীর জন্ম নিবন্ধন সনদ ও ২ কপি পাসপোর্ট সাইজ ছবি সংযুক্ত করতে হবে।",
+        en: "Attach the student's birth registration certificate and 2 passport-size photographs.",
+      },
+      {
+        bn: "অনলাইন আবেদন সফল হলে প্রাপ্ত ট্র্যাকিং আইডি সংরক্ষণ করে অফিস থেকে প্রবেশপত্র সংগ্রহ করতে হবে।",
+        en: "Keep the generated application tracking ID to collect the admission test admit card from the campus office.",
+      },
+      {
+        bn: "সরাসরি ভর্তি ফর্ম অফিস চলাকালীন (সকাল ৯টা – বিকাল ৪টা) ক্যাম্পাস ডেস্ক থেকেও সংগ্রহ করা যাবে।",
+        en: "Offline forms are also available at the campus office between 9:00 AM and 4:00 PM on working days.",
+      },
+    ],
+    isPinned: true,
+    isUrgent: true,
+    fileSize: "480 KB",
   },
   {
     id: 2,
+    memoNo: "MACS/EVT/2025/115",
     title: {
-      bn: "বার্ষিক পরীক্ষার ফলাফল প্রকাশ ও মার্কশিট বিতরণ সংক্রান্ত নোটিশ",
-      en: "Annual Examination Result Publication & Marksheet Distribution Notice",
-    },
-    category: "exam",
-    catLabel: { bn: "এক্সাম", en: "Exam" },
-    date: { bn: "০১ ডিসেম্বর ২০২৫", en: "01 Dec 2025" },
-    summary: {
-      bn: "প্রতিষ্ঠানের বার্ষিক পরীক্ষার ফলাফল প্রকাশিত হয়েছে। শিক্ষার্থীরা রোল নম্বর দিয়ে অনলাইন থেকে একাডেমিক ট্রান্সক্রিপ্ট সংগ্রহ করতে পারবে।",
-      en: "Annual examination results are now published. Students can search and print their academic transcript online using their roll number.",
-    },
-  },
-  {
-    id: 3,
-    title: {
-      bn: "শীতকালীন অবকাশ ও জাতীয় দিবস উপলক্ষে শ্রেণি কার্যক্রম বন্ধ প্রসঙ্গে",
-      en: "Class Suspension Notice for Winter Vacation & National Observance",
-    },
-    category: "holiday",
-    catLabel: { bn: "হলিডে", en: "Holiday" },
-    date: { bn: "২৫ নভেম্বর ২০২৫", en: "25 Nov 2025" },
-    summary: {
-      bn: "শিক্ষা মন্ত্রণালয়ের ছুটির তালিকা অনুযায়ী নির্ধারিত তারিখে বিদ্যালয়ের নিয়মিত শ্রেণি কার্যক্রম বন্ধ থাকবে।",
-      en: "Regular classes will remain closed on the scheduled dates as per the Ministry of Education holiday calendar.",
-    },
-  },
-  {
-    id: 4,
-    title: {
-      bn: "১৯তম ইয়ার সেরিমনি ও মেরিট স্টুডেন্ট অ্যাওয়ার্ড সেরিমনিতে উপস্থিতি প্রসঙ্গে",
-      en: "Attendance Notice for 19th Year Ceremony & Merit Student Award Ceremony",
+      bn: "১৯তম ইয়ার সেরিমনি (বর্ষপূর্তি উদযাপন) ও সাংস্কৃতিক অনুষ্ঠান সংক্রান্ত বিজ্ঞপ্তি",
+      en: "Notice for 19th Year Ceremony (Anniversary Celebration) & Cultural Program",
     },
     category: "others",
     catLabel: { bn: "আদার্স", en: "Others" },
-    date: { bn: "১৪ আগস্ট ২০২৫", en: "14 Aug 2025" },
+    date: { bn: "০১ ডিসেম্বর ২০২৫", en: "01 Dec 2025" },
+    isoDate: "2025-12-01",
+    issuedBy: { bn: "উদযাপন কমিটি, ম্যাকস স্কুল এন্ড কলেজ", en: "Celebration Committee, MACS School & College" },
+    targetAudience: { bn: "সকল শিক্ষার্থী, শিক্ষক ও প্রাক্তন শিক্ষার্থী", en: "All Students, Faculty & Alumni" },
     summary: {
-      bn: "প্রতিষ্ঠানের ১৯তম বর্ষপূর্তি ও কৃতি শিক্ষার্থী সংবর্ধনা অনুষ্ঠানে সকল শিক্ষার্থীকে নির্ধারিত ইউনিফর্মে উপস্থিত থাকার জন্য নির্দেশ প্রদান করা হলো।",
-      en: "All students are instructed to attend the 19th Year Ceremony and Merit Student Award Ceremony in full institutional uniform.",
+      bn: "প্রতিষ্ঠানের গৌরবময় ১৯তম বর্ষপূর্তি উপলক্ষে ম্যাকস অডিটোরিয়ামে আলোচনা সভা, প্রাক্তন ও বর্তমান শিক্ষার্থীদের মিলনমেলা এবং সাংস্কৃতিক অনুষ্ঠান আয়োজন করা হয়েছে।",
+      en: "A grand seminar, alumni reunion, and cultural showcase will be held at the MACS Auditorium celebrating 19 years of educational excellence.",
     },
+    details: [
+      {
+        bn: "সকল শিক্ষার্থীকে নির্ধারিত স্কুল ইউনিফর্ম পরিধান করে সকাল ৯:০০ ঘটিকার মধ্যে অডিটোরিয়ামে উপস্থিত থাকতে হবে।",
+        en: "All students must arrive at the auditorium by 9:00 AM in full institutional uniform.",
+      },
+      {
+        bn: "সাংস্কৃতিক অনুষ্ঠানে অংশগ্রহণকারী শিক্ষার্থীদের পূর্বেই শ্রেণি শিক্ষকের নিকট নাম নিবন্ধন করতে হবে।",
+        en: "Cultural performers must register their names in advance with their respective class teachers.",
+      },
+    ],
+    isPinned: true,
+    fileSize: "360 KB",
+  },
+  {
+    id: 3,
+    memoNo: "MACS/EXM/2025/110",
+    title: {
+      bn: "বার্ষিক পরীক্ষা ২০২৫-এর সময়সূচি, আসন বিন্যাস ও ফলাফল প্রকাশ সংক্রান্ত নোটিশ",
+      en: "Annual Examination 2025 Routine, Seat Plan & Result Publication Notice",
+    },
+    category: "exam",
+    catLabel: { bn: "এক্সাম", en: "Exam" },
+    date: { bn: "২৮ নভেম্বর ২০২৫", en: "28 Nov 2025" },
+    isoDate: "2025-11-28",
+    issuedBy: { bn: "পরীক্ষা নিয়ন্ত্রক সেল", en: "Examination Control Cell" },
+    targetAudience: { bn: "সকল শ্রেণির শিক্ষার্থী", en: "Students of All Classes" },
+    summary: {
+      bn: "সকল শ্রেণির বার্ষিক পরীক্ষার রুটিন ও ফলাফল প্রকাশ সংক্রান্ত নির্দেশনা জারি করা হয়েছে। শিক্ষার্থীরা রোল নম্বর দিয়ে অনলাইন থেকে একাডেমিক ট্রান্সক্রিপ্ট সংগ্রহ করতে পারবে।",
+      en: "Annual exam schedules and result guidelines have been published. Students can download their academic transcripts online using their roll number.",
+    },
+    details: [
+      {
+        bn: "পরীক্ষা শুরুর অন্তত ৩০ মিনিট পূর্বে প্রবেশপত্রসহ নির্ধারিত কক্ষে উপস্থিত থাকতে হবে।",
+        en: "Students must enter the examination hall at least 30 minutes before the exam starts with their admit card.",
+      },
+      {
+        bn: "ফলাফল প্রকাশের পর ওয়েবসাইটের ডায়নামিক ফলাফল পোর্টাল থেকে মার্কশিট প্রিন্ট করা যাবে।",
+        en: "Marksheets can be verified and printed via the Dynamic Result Portal immediately after publication.",
+      },
+    ],
+    isUrgent: true,
+    fileSize: "520 KB",
+  },
+  {
+    id: 4,
+    memoNo: "MACS/HLD/2025/104",
+    title: {
+      bn: "বিজয় দিবস ও শীতকালীন অবকাশ উপলক্ষে শ্রেণি কার্যক্রম বন্ধ প্রসঙ্গে",
+      en: "Class Suspension Notice for Victory Day & Winter Vacation",
+    },
+    category: "holiday",
+    catLabel: { bn: "হলিডে", en: "Holiday" },
+    date: { bn: "১৫ নভেম্বর ২০২৫", en: "15 Nov 2025" },
+    isoDate: "2025-11-15",
+    issuedBy: { bn: "প্রশাসনিক দপ্তর", en: "Administrative Office" },
+    targetAudience: { bn: "সকল শিক্ষার্থী, শিক্ষক ও কর্মচারী", en: "All Students, Teachers & Staff" },
+    summary: {
+      bn: "শিক্ষা মন্ত্রণালয়ের সরকারি ছুটির তালিকা অনুযায়ী নির্ধারিত তারিখে বিদ্যালয়ের নিয়মিত শ্রেণি কার্যক্রম বন্ধ থাকবে এবং প্রশাসনিক অফিস সীমিত পরিসরে খোলা থাকবে।",
+      en: "Regular classes will remain closed as per the Ministry of Education holiday calendar, while administrative desks will operate on limited office hours.",
+    },
+    details: [
+      {
+        bn: "মহান বিজয় দিবস উপলক্ষে সকাল ৮:৩০ মিনিটে জাতীয় পতাকা উত্তোলন ও দোয়া মাহফিল অনুষ্ঠিত হবে।",
+        en: "National flag hoisting and prayer assembly will take place at 8:30 AM on Victory Day.",
+      },
+      {
+        bn: "শীতকালীন ছুটি শেষে নির্ধারিত তারিখে যথারীতি শ্রেণি কার্যক্রম পুনরায় শুরু হবে।",
+        en: "Regular academic sessions will resume on the scheduled date immediately following winter recess.",
+      },
+    ],
+    fileSize: "290 KB",
+  },
+  {
+    id: 5,
+    memoNo: "MACS/GEN/2025/098",
+    title: {
+      bn: "অভিভাবক সমাবেশ ও শিক্ষার্থীদের মাসিক অগ্রগতি মূল্যায়ন সভা",
+      en: "Guardians' Assembly & Monthly Student Progress Review Meeting",
+    },
+    category: "others",
+    catLabel: { bn: "আদার্স", en: "Others" },
+    date: { bn: "০৪ নভেম্বর ২০২৫", en: "04 Nov 2025" },
+    isoDate: "2025-11-04",
+    issuedBy: { bn: "একাডেমিক সমন্বয়কারী", en: "Academic Coordinator" },
+    targetAudience: { bn: "সকল শ্রেণির অভিভাবকবৃন্দ", en: "All Guardians" },
+    summary: {
+      bn: "শিক্ষার্থীদের উপস্থিতি, পাঠ্যক্রমের অগ্রগতি ও আসন্ন পরীক্ষার প্রস্তুতি বিষয়ে মতবিনিময়ের জন্য সকল অভিভাবকদের ক্যাম্পাস অডিটোরিয়ামে উপস্থিত থাকার অনুরোধ করা হলো।",
+      en: "All guardians are cordially requested to attend the review meeting at the Campus Auditorium to discuss attendance, progress, and exam preparation.",
+    },
+    details: [
+      {
+        bn: "প্রতিটি শ্রেণির শ্রেণি শিক্ষকের নিকট থেকে শিক্ষার্থীর মাসিক প্রোগ্রেস রিপোর্ট সংগ্রহ করা যাবে।",
+        en: "Monthly progress reports will be distributed by respective class teachers during the session.",
+      },
+    ],
+    fileSize: "310 KB",
+  },
+  {
+    id: 6,
+    memoNo: "MACS/EXM/2025/091",
+    title: {
+      bn: "এসএসসি নির্বাচনী (Test) পরীক্ষার ফলাফল ও নম্বরপত্র বিতরণ প্রসঙ্গে",
+      en: "SSC Test Examination Result & Marksheet Distribution Notice",
+    },
+    category: "exam",
+    catLabel: { bn: "এক্সাম", en: "Exam" },
+    date: { bn: "২০ অক্টোবর ২০২৫", en: "20 Oct 2025" },
+    isoDate: "2025-10-20",
+    issuedBy: { bn: "পরীক্ষা নিয়ন্ত্রক সেল", en: "Examination Control Cell" },
+    targetAudience: { bn: "দশম শ্রেণি (এসএসসি পরীক্ষার্থী)", en: "Class 10 (SSC Candidates)" },
+    summary: {
+      bn: "এসএসসি পরীক্ষার্থীদের নির্বাচনী (Test) পরীক্ষার ফলাফল অনলাইন পোর্টালে প্রকাশ করা হয়েছে। উত্তীর্ণ শিক্ষার্থীদের বোর্ড ফর্মফিলাপের সময়সূচি অফিসে জানানো হবে।",
+      en: "SSC Test Examination results have been published online. Eligible candidates will receive board form fill-up schedules from the campus office.",
+    },
+    details: [
+      {
+        bn: "রোল নম্বর ব্যবহার করে অনলাইনে মার্কশিট যাচাই ও প্রিন্ট করা যাবে।",
+        en: "Candidates can check and print their transcript online using their roll number.",
+      },
+    ],
+    fileSize: "410 KB",
+  },
+  {
+    id: 7,
+    memoNo: "MACS/AWD/2025/079",
+    title: {
+      bn: "মেরিট স্টুডেন্ট অ্যাওয়ার্ড সেরিমনি — কৃতি শিক্ষার্থী সংবর্ধনা ও বৃত্তি প্রদান",
+      en: "Merit Student Award Ceremony — Scholarship & Honor Reception",
+    },
+    category: "important",
+    catLabel: { bn: "ইম্পর্ট্যান্ট", en: "Important" },
+    date: { bn: "১৪ আগস্ট ২০২৫", en: "14 Aug 2025" },
+    isoDate: "2025-08-14",
+    issuedBy: { bn: "অধ্যক্ষ, ম্যাকস স্কুল এন্ড কলেজ", en: "Principal, MACS School & College" },
+    targetAudience: { bn: "কৃতি শিক্ষার্থী ও অভিভাবক", en: "Merit Achievers & Guardians" },
+    summary: {
+      bn: "এসএসসি ও বার্ষিক পরীক্ষায় GPA-5.00 ও কৃতিত্বপূর্ণ ফলাফল অর্জনকারী মেধাবী শিক্ষার্থীদের মাঝে ক্রেস্ট, সনদপত্র ও মেধাবৃত্তি প্রদান করা হবে।",
+      en: "Crests, certificates, and merit scholarships will be awarded to GPA-5.00 holders and top academic performers across classes.",
+    },
+    details: [
+      {
+        bn: "মনোনীত শিক্ষার্থীদের তালিকা ক্যাম্পাস নোটিশ বোর্ড ও অফিস ডেস্কে সংরক্ষিত রয়েছে।",
+        en: "The list of honored students is posted on the campus notice board and administrative desk.",
+      },
+    ],
+    fileSize: "445 KB",
+  },
+  {
+    id: 8,
+    memoNo: "MACS/REC/2025/072",
+    title: {
+      bn: "শূন্য পদে বিষয়ভিত্তিক সহকারী শিক্ষক ও ল্যাব সহায়ক নিয়োগ বিজ্ঞপ্তি",
+      en: "Recruitment Notice for Assistant Teachers & Lab Assistants",
+    },
+    category: "others",
+    catLabel: { bn: "আদার্স", en: "Others" },
+    date: { bn: "০৫ আগস্ট ২০২৫", en: "05 Aug 2025" },
+    isoDate: "2025-08-05",
+    issuedBy: { bn: "পরিচালনা পর্ষদ, ম্যাকস স্কুল এন্ড কলেজ", en: "Governing Body, MACS School & College" },
+    targetAudience: { bn: "আগ্রহী চাকুরিপ্রার্থীগণ", en: "Eligible Applicants" },
+    summary: {
+      bn: "গণিত, ইংরেজি ও আইসিটি বিষয়ে দক্ষ সহকারী শিক্ষক এবং কম্পিউটার ল্যাব সহায়ক পদে যোগ্য প্রার্থীদের নিকট থেকে আবেদনপত্র আহ্বান করা হচ্ছে।",
+      en: "Applications are invited from qualified candidates for Assistant Teacher positions (Math, English, ICT) and Computer Lab Assistant.",
+    },
+    details: [
+      {
+        bn: "আগ্রহী প্রার্থীদের পূর্ণাঙ্গ জীবনবৃত্তান্ত ও শিক্ষাগত সনদের কপি macsinfo17@gmail.com ঠিকানায় অথবা সরাসরি অফিসে জমা দিতে হবে।",
+        en: "Send full CV and academic certificates to macsinfo17@gmail.com or submit directly to the Principal's office.",
+      },
+    ],
+    fileSize: "385 KB",
+  },
+  {
+    id: 9,
+    memoNo: "MACS/EXM/2025/068",
+    title: {
+      bn: "অর্ধ-বার্ষিক পরীক্ষা ২০২৫-এর সময়সূচি ও প্রবেশপত্র বিতরণ বিজ্ঞপ্তি",
+      en: "Half-Yearly Examination 2025 Routine & Admit Card Distribution",
+    },
+    category: "exam",
+    catLabel: { bn: "এক্সাম", en: "Exam" },
+    date: { bn: "১৮ জুলাই ২০২৫", en: "18 Jul 2025" },
+    isoDate: "2025-07-18",
+    issuedBy: { bn: "পরীক্ষা নিয়ন্ত্রক কমিটি", en: "Examination Control Committee" },
+    targetAudience: { bn: "প্রথম থেকে দ্বাদশ শ্রেণির শিক্ষার্থী", en: "Students of Class 1–12" },
+    summary: {
+      bn: "আগামী মাসের প্রথম সপ্তাহ থেকে অর্ধ-বার্ষিক পরীক্ষা শুরু হবে। সকল শিক্ষার্থীকে নির্ধারিত তারিখের মধ্যে প্রবেশপত্র সংগ্রহ করার নির্দেশ দেওয়া হলো।",
+      en: "Half-yearly examinations commence in the first week of next month. All students must collect admit cards before the deadline.",
+    },
+    details: [
+      {
+        bn: "পরীক্ষার হলরুমের আসন বিন্যাস পরীক্ষার ২ দিন আগে নোটিশ বোর্ডে টানানো হবে।",
+        en: "Exam hall seat plans will be displayed on the notice board 2 days prior.",
+      },
+    ],
+    fileSize: "310 KB",
+  },
+  {
+    id: 10,
+    memoNo: "MACS/HOL/2025/061",
+    title: {
+      bn: "পবিত্র ঈদ-উল-আযহা ও গ্রীষ্মকালীন অবকাশ সংক্রান্ত বিজ্ঞপ্তি",
+      en: "Holy Eid-ul-Adha & Summer Vacation Holiday Notice",
+    },
+    category: "holiday",
+    catLabel: { bn: "হলিডে", en: "Holiday" },
+    date: { bn: "০২ জুন ২০২৫", en: "02 Jun 2025" },
+    isoDate: "2025-06-02",
+    issuedBy: { bn: "অধ্যক্ষ, ম্যাকস স্কুল এন্ড কলেজ", en: "Principal, MACS School & College" },
+    targetAudience: { bn: "সকল শিক্ষার্থী, শিক্ষক ও কর্মচারী", en: "All Students, Teachers & Staff" },
+    summary: {
+      bn: "পবিত্র ঈদ-উল-আযহা ও গ্রীষ্মকালীন অবকাশ উপলক্ষে নির্ধারিত সময় পর্যন্ত বিদ্যালয়ের শ্রেণি কার্যক্রম বন্ধ থাকবে।",
+      en: "Regular classes will remain closed during the scheduled Eid-ul-Adha and summer vacation period.",
+    },
+    details: [
+      {
+        bn: "অবকাশ শেষে পূর্বনির্ধারিত ক্লাস রুটিন অনুযায়ী সকাল ৯:০০টায় পাঠদান শুরু হবে।",
+        en: "Classes resume at 9:00 AM following the regular routine after vacation.",
+      },
+    ],
+    fileSize: "240 KB",
+  },
+  {
+    id: 11,
+    memoNo: "MACS/IMP/2025/055",
+    title: {
+      bn: "শিক্ষার্থীদের নিয়মিত উপস্থিতি ও স্কুল ড্রেস পরিধান সংক্রান্ত জরুরি নির্দেশনা",
+      en: "Mandatory School Uniform & Regular Attendance Guidelines",
+    },
+    category: "important",
+    catLabel: { bn: "ইম্পর্ট্যান্ট", en: "Important" },
+    date: { bn: "১৮ মে ২০২৫", en: "18 May 2025" },
+    isoDate: "2025-05-18",
+    issuedBy: { bn: "শৃঙ্খলা ও তত্ত্বাবধান কমিটি", en: "Discipline & Supervision Committee" },
+    targetAudience: { bn: "সকল শিক্ষার্থী ও অভিভাবক", en: "All Students & Guardians" },
+    summary: {
+      bn: "প্রতিষ্ঠানের সকল শিক্ষার্থীকে নির্ধারিত ইউনিফর্ম ও আইডি কার্ড পরিধান করে সকাল ৮:৪৫ মিনিটের মধ্যে প্রাত্যহিক সমাবেশে উপস্থিত থাকতে হবে।",
+      en: "All students must wear proper institutional uniform with ID card and attend morning assembly by 8:45 AM.",
+    },
+    details: [
+      {
+        bn: "বিনা অনুমতিতে পরপর ৩ দিন অনুপস্থিত থাকলে অভিভাবকের লিখিত আবেদনপত্র জমা দিতে হবে।",
+        en: "A guardian application is required for more than 3 consecutive days of absence.",
+      },
+    ],
+    isUrgent: true,
+    fileSize: "275 KB",
+  },
+  {
+    id: 12,
+    memoNo: "MACS/EVT/2025/049",
+    title: {
+      bn: "বার্ষিক বিজ্ঞান মেলা ও আইসিটি প্রজেক্ট প্রদর্শনী ২০২৫",
+      en: "Annual Science Fair & ICT Project Exhibition 2025",
+    },
+    category: "others",
+    catLabel: { bn: "আদার্স", en: "Others" },
+    date: { bn: "২৪ এপ্রিল ২০২৫", en: "24 Apr 2025" },
+    isoDate: "2025-04-24",
+    issuedBy: { bn: "বিজ্ঞান ও আইসিটি ক্লাব", en: "Science & ICT Club" },
+    targetAudience: { bn: "ষষ্ঠ থেকে দ্বাদশ শ্রেণির শিক্ষার্থী", en: "Students of Class 6–12" },
+    summary: {
+      bn: "শিক্ষার্থীদের উদ্ভাবনী চিন্তা ও বিজ্ঞানমনস্কতা বিকাশে ক্যাম্পাস প্রাঙ্গণে বার্ষিক বিজ্ঞান ও আইসিটি প্রজেক্ট প্রদর্শনী অনুষ্ঠিত হবে।",
+      en: "Annual Science & ICT Project Exhibition will be hosted on campus to foster student innovation.",
+    },
+    details: [
+      {
+        bn: "আগ্রহী দলগুলোকে প্রজেক্টের নামসহ আইসিটি ল্যাবে নিবন্ধন সম্পন্ন করতে হবে।",
+        en: "Interested teams should register their project titles at the ICT Lab.",
+      },
+    ],
+    fileSize: "390 KB",
+  },
+  {
+    id: 13,
+    memoNo: "MACS/HOL/2025/042",
+    title: {
+      bn: "বাংলা নববর্ষ ১৪৩২ ও পহেলা বৈশাখ উদযাপন এবং সরকারি ছুটি",
+      en: "Pohela Boishakh 1432 Celebration & Public Holiday Notice",
+    },
+    category: "holiday",
+    catLabel: { bn: "হলিডে", en: "Holiday" },
+    date: { bn: "১২ এপ্রিল ২০২৫", en: "12 Apr 2025" },
+    isoDate: "2025-04-12",
+    issuedBy: { bn: "সাংস্কৃতিক উপ-কমিটি", en: "Cultural Sub-Committee" },
+    targetAudience: { bn: "সকল শিক্ষার্থী ও শিক্ষক", en: "All Students & Teachers" },
+    summary: {
+      bn: "বাংলা নববর্ষ উপলক্ষে ১৪ এপ্রিল শ্রেণি কার্যক্রম বন্ধ থাকবে এবং সকালে প্রতিষ্ঠানে সাংস্কৃতিক অনুষ্ঠান অনুষ্ঠিত হবে।",
+      en: "Regular classes remain closed on April 14 for Pohela Boishakh, with a morning cultural ceremony on campus.",
+    },
+    details: [
+      {
+        bn: "সকাল ৯:৩০টায় অডিটোরিয়ামে বর্ষবরণ সংগীত ও আবৃত্তি অনুষ্ঠান অনুষ্ঠিত হবে।",
+        en: "Morning cultural songs and recitations start at 9:30 AM in the auditorium.",
+      },
+    ],
+    fileSize: "230 KB",
+  },
+  {
+    id: 14,
+    memoNo: "MACS/HOL/2025/036",
+    title: {
+      bn: "মহান স্বাধীনতা ও জাতীয় দিবস ২৬ মার্চ উপলক্ষে কর্মসূচি ও ছুটি",
+      en: "Independence & National Day (26 March) Program & Holiday",
+    },
+    category: "holiday",
+    catLabel: { bn: "হলিডে", en: "Holiday" },
+    date: { bn: "২৪ মার্চ ২০২৫", en: "24 Mar 2025" },
+    isoDate: "2025-03-24",
+    issuedBy: { bn: "অধ্যক্ষ, ম্যাকস স্কুল এন্ড কলেজ", en: "Principal, MACS School & College" },
+    targetAudience: { bn: "সকল শিক্ষার্থী, শিক্ষক ও কর্মচারী", en: "All Students, Teachers & Staff" },
+    summary: {
+      bn: "মহান স্বাধীনতা ও জাতীয় দিবস যথাযোগ্য মর্যাদায় উদযাপন উপলক্ষে পতাকা উত্তোলন, রচনা প্রতিযোগিতা ও আলোচনা সভার আয়োজন করা হয়েছে।",
+      en: "Flag hoisting, essay competition, and discussion seminar organized to commemorate Independence & National Day.",
+    },
+    details: [
+      {
+        bn: "সকাল ৮:০০টায় জাতীয় পতাকা উত্তোলন ও মুক্তিযুদ্ধ বিষয়ক প্রামাণ্যচিত্র প্রদর্শিত হবে।",
+        en: "National flag hoisting begins at 8:00 AM followed by documentary screening.",
+      },
+    ],
+    fileSize: "265 KB",
+  },
+  {
+    id: 15,
+    memoNo: "MACS/EXM/2025/029",
+    title: {
+      bn: "প্রথম সাময়িক মূল্যায়ন পরীক্ষা ও শ্রেণি অভীক্ষা ২০২৫-এর নির্দেশিকা",
+      en: "First Term Evaluation & Class Test 2025 Guidelines",
+    },
+    category: "exam",
+    catLabel: { bn: "এক্সাম", en: "Exam" },
+    date: { bn: "০৯ মার্চ ২০২৫", en: "09 Mar 2025" },
+    isoDate: "2025-03-09",
+    issuedBy: { bn: "একাডেমিক শাখা, ম্যাকস স্কুল এন্ড কলেজ", en: "Academic Wing, MACS School & College" },
+    targetAudience: { bn: "প্রথম থেকে দশম শ্রেণির শিক্ষার্থী", en: "Students of Class 1–10" },
+    summary: {
+      bn: "প্রথম সাময়িক শ্রেণি অভীক্ষার সিলেবাস ও নম্বর বণ্টন ওয়েবসাইটের ডাউনলোড কর্নারে প্রকাশ করা হয়েছে।",
+      en: "First term class test syllabus and marks distribution have been published in the Download Corner.",
+    },
+    details: [
+      {
+        bn: "প্রত্যেক বিষয়ে ২০ নম্বরের শ্রেণি মূল্যায়ন পরীক্ষা শ্রেণিকক্ষে অনুষ্ঠিত হবে।",
+        en: "Each subject includes a 20-mark classroom evaluation test.",
+      },
+    ],
+    fileSize: "295 KB",
+  },
+  {
+    id: 16,
+    memoNo: "MACS/IMP/2025/021",
+    title: {
+      bn: "উপবৃত্তি ও মেধাবৃত্তি প্রাপ্ত শিক্ষার্থীদের তথ্য হালনাগাদ বিজ্ঞপ্তি",
+      en: "Information Update Notice for Stipend & Merit Scholarship Students",
+    },
+    category: "important",
+    catLabel: { bn: "ইম্পর্ট্যান্ট", en: "Important" },
+    date: { bn: "১৮ ফেব্রুয়ারি ২০২৫", en: "18 Feb 2025" },
+    isoDate: "2025-02-18",
+    issuedBy: { bn: "অফিস প্রশাসন, ম্যাকস স্কুল এন্ড কলেজ", en: "Administration Office, MACS School & College" },
+    targetAudience: { bn: "উপবৃত্তিপ্রাপ্ত শিক্ষার্থী ও অভিভাবক", en: "Stipend Recipients & Guardians" },
+    summary: {
+      bn: "সরকারি উপবৃত্তি ও প্রাতিষ্ঠানিক মেধাবৃত্তি তালিকাভুক্ত শিক্ষার্থীদের জন্ম নিবন্ধন ও অভিভাবকের মোবাইল ব্যাংকিং নম্বর যাচাই করে জমা দেওয়ার অনুরোধ করা হলো।",
+      en: "Scholarship recipients must verify and submit updated birth registration and guardian mobile banking details.",
+    },
+    details: [
+      {
+        bn: "আগামী ৭ কর্মদিবসের মধ্যে শ্রেণি শিক্ষকের নিকট ফরম পূরণ করে জমা দিতে হবে।",
+        en: "Submit completed verification forms to the class teacher within 7 working days.",
+      },
+    ],
+    fileSize: "340 KB",
+  },
+  {
+    id: 17,
+    memoNo: "MACS/EVT/2025/014",
+    title: {
+      bn: "বার্ষিক ক্রীড়া প্রতিযোগিতা ও পুরস্কার বিতরণী অনুষ্ঠান ২০২৫",
+      en: "Annual Sports Competition & Prize Distribution Ceremony 2025",
+    },
+    category: "others",
+    catLabel: { bn: "আদার্স", en: "Others" },
+    date: { bn: "২৮ জানুয়ারি ২০২৫", en: "28 Jan 2025" },
+    isoDate: "2025-01-28",
+    issuedBy: { bn: "ক্রীড়া ও সহশিক্ষা কমিটি", en: "Sports & Co-Curricular Committee" },
+    targetAudience: { bn: "সকল শিক্ষার্থী ও অভিভাবক", en: "All Students & Guardians" },
+    summary: {
+      bn: "প্রতিষ্ঠানের বার্ষিক ক্রীড়া প্রতিযোগিতা, কুচকাওয়াজ ও পুরস্কার বিতরণী অনুষ্ঠান বিদ্যালয়ের খেলার মাঠে অনুষ্ঠিত হবে।",
+      en: "Annual athletics competition, march-past, and prize distribution ceremony will be held on the campus ground.",
+    },
+    details: [
+      {
+        bn: "প্রতিযোগিতায় অংশগ্রহণে ইচ্ছুক শিক্ষার্থীদের নিজ নিজ শ্রেণি শিক্ষকের কাছে নাম নিবন্ধন করতে হবে।",
+        en: "Students interested in participating must register names with their class teacher.",
+      },
+    ],
+    fileSize: "410 KB",
+  },
+  {
+    id: 18,
+    memoNo: "MACS/IMP/2025/003",
+    title: {
+      bn: "নতুন শিক্ষাবর্ষের বই উৎসব, ক্লাস রুটিন ও সিলেবাস প্রকাশ বিজ্ঞপ্তি",
+      en: "New Academic Year Textbook Festival, Class Routine & Syllabus Notice",
+    },
+    category: "important",
+    catLabel: { bn: "ইম্পর্ট্যান্ট", en: "Important" },
+    date: { bn: "০১ জানুয়ারি ২০২৫", en: "01 Jan 2025" },
+    isoDate: "2025-01-01",
+    issuedBy: { bn: "অধ্যক্ষ, ম্যাকস স্কুল এন্ড কলেজ", en: "Principal, MACS School & College" },
+    targetAudience: { bn: "সকল শিক্ষার্থী ও অভিভাবক", en: "All Students & Guardians" },
+    summary: {
+      bn: "নতুন শিক্ষাবর্ষ উপলক্ষে সকল শ্রেণির বিনামূল্যে পাঠ্যবই বিতরণ, নতুন ক্লাস রুটিন ও বার্ষিক সিলেবাস প্রকাশ করা হয়েছে।",
+      en: "Free textbook distribution, updated class routines, and annual syllabi have been released for the new academic year.",
+    },
+    details: [
+      {
+        bn: "সকল শ্রেণির রুটিন ও সিলেবাস ওয়েবসাইটের ডাউনলোড কর্নার থেকে পিডিএফ আকারে সংগ্রহ করা যাবে।",
+        en: "Download class-wise routines and syllabi in PDF format from the website's Download Corner.",
+      },
+    ],
+    fileSize: "365 KB",
   },
 ];
 
@@ -773,8 +1191,8 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       en: "Message from the Digital Campus & ICT Cell",
     },
     quote: {
-      bn: "“আধুনিক তথ্যপ্রযুক্তির সর্বোচ্চ ব্যবহার নিশ্চিত করতে আমাদের প্রতিষ্ঠানে মাল্টিমিডিয়া ক্লাসরুম (এমএমসি), অনলাইন ভর্তি আবেদন, রিয়েল-টাইম ফলাফল প্রকাশ এবং মোবাইল অ্যাপের মাধ্যমে অভিভাবকদের সাথে সার্বক্ষণিক যোগাযোগ ব্যবস্থা চালু করা হয়েছে।”",
-      en: "“To maximize modern educational technology, our institution operates Multimedia Classrooms (MMC), online admission applications, real-time result publication, and instant guardian communication through our official mobile app.”",
+      bn: "“আধুনিক তথ্যপ্রযুক্তির সর্বোচ্চ ব্যবহার নিশ্চিত করতে আমাদের প্রতিষ্ঠানে মাল্টিমিডিয়া ক্লাসরুম (এমএমসি), অনলাইন ভর্তি আবেদন, রিয়েল-টাইম ফলাফল প্রকাশ এবং ডিজিটাল ওয়েব পোর্টালের মাধ্যমে অভিভাবকদের সাথে সার্বক্ষণিক যোগাযোগ ব্যবস্থা চালু করা হয়েছে।”",
+      en: "“To maximize modern educational technology, our institution operates Multimedia Classrooms (MMC), online admission applications, real-time result publication, and instant guardian communication through our official digital web portal.”",
     },
     signature: {
       bn: "— মোঃ মাহমুদুল হাসান, আইসিটি কো-অর্ডিনেটর, ম্যাকস স্কুল এন্ড কলেজ, জালালপুর, পাবনা।",
@@ -1437,14 +1855,3 @@ export const EXTERNAL_PORTAL_LINKS: ExternalPortalLink[] = [
     href: "http://results.nu.ac.bd/",
   },
 ];
-
-export const MOBILE_APP_INFO = {
-  title: {
-    bn: "ম্যাকস অফিশিয়াল মোবাইল অ্যাপ",
-    en: "MACS Official Mobile App",
-  },
-  description: {
-    bn: "অভিভাবক ও শিক্ষার্থীদের জন্য ম্যাকস স্কুল এন্ড কলেজের অ্যান্ড্রয়েড মোবাইল অ্যাপ রয়েছে। অ্যাপের মাধ্যমে প্রতিদিনের অ্যাটেনডেন্স, পরীক্ষার ফলাফল, নোটিশ ও বেতন সংক্রান্ত তথ্য তাৎক্ষণিক জানা যায়।",
-    en: "MACS School & College provides an official Android mobile app for guardians and students to track daily attendance, exam results, notices, and tuition fee updates instantly.",
-  },
-} as const;

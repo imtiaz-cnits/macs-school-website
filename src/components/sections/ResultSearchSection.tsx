@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SearchableSelect } from "@/components/ui/SearchableSelect";
+import { ResultSearchSceneBg } from "./ResultSearchSceneBg";
 import { useSiteUI } from "@/context/SiteUIContext";
 import {
   RESULTS_DB,
@@ -16,8 +17,13 @@ import {
 } from "@/data/siteData";
 
 export function ResultSearchSection() {
-  const { activeResultCat, setActiveResultCat, openMarksheetModal, language } =
-    useSiteUI();
+  const {
+    activeResultCat,
+    setActiveResultCat,
+    openMarksheetModal,
+    language,
+    registerNavSection,
+  } = useSiteUI();
 
   const classOptions = useMemo(
     () =>
@@ -61,12 +67,16 @@ export function ResultSearchSection() {
 
   return (
     <section
+      ref={(el) => registerNavSection("result-search", "results", el)}
       id="result-search-section"
-      className="scroll-mt-[120px] sm:scroll-mt-[166px] py-7 sm:py-12 bg-gradient-to-br from-emerald-brand-900 via-emerald-brand-700 to-emerald-brand-950 text-white"
+      className="relative overflow-hidden scroll-mt-[114px] sm:scroll-mt-[110px] py-8 sm:py-14 border-y border-emerald-brand-200/70 bg-gradient-to-br from-amber-brand-50 via-emerald-brand-50/70 to-sky-50"
     >
-      <Container>
+      {/* Unique Animated Academic Achievement Background Scene */}
+      <ResultSearchSceneBg />
+
+      <Container className="relative z-10">
         <ScrollReveal variant="up">
-          <div className="max-w-4xl mx-auto bg-white text-slate-900 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-8 space-y-4 sm:space-y-6">
+          <div className="max-w-4xl mx-auto bg-white/95 backdrop-blur-md text-slate-900 rounded-2xl sm:rounded-3xl border border-emerald-brand-200/80 shadow-2xl shadow-emerald-brand-900/10 p-4 sm:p-8 space-y-4 sm:space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-100 pb-3 sm:pb-4">
               <div>
                 <span className="text-[11px] sm:text-xs font-bold text-emerald-brand-800 bg-emerald-brand-50 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full">

@@ -15,6 +15,16 @@ export type RecordTabKey = "principals" | "presidents" | "staff" | "codes";
 
 export type GalleryCategory = "all" | "photo" | "video";
 
+export type NavMenuKey =
+  | "home"
+  | "activities"
+  | "info"
+  | "gallery"
+  | "results"
+  | "links"
+  | "notices"
+  | "login";
+
 export interface SelectOption {
   value: string;
   label: string;
@@ -69,11 +79,19 @@ export interface NewsEventItem {
 
 export interface NoticeItem {
   id: number;
+  memoNo: string;
   title: LocalizedText;
   category: Exclude<NoticeCategory, "all">;
   catLabel: LocalizedText;
   date: LocalizedText;
+  isoDate: string;
+  issuedBy: LocalizedText;
+  targetAudience: LocalizedText;
   summary: LocalizedText;
+  details: LocalizedText[];
+  isPinned?: boolean;
+  isUrgent?: boolean;
+  fileSize: string;
   downloadUrl?: string;
 }
 
@@ -225,6 +243,11 @@ export interface InfoModalContent {
     categoryLabel: string;
     date: string;
     summary: string;
+    memoNo?: string;
+    issuedBy?: string;
+    targetAudience?: string;
+    details?: string[];
+    fileSize?: string;
     fileName?: string;
     downloadUrl?: string;
   };

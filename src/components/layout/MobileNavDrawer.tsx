@@ -10,7 +10,6 @@ import {
   Home,
   LogIn,
   Megaphone,
-  Smartphone,
   X,
 } from "lucide-react";
 import { BrandEmblem } from "./BrandEmblem";
@@ -18,7 +17,6 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useSiteUI } from "@/context/SiteUIContext";
 import {
   EXTERNAL_PORTAL_LINKS,
-  MOBILE_APP_INFO,
   SITE_INFO,
   UI_LABELS,
   tText,
@@ -36,6 +34,8 @@ type AccordionKey =
 export function MobileNavDrawer() {
   const {
     language,
+    activeNavKey,
+    selectNavKey,
     isMobileMenuOpen,
     closeMobileMenu,
     openAdmissionModal,
@@ -75,7 +75,7 @@ export function MobileNavDrawer() {
   return (
     <div
       aria-hidden={!isMobileMenuOpen}
-      className={`lg:hidden print:hidden fixed inset-0 z-50 transition-all duration-300 ${
+      className={`lg:hidden print:hidden fixed inset-0 z-[60] transition-all duration-300 ${
         isMobileMenuOpen
           ? "pointer-events-auto visible"
           : "pointer-events-none invisible"
@@ -129,20 +129,37 @@ export function MobileNavDrawer() {
           {/* 1. সূচনা / Home */}
           <Link
             href="/"
-            onClick={closeMobileMenu}
-            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-emerald-brand-50 text-emerald-brand-900 font-heading font-bold text-sm border border-emerald-brand-200/70"
+            onClick={() => {
+              selectNavKey("home");
+              closeMobileMenu();
+            }}
+            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl font-heading text-sm border transition-colors ${
+              activeNavKey === "home"
+                ? "bg-emerald-brand-50 text-emerald-brand-900 font-bold border-emerald-brand-200/70"
+                : "bg-white hover:bg-emerald-brand-50 text-slate-800 font-semibold border-slate-200/80"
+            }`}
           >
             <Home className="w-4 h-4 text-emerald-brand-700" />
             <span>{tText(UI_LABELS.nav.home, language)}</span>
           </Link>
 
           {/* 2. কার্যাবলী Accordion */}
-          <div className="rounded-xl border border-slate-200/80 overflow-hidden bg-white">
+          <div
+            className={`rounded-xl border overflow-hidden ${
+              activeNavKey === "activities"
+                ? "border-emerald-brand-300 bg-emerald-brand-50/40"
+                : "border-slate-200/80 bg-white"
+            }`}
+          >
             <button
               type="button"
               onClick={() => toggleGroup("activities")}
               aria-expanded={openGroup === "activities"}
-              className="w-full px-3.5 py-2.5 flex items-center justify-between font-heading font-semibold text-sm text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
+              className={`w-full px-3.5 py-2.5 flex items-center justify-between font-heading text-sm hover:bg-slate-50 transition-colors cursor-pointer ${
+                activeNavKey === "activities"
+                  ? "font-bold text-emerald-brand-900"
+                  : "font-semibold text-slate-800"
+              }`}
             >
               <span>{tText(UI_LABELS.nav.activities, language)}</span>
               <ChevronDown
@@ -176,13 +193,13 @@ export function MobileNavDrawer() {
                   >
                     • {isBn ? "ভর্তির তথ্য" : "Admission Info"}
                   </button>
-                  <a
-                    href="#downloads-links-hub"
+                  <Link
+                    href="/#downloads-links-hub"
                     onClick={closeMobileMenu}
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "ভর্তির আবেদন ফর্ম" : "Admission Form"}
-                  </a>
+                  </Link>
                   <button
                     type="button"
                     onClick={openAdmissionModal}
@@ -224,12 +241,22 @@ export function MobileNavDrawer() {
           </div>
 
           {/* 3. তথ্যাবলি Accordion */}
-          <div className="rounded-xl border border-slate-200/80 overflow-hidden bg-white">
+          <div
+            className={`rounded-xl border overflow-hidden ${
+              activeNavKey === "info"
+                ? "border-emerald-brand-300 bg-emerald-brand-50/40"
+                : "border-slate-200/80 bg-white"
+            }`}
+          >
             <button
               type="button"
               onClick={() => toggleGroup("info")}
               aria-expanded={openGroup === "info"}
-              className="w-full px-3.5 py-2.5 flex items-center justify-between font-heading font-semibold text-sm text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
+              className={`w-full px-3.5 py-2.5 flex items-center justify-between font-heading text-sm hover:bg-slate-50 transition-colors cursor-pointer ${
+                activeNavKey === "info"
+                  ? "font-bold text-emerald-brand-900"
+                  : "font-semibold text-slate-800"
+              }`}
             >
               <span>{tText(UI_LABELS.nav.info, language)}</span>
               <ChevronDown
@@ -245,15 +272,15 @@ export function MobileNavDrawer() {
             >
               <div className="overflow-hidden">
                 <div className="px-3 pb-3 pt-1 space-y-1 bg-slate-50/70 text-xs text-slate-700 border-t border-slate-100">
-                  <a
-                    href="#about-history-section"
+                  <Link
+                    href="/#about-history-section"
                     onClick={closeMobileMenu}
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "আমাদের কথা ও পরিচিতি" : "About Institution"}
-                  </a>
-                  <a
-                    href="#institutional-records"
+                  </Link>
+                  <Link
+                    href="/#institutional-records"
                     onClick={() => {
                       setActiveMessageTab("principal");
                       closeMobileMenu();
@@ -261,9 +288,9 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "প্রতিষ্ঠান প্রধানের বাণী" : "Principal's Message"}
-                  </a>
-                  <a
-                    href="#institutional-records"
+                  </Link>
+                  <Link
+                    href="/#institutional-records"
                     onClick={() => {
                       setActiveMessageTab("president");
                       closeMobileMenu();
@@ -271,9 +298,9 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "সভাপতির বাণী" : "President's Message"}
-                  </a>
-                  <a
-                    href="#institutional-records"
+                  </Link>
+                  <Link
+                    href="/#institutional-records"
                     onClick={() => {
                       setActiveMessageTab("ict");
                       closeMobileMenu();
@@ -281,9 +308,9 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "আই সি টি এর বাণী" : "ICT Cell Message"}
-                  </a>
-                  <a
-                    href="#institutional-records"
+                  </Link>
+                  <Link
+                    href="/#institutional-records"
                     onClick={() => {
                       setActiveRecordTab("staff");
                       closeMobileMenu();
@@ -291,9 +318,9 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "শিক্ষক-কর্মচারী পরিচিতি" : "Teachers & Staff"}
-                  </a>
-                  <a
-                    href="#institutional-records"
+                  </Link>
+                  <Link
+                    href="/#institutional-records"
                     onClick={() => {
                       setActiveRecordTab("codes");
                       closeMobileMenu();
@@ -301,26 +328,36 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "অনুমোদন সংক্রান্ত তথ্য" : "Approval & Codes"}
-                  </a>
-                  <a
-                    href="#ssc-success"
+                  </Link>
+                  <Link
+                    href="/#ssc-success"
                     onClick={closeMobileMenu}
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "অর্জন ও কৃতি শিক্ষার্থীরা" : "SSC Achievements"}
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* 4. দৃশ্যাবলী Accordion */}
-          <div className="rounded-xl border border-slate-200/80 overflow-hidden bg-white">
+          {/* 4. গ্যালারী Accordion */}
+          <div
+            className={`rounded-xl border overflow-hidden ${
+              activeNavKey === "gallery"
+                ? "border-emerald-brand-300 bg-emerald-brand-50/40"
+                : "border-slate-200/80 bg-white"
+            }`}
+          >
             <button
               type="button"
               onClick={() => toggleGroup("gallery")}
               aria-expanded={openGroup === "gallery"}
-              className="w-full px-3.5 py-2.5 flex items-center justify-between font-heading font-semibold text-sm text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
+              className={`w-full px-3.5 py-2.5 flex items-center justify-between font-heading text-sm hover:bg-slate-50 transition-colors cursor-pointer ${
+                activeNavKey === "gallery"
+                  ? "font-bold text-emerald-brand-900"
+                  : "font-semibold text-slate-800"
+              }`}
             >
               <span>{tText(UI_LABELS.nav.gallery, language)}</span>
               <ChevronDown
@@ -338,8 +375,8 @@ export function MobileNavDrawer() {
             >
               <div className="overflow-hidden">
                 <div className="px-3 pb-3 pt-1 space-y-1 bg-slate-50/70 text-xs text-slate-700 border-t border-slate-100">
-                  <a
-                    href="#gallery-section"
+                  <Link
+                    href="/#gallery-section"
                     onClick={() => {
                       setActiveGalleryCat("photo");
                       closeMobileMenu();
@@ -347,9 +384,9 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {tText(UI_LABELS.gallery.tabPhoto, language)}
-                  </a>
-                  <a
-                    href="#gallery-section"
+                  </Link>
+                  <Link
+                    href="/#gallery-section"
                     onClick={() => {
                       setActiveGalleryCat("video");
                       closeMobileMenu();
@@ -357,19 +394,29 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {tText(UI_LABELS.gallery.tabVideo, language)}
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
 
           {/* 5. ফলাফল Accordion */}
-          <div className="rounded-xl border border-slate-200/80 overflow-hidden bg-white">
+          <div
+            className={`rounded-xl border overflow-hidden ${
+              activeNavKey === "results"
+                ? "border-emerald-brand-300 bg-emerald-brand-50/40"
+                : "border-slate-200/80 bg-white"
+            }`}
+          >
             <button
               type="button"
               onClick={() => toggleGroup("results")}
               aria-expanded={openGroup === "results"}
-              className="w-full px-3.5 py-2.5 flex items-center justify-between font-heading font-semibold text-sm text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
+              className={`w-full px-3.5 py-2.5 flex items-center justify-between font-heading text-sm hover:bg-slate-50 transition-colors cursor-pointer ${
+                activeNavKey === "results"
+                  ? "font-bold text-emerald-brand-900"
+                  : "font-semibold text-slate-800"
+              }`}
             >
               <span>{tText(UI_LABELS.nav.results, language)}</span>
               <ChevronDown
@@ -387,8 +434,8 @@ export function MobileNavDrawer() {
             >
               <div className="overflow-hidden">
                 <div className="px-3 pb-3 pt-1 space-y-1 bg-slate-50/70 text-xs text-slate-700 border-t border-slate-100">
-                  <a
-                    href="#result-search-section"
+                  <Link
+                    href="/#result-search-section"
                     onClick={() => {
                       setActiveResultCat("board");
                       closeMobileMenu();
@@ -396,9 +443,9 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "বোর্ড পরীক্ষা ফলাফল" : "Board Exam Results"}
-                  </a>
-                  <a
-                    href="#result-search-section"
+                  </Link>
+                  <Link
+                    href="/#result-search-section"
                     onClick={() => {
                       setActiveResultCat("admission");
                       closeMobileMenu();
@@ -406,9 +453,9 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "ভর্তি পরীক্ষা ফলাফল" : "Admission Results"}
-                  </a>
-                  <a
-                    href="#result-search-section"
+                  </Link>
+                  <Link
+                    href="/#result-search-section"
                     onClick={() => {
                       setActiveResultCat("institute");
                       closeMobileMenu();
@@ -416,9 +463,9 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "প্রতিষ্ঠানের পরীক্ষা ফলাফল" : "Institute Exam Results"}
-                  </a>
-                  <a
-                    href="#result-search-section"
+                  </Link>
+                  <Link
+                    href="/#result-search-section"
                     onClick={() => {
                       setActiveResultCat("online");
                       closeMobileMenu();
@@ -426,19 +473,29 @@ export function MobileNavDrawer() {
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "অনলাইন পরীক্ষা ফলাফল" : "Online Exam Results"}
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
 
           {/* 6. লিংক সমূহ Accordion */}
-          <div className="rounded-xl border border-slate-200/80 overflow-hidden bg-white">
+          <div
+            className={`rounded-xl border overflow-hidden ${
+              activeNavKey === "links"
+                ? "border-emerald-brand-300 bg-emerald-brand-50/40"
+                : "border-slate-200/80 bg-white"
+            }`}
+          >
             <button
               type="button"
               onClick={() => toggleGroup("links")}
               aria-expanded={openGroup === "links"}
-              className="w-full px-3.5 py-2.5 flex items-center justify-between font-heading font-semibold text-sm text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
+              className={`w-full px-3.5 py-2.5 flex items-center justify-between font-heading text-sm hover:bg-slate-50 transition-colors cursor-pointer ${
+                activeNavKey === "links"
+                  ? "font-bold text-emerald-brand-900"
+                  : "font-semibold text-slate-800"
+              }`}
             >
               <span>{tText(UI_LABELS.nav.links, language)}</span>
               <ChevronDown
@@ -475,23 +532,34 @@ export function MobileNavDrawer() {
           </div>
 
           {/* 7. নোটিশ */}
-          <a
-            href="#notice-section"
-            onClick={closeMobileMenu}
-            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:bg-emerald-brand-50 text-slate-800 font-heading font-semibold text-sm transition-colors"
+          <Link
+            href="/notices"
+            onClick={() => {
+              selectNavKey("notices");
+              closeMobileMenu();
+            }}
+            className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border font-heading text-sm transition-colors ${
+              activeNavKey === "notices"
+                ? "bg-emerald-brand-50 text-emerald-brand-900 font-bold border-emerald-brand-200/70"
+                : "bg-white hover:bg-emerald-brand-50 text-slate-800 font-semibold border-slate-200/80"
+            }`}
           >
             <span className="inline-flex items-center gap-2">
               <Megaphone className="w-4 h-4 text-emerald-brand-700" />
               <span>{tText(UI_LABELS.nav.notices, language)}</span>
             </span>
             <span className="w-2 h-2 rounded-full bg-amber-brand-500" />
-          </a>
+          </Link>
 
           {/* 8. লগইন */}
           <button
             type="button"
             onClick={openLoginModal}
-            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:bg-emerald-brand-50 text-slate-800 font-heading font-semibold text-sm transition-colors cursor-pointer"
+            className={`w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl border font-heading text-sm transition-colors cursor-pointer ${
+              activeNavKey === "login"
+                ? "bg-emerald-brand-50 text-emerald-brand-900 font-bold border-emerald-brand-200/70"
+                : "bg-white hover:bg-emerald-brand-50 text-slate-800 font-semibold border-slate-200/80"
+            }`}
           >
             <LogIn className="w-4 h-4 text-emerald-brand-700" />
             <span>{tText(UI_LABELS.nav.portalLogin, language)}</span>
@@ -508,29 +576,14 @@ export function MobileNavDrawer() {
             <FilePenLine className="w-4 h-4" />
             <span>{tText(UI_LABELS.nav.onlineForm, language)}</span>
           </button>
-          <div className="grid grid-cols-2 gap-2">
-            <a
-              href="#downloads-links-hub"
-              onClick={closeMobileMenu}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-brand-700 text-emerald-brand-800 hover:bg-emerald-brand-50 font-heading font-bold text-xs transition-colors"
-            >
-              <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>{tText(UI_LABELS.nav.formDownload, language)}</span>
-            </a>
-            <button
-              type="button"
-              onClick={() =>
-                openInfoModal({
-                  title: tText(MOBILE_APP_INFO.title, language),
-                  description: tText(MOBILE_APP_INFO.description, language),
-                })
-              }
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-brand-800 hover:bg-emerald-brand-900 text-white font-heading font-semibold text-xs transition-colors cursor-pointer"
-            >
-              <Smartphone className="w-3.5 h-3.5 text-amber-brand-300" />
-              <span>{tText(UI_LABELS.nav.mobileApp, language)}</span>
-            </button>
-          </div>
+          <Link
+            href="/#downloads-links-hub"
+            onClick={closeMobileMenu}
+            className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-emerald-brand-700 text-emerald-brand-800 hover:bg-emerald-brand-50 bg-white font-heading font-bold text-sm transition-colors"
+          >
+            <Download className="w-4 h-4 shrink-0" />
+            <span>{tText(UI_LABELS.nav.formDownload, language)}</span>
+          </Link>
         </div>
       </aside>
     </div>

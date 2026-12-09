@@ -35,8 +35,13 @@ function GalleryWaterMarkIcon({ icon }: { icon: GalleryItem["icon"] }) {
 }
 
 export function GallerySection() {
-  const { activeGalleryCat, setActiveGalleryCat, openGalleryModal, language } =
-    useSiteUI();
+  const {
+    activeGalleryCat,
+    setActiveGalleryCat,
+    openGalleryModal,
+    language,
+    registerNavSection,
+  } = useSiteUI();
 
   const galleryTabs: TabOption<GalleryCategory>[] = useMemo(
     () => [
@@ -60,8 +65,9 @@ export function GallerySection() {
 
   return (
     <section
+      ref={(el) => registerNavSection("gallery", "gallery", el)}
       id="gallery-section"
-      className="scroll-mt-[120px] sm:scroll-mt-[166px] py-7 sm:py-12 lg:py-16"
+      className="scroll-mt-[114px] sm:scroll-mt-[110px] py-7 sm:py-12 lg:py-16"
     >
       <Container>
         <ScrollReveal variant="up">

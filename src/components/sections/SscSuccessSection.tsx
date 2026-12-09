@@ -258,13 +258,14 @@ function SscMobileCard({ row, lang }: { row: SscStatRow; lang: Language }) {
 }
 
 export function SscSuccessSection() {
-  const { language } = useSiteUI();
+  const { language, registerNavSection } = useSiteUI();
   const columns = getSscColumns(language);
 
   return (
     <section
+      ref={(el) => registerNavSection("ssc-success", "results", el)}
       id="ssc-success"
-      className="scroll-mt-[120px] sm:scroll-mt-[166px] py-7 sm:py-12 lg:py-16"
+      className="scroll-mt-[114px] sm:scroll-mt-[110px] py-7 sm:py-12 lg:py-16"
     >
       <Container>
         <ScrollReveal variant="up">

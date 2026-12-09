@@ -1,4 +1,4 @@
-# MACS School And College — Project Rules & Agent Guidelines
+# MACS School & College — Project Rules & Agent Guidelines
 
 > **IMPORTANT FOR ALL AI AGENTS & CONTRIBUTORS**
 > Read this document completely before creating, modifying, or refactoring any file in this project. Every page, section, and component in this repository MUST follow these rules strictly.
@@ -25,7 +25,7 @@
 | Styling | **Tailwind CSS v4+** (`@tailwindcss/postcss`, CSS-first `@theme`) |
 | Images | **`next/image` + `sharp`** (AVIF/WebP auto-optimization, blur placeholders) |
 | Icons | **Lucide React** (`lucide-react`) |
-| Fonts | `next/font/google` (`Hind Siliguri`, `Noto Sans Bengali`, `Plus Jakarta Sans`) |
+| Fonts | `next/font/google` (`Hind Siliguri`, `Noto Sans Bengali`, `Geologica`, `Google Sans`) |
 
 ### Performance Rules (Super Fast by Default)
 1. **Server Components First**: Keep pages (`src/app/**/page.tsx`) and static presentational sections as React Server Components. Add `"use client"` ONLY to small interactive leaf components or context providers.
@@ -64,9 +64,10 @@ Every current and future page or section **must** maintain identical visual iden
   - Text hierarchy: `text-slate-900` (headings), `text-slate-700` / `text-slate-600` (body), `text-slate-500` (metadata)
 
 ### Typography Classes
-- `font-heading` — Bengali & display headings (`Hind Siliguri` + `Plus Jakarta Sans`)
-- `font-sans` — Default Bengali & body text (`Noto Sans Bengali` + `Plus Jakarta Sans`)
-- `font-english` — English names, dates, numeric codes, and English UI labels (`Plus Jakarta Sans`)
+- `font-heading` — Bengali & display headings (`Hind Siliguri` + `Geologica` primary English)
+- `font-sans` — Default Bengali & body text (`Noto Sans Bengali` + `Google Sans` secondary English)
+- `font-english` — Primary English branding, titles, numeric codes, and labels (`Geologica` + `Google Sans` fallback)
+- `font-english-secondary` — Secondary English supporting labels and addresses (`Google Sans` + `Geologica` fallback)
 
 ### Surface & Shape Consistency
 - Section containers: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` via `<Container />`
@@ -119,7 +120,7 @@ Always reuse components from `src/components/ui/` instead of re-implementing raw
 - `<SitePreloader />` — 3-second logo preloader shown on initial load and full page reload.
 - `<FloatingActionButtons />` — Animated WhatsApp school group button stacked above the scroll-progress Back-to-Top button.
 - `<LiveVisitorCounter />` — Dynamic cross-device visitor counter powered by `/api/visitors`.
-- **Anchor Scroll Offset Rule**: Every anchored section (`id="..."`) MUST include `scroll-mt-[120px] sm:scroll-mt-[166px]` so anchor jumps always land cleanly ~20px below the sticky navbar.
+- **Anchor Scroll Offset Rule**: Every anchored section (`id="..."`) MUST include `scroll-mt-[114px] sm:scroll-mt-[110px]` so anchor jumps always land cleanly ~20px below the sticky top utility bar + sticky navbar.
 - **No Debug Clutter**: Do NOT render Developer Mode toggles, raw API badges, or toast overlays in the user-facing production UI.
 
 ---

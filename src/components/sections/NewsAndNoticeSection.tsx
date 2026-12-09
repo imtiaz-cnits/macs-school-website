@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   Calendar,
   CalendarHeart,
   ChevronRight,
@@ -42,7 +44,7 @@ const EVENT_MONTH_TEXT_COLORS = {
 } as const;
 
 export function NewsAndNoticeSection() {
-  const { openInfoModal, language } = useSiteUI();
+  const { openInfoModal, language, registerNavSection } = useSiteUI();
   const [activeCategory, setActiveCategory] = useState<NoticeCategory>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -88,12 +90,13 @@ export function NewsAndNoticeSection() {
 
   return (
     <section
+      ref={(el) => registerNavSection("news-notice", "notices", el)}
       id="news-notice-section"
-      className="scroll-mt-[120px] sm:scroll-mt-[166px] py-7 sm:py-12 lg:py-16"
+      className="scroll-mt-[114px] sm:scroll-mt-[110px] py-7 sm:py-12 lg:py-16"
     >
       <div
         id="notice-section"
-        className="scroll-mt-[120px] sm:scroll-mt-[166px]"
+        className="scroll-mt-[114px] sm:scroll-mt-[110px]"
       >
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
@@ -207,7 +210,7 @@ export function NewsAndNoticeSection() {
                       {tText(UI_LABELS.newsNotice.noNotices, language)}
                     </div>
                   ) : (
-                    filteredNotices.map((notice) => (
+                    filteredNotices.slice(0, 5).map((notice) => (
                       <button
                         key={notice.id}
                         type="button"
@@ -218,6 +221,11 @@ export function NewsAndNoticeSection() {
                               categoryLabel: tText(notice.catLabel, language),
                               date: tText(notice.date, language),
                               summary: tText(notice.summary, language),
+                              memoNo: notice.memoNo,
+                              issuedBy: tText(notice.issuedBy, language),
+                              targetAudience: tText(notice.targetAudience, language),
+                              details: notice.details.map((d) => tText(d, language)),
+                              fileSize: notice.fileSize,
                               fileName: `macs-notice-${notice.id}.txt`,
                               downloadUrl: notice.downloadUrl,
                             },
@@ -254,6 +262,26 @@ export function NewsAndNoticeSection() {
                       </button>
                     ))
                   )}
+                </div>
+
+                {/* View All Notices Page Link */}
+                <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <span className="text-xs text-slate-500">
+                    {language === "bn"
+                      ? `সর্বশেষ নোটিশসমূহ প্রদর্শিত হচ্ছে`
+                      : `Showing latest institutional notices`}
+                  </span>
+                  <Link
+                    href="/notices"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-brand-50 hover:bg-emerald-brand-800 text-emerald-brand-800 hover:text-white border border-emerald-brand-200 hover:border-emerald-brand-800 font-heading font-bold text-xs sm:text-sm transition-all duration-200 group"
+                  >
+                    <span>
+                      {language === "bn"
+                        ? "সকল নোটিশ দেখুন"
+                        : "View All Notices"}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
                 </div>
               </div>
             </ScrollReveal>

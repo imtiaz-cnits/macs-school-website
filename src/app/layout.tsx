@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Geologica,
+  Google_Sans,
   Hind_Siliguri,
   Noto_Sans_Bengali,
-  Plus_Jakarta_Sans,
 } from "next/font/google";
 import { SiteUIProvider } from "@/context/SiteUIContext";
 import { SitePreloader } from "@/components/layout/SitePreloader";
@@ -27,15 +28,23 @@ const notoSansBengali = Noto_Sans_Bengali({
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const geologica = Geologica({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-geologica",
   display: "swap",
 });
 
+const googleSans = Google_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-google-sans",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
 export const metadata: Metadata = {
-  title: "MACS School And College | ম্যাকস স্কুল এন্ড কলেজ — জালালপুর, পাবনা",
+  title: "MACS School & College | ম্যাকস স্কুল এন্ড কলেজ — জালালপুর, পাবনা",
   description:
     "MACS School & College (ম্যাকস স্কুল এন্ড কলেজ) — জালালপুর, পাবনা সদর, পাবনার একটি আধুনিক ও মানসম্মত শিক্ষাপ্রতিষ্ঠান। অনলাইন ভর্তি, ফলাফল অনুসন্ধান, নোটিশ বোর্ড ও ডিজিটাল শিক্ষা সেবা।",
   icons: {
@@ -59,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="bn"
-      className={`scroll-smooth ${hindSiliguri.variable} ${notoSansBengali.variable} ${plusJakartaSans.variable}`}
+      className={`scroll-smooth [scrollbar-width:thin] [scrollbar-color:#047857_#ecfdf5] [&::-webkit-scrollbar]:w-2.5 [&::-webkit-scrollbar]:h-2.5 [&::-webkit-scrollbar-track]:bg-emerald-brand-50 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-emerald-brand-50 [&::-webkit-scrollbar-thumb]:bg-emerald-brand-700 [&::-webkit-scrollbar-thumb:hover]:bg-amber-brand-500 ${hindSiliguri.variable} ${notoSansBengali.variable} ${geologica.variable} ${googleSans.variable}`}
     >
       <body className="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-brand-700 selection:text-white overflow-x-clip">
         <SiteUIProvider>

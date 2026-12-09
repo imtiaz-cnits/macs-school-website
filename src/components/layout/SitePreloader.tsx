@@ -49,7 +49,7 @@ export function SitePreloader() {
         <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-2.5 shadow-2xl ring-4 ring-amber-brand-400/80 flex items-center justify-center animate-scale-in">
           <OptimizedImage
             src={schoolLogo}
-            alt="MACS School And College"
+            alt="MACS School & College"
             width={112}
             height={112}
             priority
@@ -65,7 +65,7 @@ export function SitePreloader() {
           ম্যাকস স্কুল এন্ড কলেজ
         </h1>
         <p className="font-english text-xs sm:text-sm font-semibold text-amber-brand-300 tracking-wide">
-          MACS School And College • Est. 2007
+          MACS School &amp; College • Est. 2007
         </p>
         <p className="text-xs text-emerald-200/90">
           জালালপুর, পাবনা সদর, পাবনা

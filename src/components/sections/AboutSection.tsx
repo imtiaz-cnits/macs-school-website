@@ -33,12 +33,13 @@ function FeatureIcon({ icon }: { icon: AboutFeature["icon"] }) {
 }
 
 export function AboutSection() {
-  const { language } = useSiteUI();
+  const { language, registerNavSection } = useSiteUI();
 
   return (
     <section
+      ref={(el) => registerNavSection("about", "activities", el)}
       id="about-history-section"
-      className="scroll-mt-[120px] sm:scroll-mt-[166px] py-7 sm:py-12 bg-white border-y border-slate-200/70"
+      className="scroll-mt-[114px] sm:scroll-mt-[110px] py-7 sm:py-12 bg-white border-y border-slate-200/70"
     >
       <Container>
         <ScrollReveal variant="up">

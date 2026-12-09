@@ -15,7 +15,7 @@ export function SiteFooter() {
   return (
     <footer
       id="footer-contact"
-      className="print:hidden scroll-mt-[120px] sm:scroll-mt-[166px] bg-slate-950 text-slate-300 pt-8 pb-6 sm:pt-14 sm:pb-8 border-t border-slate-800"
+      className="print:hidden scroll-mt-[114px] sm:scroll-mt-[110px] bg-slate-950 text-slate-300 pt-8 pb-6 sm:pt-14 sm:pb-8 border-t border-slate-800"
     >
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-7 sm:pb-10 border-b border-slate-800">
@@ -27,7 +27,7 @@ export function SiteFooter() {
             <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 p-3 space-y-3">
               <div className="h-36 rounded-xl overflow-hidden border border-emerald-brand-800/50 bg-slate-800">
                 <iframe
-                  title="MACS School and College, Jalalpur, Pabna Map"
+                  title="MACS School & College, Jalalpur, Pabna Map"
                   src={SITE_INFO.mapEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -160,7 +160,7 @@ export function SiteFooter() {
         {/* Bottom Copyright (Dynamic Year) & Highlighted Developer Credit */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs text-slate-400 text-center sm:text-left">
           <p className="font-english text-center sm:text-left">
-            Copyright © {currentYear} MACS School And College. All Rights
+            Copyright © {currentYear} MACS School &amp; College. All Rights
             Reserved
           </p>
           <p className="font-english text-slate-400 text-center sm:text-right">

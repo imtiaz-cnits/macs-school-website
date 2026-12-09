@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { useSiteUI } from "@/context/SiteUIContext";
 import { TICKER_ITEMS, UI_LABELS, tText } from "@/data/siteData";
@@ -45,8 +46,8 @@ export function NoticeTicker() {
                     <span>{tText(item.text, language)}</span>
                   </button>
                 ) : (
-                  <a
-                    href={item.href ?? "#news-notice-section"}
+                  <Link
+                    href={item.href ? `/${item.href.replace(/^\/+/, "")}` : "/notices"}
                     className="inline-flex items-center gap-1.5 sm:gap-2 hover:text-amber-brand-300 transition-colors"
                   >
                     <span
@@ -57,7 +58,7 @@ export function NoticeTicker() {
                       {tText(item.date, language)}
                     </span>
                     <span>{tText(item.text, language)}</span>
-                  </a>
+                  </Link>
                 )}
                 <span className="text-emerald-700" aria-hidden="true">
                   •

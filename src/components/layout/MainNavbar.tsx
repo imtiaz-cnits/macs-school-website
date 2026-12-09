@@ -10,7 +10,6 @@ import {
   Laptop,
   LogIn,
   Menu,
-  Smartphone,
   UserCheck,
   Video,
 } from "lucide-react";
@@ -19,15 +18,17 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useSiteUI } from "@/context/SiteUIContext";
 import {
   EXTERNAL_PORTAL_LINKS,
-  MOBILE_APP_INFO,
   UI_LABELS,
   tText,
 } from "@/data/siteData";
 import { getAcademicSession } from "@/lib/dateUtils";
+import type { NavMenuKey } from "@/types";
 
 export function MainNavbar() {
   const {
     language,
+    activeNavKey,
+    selectNavKey,
     openMobileMenu,
     openAdmissionModal,
     openLoginModal,
@@ -40,6 +41,18 @@ export function MainNavbar() {
 
   const session = getAcademicSession();
   const isBn = language === "bn";
+
+  const navLinkClass = (key: NavMenuKey) =>
+    `relative inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-3.5 transition-colors group ${
+      activeNavKey === key
+        ? "bg-white/15 text-amber-brand-300 font-bold"
+        : "hover:bg-white/10 hover:text-amber-brand-300"
+    }`;
+
+  const navBarClass = (key: NavMenuKey) =>
+    `absolute bottom-0 left-0 right-0 h-1 bg-amber-brand-400 transition-transform duration-200 origin-left ${
+      activeNavKey === key ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+    }`;
 
   return (
     <nav
@@ -61,15 +74,15 @@ export function MainNavbar() {
 
           <div className="flex items-center gap-1.5 sm:gap-2">
             <LanguageSwitcher variant="navbar" />
-            <a
-              href="#downloads-links-hub"
+            <Link
+              href="/#downloads-links-hub"
               className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-amber-brand-500 hover:bg-amber-brand-400 text-slate-950 font-heading font-bold text-[11px] sm:text-xs shadow-sm transition-colors"
             >
               <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               <span className="hidden xs:inline">
                 {tText(UI_LABELS.nav.download, language)}
               </span>
-            </a>
+            </Link>
             <button
               type="button"
               onClick={openLoginModal}
@@ -87,23 +100,25 @@ export function MainNavbar() {
           <li className="border-r border-white/15">
             <Link
               href="/"
-              className="relative inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-3.5 bg-white/10 text-amber-brand-300 font-bold transition-colors"
+              onClick={() => selectNavKey("home")}
+              className={navLinkClass("home")}
             >
               <span>{tText(UI_LABELS.nav.home, language)}</span>
-              <span className="absolute bottom-0 left-0 right-0 h-1 bg-amber-brand-400" />
+              <span className={navBarClass("home")} />
             </Link>
           </li>
 
           {/* 2. কার্যাবলী / Activities */}
           <li className="relative group border-r border-white/15">
-            <a
-              href="#about-history-section"
-              className="relative inline-flex items-center gap-1 px-3.5 xl:px-4 py-3.5 hover:bg-white/10 hover:text-amber-brand-300 transition-colors"
+            <Link
+              href="/#about-history-section"
+              onClick={() => selectNavKey("activities")}
+              className={navLinkClass("activities")}
             >
               <span>{tText(UI_LABELS.nav.activities, language)}</span>
               <ChevronDown className="w-3.5 h-3.5 text-emerald-200 group-hover:rotate-180 transition-transform duration-200" />
-              <span className="absolute bottom-0 left-0 right-0 h-1 bg-amber-brand-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-            </a>
+              <span className={navBarClass("activities")} />
+            </Link>
             <div className="absolute left-0 top-full w-[640px] opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50 pt-1">
               <div className="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-5 grid grid-cols-2 gap-4 whitespace-normal">
                 <div className="bg-slate-50 rounded-xl p-3.5 space-y-1.5">
@@ -126,12 +141,12 @@ export function MainNavbar() {
                   >
                     • {isBn ? "ভর্তির তথ্য" : "Admission Info"}
                   </button>
-                  <a
-                    href="#downloads-links-hub"
+                  <Link
+                    href="/#downloads-links-hub"
                     className="block px-2.5 py-1.5 rounded-lg text-sm hover:bg-white hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "ভর্তির আবেদন ফর্ম" : "Admission Form"}
-                  </a>
+                  </Link>
                   <button
                     type="button"
                     onClick={openAdmissionModal}
@@ -248,198 +263,241 @@ export function MainNavbar() {
 
           {/* 3. তথ্যাবলি / Information */}
           <li className="relative group border-r border-white/15">
-            <a
-              href="#about-history-section"
-              className="relative inline-flex items-center gap-1 px-3.5 xl:px-4 py-3.5 hover:bg-white/10 hover:text-amber-brand-300 transition-colors"
+            <Link
+              href="/#institutional-records"
+              onClick={() => selectNavKey("info")}
+              className={navLinkClass("info")}
             >
               <span>{tText(UI_LABELS.nav.info, language)}</span>
               <ChevronDown className="w-3.5 h-3.5 text-emerald-200 group-hover:rotate-180 transition-transform duration-200" />
-              <span className="absolute bottom-0 left-0 right-0 h-1 bg-amber-brand-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-            </a>
+              <span className={navBarClass("info")} />
+            </Link>
             <div className="absolute -left-24 top-full w-[720px] opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50 pt-1">
               <div className="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-5 grid grid-cols-3 gap-4 whitespace-normal text-xs">
                 <div className="space-y-1">
                   <p className="font-bold uppercase tracking-wider text-emerald-brand-800 pb-1 border-b border-slate-200">
                     {isBn ? "আমাদের কথা" : "About Institution"}
                   </p>
-                  <a
-                    href="#about-history-section"
+                  <Link
+                    href="/#about-history-section"
+                    onClick={() => selectNavKey("info")}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "আমাদের কথা ও প্রতিষ্ঠানের পরিচিতি" : "About & Introduction"}
-                  </a>
-                  <a
-                    href="#institutional-records"
-                    onClick={() => setActiveRecordTab("codes")}
+                  </Link>
+                  <Link
+                    href="/#institutional-records"
+                    onClick={() => {
+                      selectNavKey("info");
+                      setActiveRecordTab("codes");
+                    }}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "কমিটি ও অনুমতিপত্রসমূহ" : "Committee & Approvals"}
-                  </a>
-                  <a
-                    href="#institutional-records"
-                    onClick={() => setActiveMessageTab("president")}
+                  </Link>
+                  <Link
+                    href="/#institutional-records"
+                    onClick={() => {
+                      selectNavKey("info");
+                      setActiveMessageTab("president");
+                    }}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "সভাপতির বাণী" : "President's Message"}
-                  </a>
-                  <a
-                    href="#institutional-records"
-                    onClick={() => setActiveMessageTab("principal")}
+                  </Link>
+                  <Link
+                    href="/#institutional-records"
+                    onClick={() => {
+                      selectNavKey("info");
+                      setActiveMessageTab("principal");
+                    }}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "প্রতিষ্ঠান প্রধানের বাণী" : "Principal's Message"}
-                  </a>
+                  </Link>
                 </div>
                 <div className="space-y-1">
                   <p className="font-bold uppercase tracking-wider text-emerald-brand-800 pb-1 border-b border-slate-200">
                     {isBn ? "তথ্য ও অর্জন" : "Info & Achievements"}
                   </p>
-                  <a
-                    href="#institutional-records"
-                    onClick={() => setActiveMessageTab("ict")}
+                  <Link
+                    href="/#institutional-records"
+                    onClick={() => {
+                      selectNavKey("info");
+                      setActiveMessageTab("ict");
+                    }}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "আই সি টি এর বাণী" : "ICT Cell Message"}
-                  </a>
-                  <a
-                    href="#institutional-records"
+                  </Link>
+                  <Link
+                    href="/#institutional-records"
+                    onClick={() => selectNavKey("info")}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "এক নজরে সব তথ্য" : "At a Glance"}
-                  </a>
-                  <a
-                    href="#ssc-success"
+                  </Link>
+                  <Link
+                    href="/#ssc-success"
+                    onClick={() => selectNavKey("results")}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "অর্জন" : "Achievements"}
-                  </a>
-                  <a
-                    href="#downloads-links-hub"
+                  </Link>
+                  <Link
+                    href="/#downloads-links-hub"
+                    onClick={() => selectNavKey("links")}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "প্রসপেক্টাস" : "Prospectus"}
-                  </a>
+                  </Link>
                 </div>
                 <div className="space-y-1">
                   <p className="font-bold uppercase tracking-wider text-emerald-brand-800 pb-1 border-b border-slate-200">
                     {isBn ? "পরিচিতি ও বিজ্ঞপ্তি" : "Directory & Notices"}
                   </p>
-                  <a
-                    href="#institutional-records"
-                    onClick={() => setActiveRecordTab("staff")}
+                  <Link
+                    href="/#institutional-records"
+                    onClick={() => {
+                      selectNavKey("info");
+                      setActiveRecordTab("staff");
+                    }}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "শিক্ষক-কর্মচারী পরিচিতি" : "Teachers & Staff"}
-                  </a>
-                  <a
-                    href="#ssc-success"
+                  </Link>
+                  <Link
+                    href="/#ssc-success"
+                    onClick={() => selectNavKey("results")}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "কৃতি শিক্ষার্থীরা" : "Merit Students"}
-                  </a>
-                  <a
-                    href="#notice-section"
+                  </Link>
+                  <Link
+                    href="/notices"
+                    onClick={() => selectNavKey("notices")}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "নিয়োগ বিজ্ঞপ্তি" : "Recruitment Notices"}
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
           </li>
 
-          {/* 4. দৃশ্যাবলী / Gallery */}
+          {/* 4. গ্যালারী / Gallery */}
           <li className="relative group border-r border-white/15">
-            <a
-              href="#gallery-section"
-              className="relative inline-flex items-center gap-1 px-3.5 xl:px-4 py-3.5 hover:bg-white/10 hover:text-amber-brand-300 transition-colors"
+            <Link
+              href="/#gallery-section"
+              onClick={() => selectNavKey("gallery")}
+              className={navLinkClass("gallery")}
             >
               <span>{tText(UI_LABELS.nav.gallery, language)}</span>
               <ChevronDown className="w-3.5 h-3.5 text-emerald-200 group-hover:rotate-180 transition-transform duration-200" />
-              <span className="absolute bottom-0 left-0 right-0 h-1 bg-amber-brand-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-            </a>
+              <span className={navBarClass("gallery")} />
+            </Link>
             <div className="absolute left-0 top-full w-44 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50 pt-1">
               <div className="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1 whitespace-normal text-sm">
-                <a
-                  href="#gallery-section"
-                  onClick={() => setActiveGalleryCat("photo")}
+                <Link
+                  href="/#gallery-section"
+                  onClick={() => {
+                    selectNavKey("gallery");
+                    setActiveGalleryCat("photo");
+                  }}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                 >
                   <ImageIcon className="w-4 h-4 text-emerald-brand-600" />
                   <span>{tText(UI_LABELS.gallery.tabPhoto, language)}</span>
-                </a>
-                <a
-                  href="#gallery-section"
-                  onClick={() => setActiveGalleryCat("video")}
+                </Link>
+                <Link
+                  href="/#gallery-section"
+                  onClick={() => {
+                    selectNavKey("gallery");
+                    setActiveGalleryCat("video");
+                  }}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                 >
                   <Video className="w-4 h-4 text-amber-brand-600" />
                   <span>{tText(UI_LABELS.gallery.tabVideo, language)}</span>
-                </a>
+                </Link>
               </div>
             </div>
           </li>
 
           {/* 5. ফলাফল / Results */}
           <li className="relative group border-r border-white/15">
-            <a
-              href="#result-search-section"
-              className="relative inline-flex items-center gap-1 px-3.5 xl:px-4 py-3.5 hover:bg-white/10 hover:text-amber-brand-300 transition-colors"
+            <Link
+              href="/#result-search-section"
+              onClick={() => selectNavKey("results")}
+              className={navLinkClass("results")}
             >
               <span>{tText(UI_LABELS.nav.results, language)}</span>
               <ChevronDown className="w-3.5 h-3.5 text-emerald-200 group-hover:rotate-180 transition-transform duration-200" />
-              <span className="absolute bottom-0 left-0 right-0 h-1 bg-amber-brand-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-            </a>
+              <span className={navBarClass("results")} />
+            </Link>
             <div className="absolute left-0 top-full w-60 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50 pt-1">
               <div className="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1 whitespace-normal text-sm">
-                <a
-                  href="#result-search-section"
-                  onClick={() => setActiveResultCat("board")}
+                <Link
+                  href="/#result-search-section"
+                  onClick={() => {
+                    selectNavKey("results");
+                    setActiveResultCat("board");
+                  }}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                 >
                   <Award className="w-4 h-4 text-emerald-brand-600 shrink-0" />
                   <span>{isBn ? "বোর্ড পরীক্ষা ফলাফল" : "Board Exam Results"}</span>
-                </a>
-                <a
-                  href="#result-search-section"
-                  onClick={() => setActiveResultCat("admission")}
+                </Link>
+                <Link
+                  href="/#result-search-section"
+                  onClick={() => {
+                    selectNavKey("results");
+                    setActiveResultCat("admission");
+                  }}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                 >
                   <UserCheck className="w-4 h-4 text-amber-brand-600 shrink-0" />
                   <span>{isBn ? "ভর্তি পরীক্ষা ফলাফল" : "Admission Results"}</span>
-                </a>
-                <a
-                  href="#result-search-section"
-                  onClick={() => setActiveResultCat("institute")}
+                </Link>
+                <Link
+                  href="/#result-search-section"
+                  onClick={() => {
+                    selectNavKey("results");
+                    setActiveResultCat("institute");
+                  }}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-emerald-brand-600 shrink-0" />
                   <span>
                     {isBn ? "প্রতিষ্ঠানের পরীক্ষা ফলাফল" : "Institute Exam Results"}
                   </span>
-                </a>
-                <a
-                  href="#result-search-section"
-                  onClick={() => setActiveResultCat("online")}
+                </Link>
+                <Link
+                  href="/#result-search-section"
+                  onClick={() => {
+                    selectNavKey("results");
+                    setActiveResultCat("online");
+                  }}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                 >
                   <Laptop className="w-4 h-4 text-blue-600 shrink-0" />
                   <span>{isBn ? "অনলাইন পরীক্ষা ফলাফল" : "Online Exam Results"}</span>
-                </a>
+                </Link>
               </div>
             </div>
           </li>
 
           {/* 6. লিংক সমূহ / Links */}
           <li className="relative group border-r border-white/15">
-            <a
-              href="#downloads-links-hub"
-              className="relative inline-flex items-center gap-1 px-3.5 xl:px-4 py-3.5 hover:bg-white/10 hover:text-amber-brand-300 transition-colors"
+            <Link
+              href="/#downloads-links-hub"
+              onClick={() => selectNavKey("links")}
+              className={navLinkClass("links")}
             >
               <span>{tText(UI_LABELS.nav.links, language)}</span>
               <ChevronDown className="w-3.5 h-3.5 text-emerald-200 group-hover:rotate-180 transition-transform duration-200" />
-              <span className="absolute bottom-0 left-0 right-0 h-1 bg-amber-brand-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-            </a>
+              <span className={navBarClass("links")} />
+            </Link>
             <div className="absolute right-0 top-full w-[540px] opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50 pt-1">
               <div className="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-3 grid grid-cols-2 gap-1.5 whitespace-normal text-xs">
                 {EXTERNAL_PORTAL_LINKS.map((link) => (
@@ -461,14 +519,15 @@ export function MainNavbar() {
 
           {/* 7. নোটিশ / Notices */}
           <li className="border-r border-white/15">
-            <a
-              href="#notice-section"
-              className="relative inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-3.5 hover:bg-white/10 hover:text-amber-brand-300 transition-colors group"
+            <Link
+              href="/notices"
+              onClick={() => selectNavKey("notices")}
+              className={navLinkClass("notices")}
             >
               <span>{tText(UI_LABELS.nav.notices, language)}</span>
               <span className="w-2 h-2 rounded-full bg-amber-brand-400" />
-              <span className="absolute bottom-0 left-0 right-0 h-1 bg-amber-brand-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-            </a>
+              <span className={navBarClass("notices")} />
+            </Link>
           </li>
 
           {/* 8. লগইন / Login */}
@@ -476,37 +535,24 @@ export function MainNavbar() {
             <button
               type="button"
               onClick={openLoginModal}
-              className="relative inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-3.5 hover:bg-white/10 hover:text-amber-brand-300 transition-colors group cursor-pointer"
+              className={`${navLinkClass("login")} cursor-pointer`}
             >
               <span>{tText(UI_LABELS.nav.login, language)}</span>
-              <span className="absolute bottom-0 left-0 right-0 h-1 bg-amber-brand-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
+              <span className={navBarClass("login")} />
             </button>
           </li>
         </ul>
 
-        {/* Desktop Right-Aligned Modern Controls: Language Selector + Download + Mobile App */}
+        {/* Desktop Right-Aligned Modern Controls: Language Selector + Download */}
         <div className="hidden lg:flex items-center gap-2 shrink-0">
           <LanguageSwitcher variant="navbar" />
-          <a
-            href="#downloads-links-hub"
+          <Link
+            href="/#downloads-links-hub"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-brand-500 hover:bg-amber-brand-400 text-slate-950 font-heading font-bold text-xs xl:text-sm shadow-sm transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{tText(UI_LABELS.nav.download, language)}</span>
-          </a>
-          <button
-            type="button"
-            onClick={() =>
-              openInfoModal({
-                title: tText(MOBILE_APP_INFO.title, language),
-                description: tText(MOBILE_APP_INFO.description, language),
-              })
-            }
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white font-heading font-semibold text-xs xl:text-sm transition-colors cursor-pointer"
-          >
-            <Smartphone className="w-3.5 h-3.5 text-amber-brand-300" />
-            <span>{tText(UI_LABELS.nav.mobileApp, language)}</span>
-          </button>
+          </Link>
         </div>
       </Container>
     </nav>

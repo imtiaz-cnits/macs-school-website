@@ -20,7 +20,7 @@ import {
 } from "@/data/siteData";
 
 export function HeroSection() {
-  const { openAdmissionModal, language } = useSiteUI();
+  const { openAdmissionModal, language, registerNavSection } = useSiteUI();
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -43,7 +43,10 @@ export function HeroSection() {
   const activeSlide = HERO_SLIDES[currentIdx];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-emerald-brand-50/80 via-white to-slate-50 pt-4 pb-7 sm:pt-8 sm:pb-12 lg:pt-12 lg:pb-16">
+    <section
+      ref={(el) => registerNavSection("hero", "home", el)}
+      className="relative overflow-hidden bg-gradient-to-b from-emerald-brand-50/80 via-white to-slate-50 pt-4 pb-7 sm:pt-8 sm:pb-12 lg:pt-12 lg:pb-16"
+    >
       <Container className="relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
           {/* Left Column */}

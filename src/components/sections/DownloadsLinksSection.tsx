@@ -20,13 +20,15 @@ import {
 import { toBengaliDigits } from "@/lib/dateUtils";
 
 export function DownloadsLinksSection() {
-  const { openDownloadCategoryModal, language } = useSiteUI();
+  const { openDownloadCategoryModal, language, registerNavSection } =
+    useSiteUI();
   const isBn = language === "bn";
 
   return (
     <section
+      ref={(el) => registerNavSection("downloads-links", "links", el)}
       id="downloads-links-hub"
-      className="scroll-mt-[120px] sm:scroll-mt-[166px] py-7 sm:py-12 bg-white border-t border-slate-200/70"
+      className="scroll-mt-[114px] sm:scroll-mt-[110px] py-7 sm:py-12 bg-white border-t border-slate-200/70"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8">

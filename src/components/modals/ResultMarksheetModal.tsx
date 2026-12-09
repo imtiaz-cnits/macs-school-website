@@ -94,7 +94,7 @@ export function ResultMarksheetModal() {
         <div className="border-2 border-emerald-brand-800 rounded-2xl p-4 sm:p-5 space-y-4 bg-white">
           <div className="text-center border-b border-slate-200 pb-3">
             <h4 className="font-english font-extrabold text-lg sm:text-xl text-emerald-brand-900">
-              MACS SCHOOL AND COLLEGE
+              MACS SCHOOL &amp; COLLEGE
             </h4>
             <p className="font-english text-xs text-slate-600">
               {SITE_INFO.location.en} | Institute Code: {SITE_INFO.instituteCode}

@@ -34,6 +34,7 @@ export function InstitutionalRecordsSection() {
     setActiveMessageTab,
     activeRecordTab,
     setActiveRecordTab,
+    registerNavSection,
   } = useSiteUI();
 
   const [staffFilter, setStaffFilter] = useState<StaffFilter>("all");
@@ -244,8 +245,9 @@ export function InstitutionalRecordsSection() {
 
   return (
     <section
+      ref={(el) => registerNavSection("institutional-records", "info", el)}
       id="institutional-records"
-      className="scroll-mt-[120px] sm:scroll-mt-[166px] py-7 sm:py-12 bg-white border-y border-slate-200/70"
+      className="scroll-mt-[114px] sm:scroll-mt-[110px] py-7 sm:py-12 bg-white border-y border-slate-200/70"
     >
       <Container className="space-y-6 sm:space-y-10">
         {/* Part A: পরিচালনা পর্ষদ ও বাণী (ALL 3 Tabs with Full Profile Box & Name) */}
