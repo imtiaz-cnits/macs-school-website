@@ -39,7 +39,7 @@ export function AboutSection() {
     <section
       ref={(el) => registerNavSection("about", "activities", el)}
       id="about-history-section"
-      className="scroll-mt-[114px] sm:scroll-mt-[110px] py-7 sm:py-12 bg-white border-y border-slate-200/70"
+      className="scroll-mt-[114px] sm:scroll-mt-[110px] py-7 sm:py-12 bg-white border-b border-slate-200/70"
     >
       <Container>
         <ScrollReveal variant="up">
@@ -53,11 +53,7 @@ export function AboutSection() {
               <h2 className="font-heading text-xl sm:text-3xl font-bold text-slate-900">
                 {tText(UI_LABELS.about.heading, language)}
               </h2>
-              <p
-                className={`text-slate-700 text-xs sm:text-base leading-relaxed ${
-                  language === "en" ? "font-english" : ""
-                }`}
-              >
+              <p className="text-slate-700 text-xs sm:text-base leading-relaxed">
                 {tText(UI_LABELS.about.quote, language)}
               </p>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">

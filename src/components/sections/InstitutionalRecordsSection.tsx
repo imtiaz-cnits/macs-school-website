@@ -1,11 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { StaticImageData } from "next/image";
 import { Briefcase, GraduationCap, Search, Users } from "lucide-react";
+import principalPhoto from "@/assets/leadership/principal.jpg";
+import presidentPhoto from "@/assets/leadership/president.jpg";
+import ictPhoto from "@/assets/leadership/ict.jpg";
 import { Container } from "@/components/ui/Container";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { TabList, type TabOption } from "@/components/ui/TabList";
 import { ResponsiveTable, type TableColumn } from "@/components/ui/ResponsiveTable";
+import { LeadershipCardSceneBg } from "./LeadershipCardSceneBg";
 import { useSiteUI } from "@/context/SiteUIContext";
 import {
   APPROVAL_CODE_CARDS,
@@ -26,6 +32,12 @@ import type {
 } from "@/types";
 
 type StaffFilter = "all" | "teacher" | "staff";
+
+const LEADER_PHOTO_MAP: Record<MessageTabKey, StaticImageData> = {
+  principal: principalPhoto,
+  president: presidentPhoto,
+  ict: ictPhoto,
+};
 
 export function InstitutionalRecordsSection() {
   const {
@@ -265,46 +277,39 @@ export function InstitutionalRecordsSection() {
               key={activeLeader.key}
               className="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center animate-fade-in"
             >
-              {/* Profile Card Box */}
+              {/* Profile Card Box with Circular Portrait Photo & Header-Style Subtle Animated Background */}
               <div
-                className={`lg:col-span-4 bg-gradient-to-br ${activeLeader.cardGradient} rounded-2xl p-4 sm:p-6 text-white text-center space-y-2.5 sm:space-y-3 shadow-md`}
+                className={`relative overflow-hidden lg:col-span-4 bg-gradient-to-br ${activeLeader.cardGradient} rounded-2xl p-5 sm:p-6 text-white text-center space-y-3 shadow-lg border border-emerald-brand-700/40`}
               >
-                <div className="w-24 h-24 rounded-full bg-white/15 border-2 border-amber-brand-400 p-1 mx-auto flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 80 80"
-                    className="w-full h-full rounded-full bg-emerald-brand-50"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <rect width="80" height="80" fill="#ECFDF5" />
-                    <circle
-                      cx="40"
-                      cy="30"
-                      r="14"
-                      fill={activeLeader.avatarAccent}
+                <LeadershipCardSceneBg />
+
+                <div className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 mx-auto bg-gradient-to-tr from-amber-brand-400 via-amber-brand-300 to-emerald-300 shadow-xl shadow-emerald-brand-950/40 ring-4 ring-white/15">
+                  <div className="relative w-full h-full rounded-full overflow-hidden bg-emerald-brand-50">
+                    <OptimizedImage
+                      src={
+                        activeLeader.photoUrl ??
+                        LEADER_PHOTO_MAP[activeLeader.key]
+                      }
+                      alt={tText(activeLeader.name, language)}
+                      fill
+                      placeholder={activeLeader.photoUrl ? undefined : "blur"}
+                      sizes="112px"
+                      className="object-cover object-top"
                     />
-                    <path
-                      d="M16 72C16 57.6406 26.7452 46 40 46C53.2548 46 64 57.6406 64 72"
-                      fill="#047857"
-                    />
-                    <path d="M35 46L40 54L45 46" fill="#F59E0B" />
-                  </svg>
+                  </div>
                 </div>
-                <div>
-                  <span className="inline-block px-3 py-0.5 rounded-full bg-amber-brand-500 text-slate-950 text-xs font-bold">
+
+                <div className="relative z-10">
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-amber-brand-500 text-slate-950 font-heading text-xs font-bold shadow-sm">
                     {tText(activeLeader.badge, language)}
                   </span>
-                  <h3
-                    className={`text-xl font-bold mt-1.5 ${
-                      language === "en" ? "font-english" : "font-heading"
-                    }`}
-                  >
+                  <h3 className="font-heading text-xl font-bold mt-2 drop-shadow-xs">
                     {tText(activeLeader.name, language)}
                   </h3>
-                  <p className="text-xs text-emerald-200 mt-0.5">
+                  <p className="text-xs text-emerald-100/95 mt-0.5">
                     {tText(activeLeader.qualification, language)}
                   </p>
-                  <p className="text-xs text-emerald-300 mt-0.5">
+                  <p className="text-xs text-emerald-200/90 mt-0.5">
                     {tText(activeLeader.institution, language)}
                   </p>
                 </div>
@@ -315,9 +320,7 @@ export function InstitutionalRecordsSection() {
                 <h4 className="font-heading text-xl font-bold text-emerald-brand-900">
                   {tText(activeLeader.heading, language)}
                 </h4>
-                <p className={language === "en" ? "font-english" : ""}>
-                  {tText(activeLeader.quote, language)}
-                </p>
+                <p>{tText(activeLeader.quote, language)}</p>
                 <p className="text-xs text-slate-500 pt-2 border-t border-slate-200">
                   {tText(activeLeader.signature, language)}
                 </p>

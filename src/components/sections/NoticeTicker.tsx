@@ -37,9 +37,7 @@ export function NoticeTicker() {
                     className="inline-flex items-center gap-1.5 sm:gap-2 hover:text-amber-brand-300 transition-colors cursor-pointer"
                   >
                     <span
-                      className={`px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs font-bold ${
-                        language === "en" ? "font-english" : ""
-                      } ${BADGE_TONES[item.badgeTone]}`}
+                      className={`px-1.5 sm:px-2 py-0.5 rounded font-heading text-[10px] sm:text-xs font-bold ${BADGE_TONES[item.badgeTone]}`}
                     >
                       {tText(item.date, language)}
                     </span>
@@ -51,9 +49,7 @@ export function NoticeTicker() {
                     className="inline-flex items-center gap-1.5 sm:gap-2 hover:text-amber-brand-300 transition-colors"
                   >
                     <span
-                      className={`px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs font-bold ${
-                        language === "en" ? "font-english" : ""
-                      } ${BADGE_TONES[item.badgeTone]}`}
+                      className={`px-1.5 sm:px-2 py-0.5 rounded font-heading text-[10px] sm:text-xs font-bold ${BADGE_TONES[item.badgeTone]}`}
                     >
                       {tText(item.date, language)}
                     </span>

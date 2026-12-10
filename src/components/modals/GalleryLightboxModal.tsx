@@ -9,11 +9,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Image as ImageIcon,
   MapPin,
   Play,
   PlayCircle,
-  Video,
   X,
 } from "lucide-react";
 import { useSiteUI } from "@/context/SiteUIContext";
@@ -92,37 +90,21 @@ export function GalleryLightboxModal() {
           closeGalleryModal();
         }
       }}
-      className="print:hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-hidden animate-fade-in"
+      className="print:hidden fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-hidden animate-fade-in"
     >
-      <div className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-scale-in">
-        {/* Top Bar */}
-        <div className="bg-emerald-brand-950 text-white px-5 py-3.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-amber-brand-300 text-xs font-bold shrink-0">
-              {currentItem.category === "video" ? (
-                <Video className="w-3.5 h-3.5" />
-              ) : (
-                <ImageIcon className="w-3.5 h-3.5" />
-              )}
-              <span>{tText(currentItem.catName, language)}</span>
-            </span>
-            <span className="font-english text-xs text-emerald-200 font-semibold">
-              {currentIndex + 1} / {total}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              setIsPlayingVideo(false);
-              closeGalleryModal();
-            }}
-            aria-label={isBn ? "বন্ধ করুন" : "Close"}
-            className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+      <div className="relative bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-scale-in">
+        {/* Floating Close Button Only (No Modal Header Bar) */}
+        <button
+          type="button"
+          onClick={() => {
+            setIsPlayingVideo(false);
+            closeGalleryModal();
+          }}
+          aria-label={isBn ? "বন্ধ করুন" : "Close"}
+          className="absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950/85 backdrop-blur-md text-white border border-white/25 flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+        >
+          <X className="w-5 h-5" />
+        </button>
 
         {/* Media Stage with Prev / Next Navigation */}
         <div
@@ -162,9 +144,6 @@ export function GalleryLightboxModal() {
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-2xl">
                 <StageIcon icon={currentItem.icon} />
               </div>
-              <span className="px-3 py-1 rounded-full bg-black/30 text-amber-brand-300 text-xs font-semibold">
-                {tText(currentItem.eventTag, language)}
-              </span>
               {currentItem.category === "video" && (
                 <button
                   type="button"
@@ -228,25 +207,30 @@ export function GalleryLightboxModal() {
             {tText(currentItem.description, language)}
           </p>
 
-          {/* Bottom Navigation Strip */}
+          {/* Bottom Navigation Strip with Slide Counter */}
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5">
-              {GALLERY_ITEMS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setIsPlayingVideo(false);
-                    openGalleryModal(idx);
-                  }}
-                  aria-label={`Item ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
-                    idx === currentIndex
-                      ? "w-7 bg-emerald-brand-800"
-                      : "w-2 bg-slate-300 hover:bg-emerald-brand-500"
-                  }`}
-                />
-              ))}
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5">
+                {GALLERY_ITEMS.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setIsPlayingVideo(false);
+                      openGalleryModal(idx);
+                    }}
+                    aria-label={`Item ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                      idx === currentIndex
+                        ? "w-7 bg-emerald-brand-800"
+                        : "w-2 bg-slate-300 hover:bg-emerald-brand-500"
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="font-english text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                {currentIndex + 1} / {total}
+              </span>
             </div>
 
             <div className="flex items-center gap-2">

@@ -69,7 +69,7 @@ export function ResultSearchSection() {
     <section
       ref={(el) => registerNavSection("result-search", "results", el)}
       id="result-search-section"
-      className="relative overflow-hidden scroll-mt-[114px] sm:scroll-mt-[110px] py-8 sm:py-14 border-y border-emerald-brand-200/70 bg-gradient-to-br from-amber-brand-50 via-emerald-brand-50/70 to-sky-50"
+      className="relative overflow-hidden scroll-mt-[114px] sm:scroll-mt-[110px] py-[72px] sm:py-20 lg:py-20 border-y border-emerald-brand-200/70 bg-gradient-to-br from-amber-brand-50 via-emerald-brand-50/70 to-sky-50"
     >
       {/* Unique Animated Academic Achievement Background Scene */}
       <ResultSearchSceneBg />

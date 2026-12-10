@@ -73,27 +73,19 @@ export function LiveVisitorCounter() {
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
       <div className="flex items-center justify-between">
-        <span
-          className={`text-xs text-slate-400 flex items-center gap-2 ${
-            language === "en" ? "font-english" : ""
-          }`}
-        >
+        <span className="text-xs text-slate-400 flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
           {tText(UI_LABELS.footer.todayVisitor, language)}
         </span>
-        <span className="font-english font-extrabold text-lg text-white tabular-nums">
+        <span className="font-heading font-extrabold text-lg text-white tabular-nums">
           {formatNum(counts.today)}
         </span>
       </div>
       <div className="border-t border-slate-800 pt-2.5 flex items-center justify-between">
-        <span
-          className={`text-xs text-slate-400 ${
-            language === "en" ? "font-english" : ""
-          }`}
-        >
+        <span className="text-xs text-slate-400">
           {tText(UI_LABELS.footer.totalVisitor, language)}
         </span>
-        <span className="font-english font-extrabold text-lg text-amber-brand-400 tabular-nums">
+        <span className="font-heading font-extrabold text-lg text-amber-brand-400 tabular-nums">
           {formatNum(counts.total)}
         </span>
       </div>

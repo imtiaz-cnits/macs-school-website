@@ -106,10 +106,7 @@ export function GallerySection() {
                 onClick={() => openGalleryModal(globalIndex)}
                 className={`w-full text-left cursor-pointer group rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br ${item.bg} p-4 sm:p-6 text-white aspect-[16/10] sm:aspect-[16/11] flex flex-col justify-between relative shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300`}
               >
-                <div className="flex items-center justify-between w-full z-10">
-                  <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
-                    {tText(item.catName, language)}
-                  </span>
+                <div className="flex items-center justify-end w-full z-10">
                   <span className="w-9 h-9 rounded-full bg-white/15 group-hover:bg-amber-brand-500 group-hover:text-slate-950 flex items-center justify-center transition-colors">
                     {item.category === "video" ? (
                       <PlayCircle className="w-4 h-4" />

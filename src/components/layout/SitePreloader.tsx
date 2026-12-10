@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import schoolLogo from "@/assets/logo.png";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { useSiteUI } from "@/context/SiteUIContext";
 
 /**
  * Modern 3-second Logo Preloader displayed on initial load and full page reload.
  */
 export function SitePreloader() {
+  const { markPreloaderDone } = useSiteUI();
   const [phase, setPhase] = useState<"showing" | "fading" | "hidden">("showing");
 
   useEffect(() => {
@@ -21,6 +23,7 @@ export function SitePreloader() {
     const hideTimer = setTimeout(() => {
       setPhase("hidden");
       document.body.style.overflow = prevOverflow;
+      markPreloaderDone();
     }, 3000);
 
     return () => {
@@ -28,7 +31,7 @@ export function SitePreloader() {
       clearTimeout(hideTimer);
       document.body.style.overflow = prevOverflow;
     };
-  }, []);
+  }, [markPreloaderDone]);
 
   if (phase === "hidden") return null;
 

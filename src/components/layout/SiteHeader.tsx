@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { TopUtilityBar } from "./TopUtilityBar";
 import { BrandHeader } from "./BrandHeader";
 import { MainNavbar } from "./MainNavbar";
 import { MobileNavDrawer } from "./MobileNavDrawer";
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const isLoginPage = pathname === "/login";
   const topBarRef = useRef<HTMLDivElement>(null);
   const [topBarHeight, setTopBarHeight] = useState<number>(37);
 
   useEffect(() => {
+    if (isLoginPage) return;
     const el = topBarRef.current;
     if (!el) return;
 
@@ -31,7 +35,9 @@ export function SiteHeader() {
 
     window.addEventListener("resize", updateHeight);
     return () => window.removeEventListener("resize", updateHeight);
-  }, []);
+  }, [isLoginPage]);
+
+  if (isLoginPage) return null;
 
   return (
     <>

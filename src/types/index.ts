@@ -159,6 +159,7 @@ export interface LeadershipProfile {
   signature: LocalizedText;
   cardGradient: string;
   avatarAccent: string;
+  photoUrl?: string;
 }
 
 export interface PrincipalRecord {

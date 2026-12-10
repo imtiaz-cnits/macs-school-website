@@ -3,16 +3,15 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
   Award,
   BookOpen,
   CheckCircle2,
-  ChevronRight,
   DownloadCloud,
   Eye,
   EyeOff,
   GraduationCap,
-  Home,
   KeyRound,
   Lock,
   LogIn,
@@ -25,7 +24,7 @@ import { Container } from "@/components/ui/Container";
 import { BrandEmblem } from "@/components/layout/BrandEmblem";
 import { LoginSceneBg } from "./LoginSceneBg";
 import { useSiteUI } from "@/context/SiteUIContext";
-import { SITE_INFO, UI_LABELS, tText } from "@/data/siteData";
+import { SITE_INFO, tText } from "@/data/siteData";
 
 interface LoggedInStudent {
   username: string;
@@ -80,29 +79,22 @@ export function StudentLoginPageClient() {
   };
 
   return (
-    <main className="relative min-h-[calc(100vh-140px)] overflow-hidden bg-slate-50 flex items-center py-8 sm:py-12 lg:py-16">
+    <section className="relative min-h-screen lg:h-screen lg:overflow-hidden bg-slate-50 flex items-center justify-center pt-16 pb-8 sm:py-16 lg:py-8">
       {/* Login-Related Animated SVG Background */}
       <LoginSceneBg />
 
-      <Container className="relative z-10">
-        {/* Top Breadcrumb */}
-        <nav
-          aria-label={isBn ? "ব্রেডক্রাম্ব" : "Breadcrumb"}
-          className="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-slate-600 mb-5 sm:mb-7"
+      {/* Top-Left Back to Website Button */}
+      <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-20">
+        <Link
+          href="/"
+          className="group inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white/90 hover:bg-emerald-brand-800 text-emerald-brand-900 hover:text-white border border-emerald-brand-200/90 hover:border-emerald-brand-700 shadow-sm hover:shadow-md backdrop-blur-md font-heading font-bold text-xs sm:text-sm transition-all duration-200"
         >
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1 hover:text-emerald-brand-800 transition-colors font-medium"
-          >
-            <Home className="w-3.5 h-3.5" />
-            <span>{tText(UI_LABELS.nav.home, language)}</span>
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-emerald-brand-800 font-bold">
-            {isBn ? "শিক্ষার্থী লগইন" : "Student Login"}
-          </span>
-        </nav>
+          <ArrowLeft className="w-4 h-4 text-emerald-brand-700 group-hover:text-amber-brand-300 group-hover:-translate-x-0.5 transition-all" />
+          <span>{isBn ? "ওয়েবসাইটে ফিরে যান" : "Back to Website"}</span>
+        </Link>
+      </div>
 
+      <Container className="relative z-10 w-full">
         <div className="max-w-4xl mx-auto">
           {loggedInStudent ? (
             /* Logged-In Student Portal Welcome Card */
@@ -207,7 +199,7 @@ export function StudentLoginPageClient() {
             /* Main Student-Only Login Card (2-Column Split on Desktop, Stacked on Mobile) */
             <div className="bg-white/95 backdrop-blur-md rounded-3xl border border-emerald-brand-200/80 shadow-2xl shadow-emerald-brand-950/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 animate-scale-in">
               {/* Left Brand & Student Portal Info Panel (5 Cols) */}
-              <div className="lg:col-span-5 bg-gradient-to-br from-emerald-brand-950 via-emerald-brand-800 to-emerald-brand-900 text-white p-6 sm:p-8 flex flex-col justify-between gap-6 relative overflow-hidden">
+              <div className="lg:col-span-5 bg-gradient-to-br from-emerald-brand-950 via-emerald-brand-800 to-emerald-brand-900 text-white p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-5 relative overflow-hidden">
                 {/* Decorative soft glow */}
                 <div
                   aria-hidden="true"
@@ -283,7 +275,7 @@ export function StudentLoginPageClient() {
               </div>
 
               {/* Right Student Login Form (7 Cols) */}
-              <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-6">
+              <div className="lg:col-span-7 p-5 sm:p-7 lg:p-8 flex flex-col justify-center space-y-5">
                 <div className="space-y-1.5">
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-brand-800 bg-emerald-brand-50 border border-emerald-brand-200 px-3 py-1 rounded-full">
                     <KeyRound className="w-3.5 h-3.5 text-amber-brand-600" />
@@ -409,6 +401,6 @@ export function StudentLoginPageClient() {
           )}
         </div>
       </Container>
-    </main>
+    </section>
   );
 }

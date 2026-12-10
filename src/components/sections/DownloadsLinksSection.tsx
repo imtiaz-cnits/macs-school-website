@@ -93,9 +93,7 @@ export function DownloadsLinksSection() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-xl bg-white hover:bg-emerald-brand-50 border border-slate-200/80 hover:border-emerald-brand-300 font-medium text-slate-800 transition-all duration-200 ${
-                      language === "en" ? "font-english" : ""
-                    }`}
+                    className="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-xl bg-white hover:bg-emerald-brand-50 border border-slate-200/80 hover:border-emerald-brand-300 font-medium text-slate-800 transition-all duration-200"
                   >
                     <span className="truncate">
                       {tText(link.label, language)}

@@ -24,26 +24,14 @@ export function BrandHeader() {
         >
           <BrandEmblem sizeClass="w-12 h-12 sm:w-14 sm:h-14 md:w-[60px] md:h-[60px]" />
           <div className="min-w-0">
-            <span
-              className={`block font-extrabold text-[19px] sm:text-2xl md:text-[26px] tracking-tight text-emerald-brand-900 group-hover:text-emerald-brand-700 transition-colors leading-tight truncate ${
-                language === "en" ? "font-english" : "font-heading"
-              }`}
-            >
+            <span className="block font-heading font-extrabold text-[19px] sm:text-2xl md:text-[26px] tracking-tight text-emerald-brand-900 group-hover:text-emerald-brand-700 transition-colors leading-tight truncate">
               {tText(SITE_INFO.name, language)}
             </span>
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1">
-              <span
-                className={`text-[11.5px] sm:text-[13px] font-medium text-slate-700 leading-tight truncate ${
-                  language === "en" ? "font-english-secondary" : "font-heading"
-                }`}
-              >
+              <span className="font-sans text-[11.5px] sm:text-[13px] font-medium text-slate-700 leading-tight truncate">
                 {tText(SITE_INFO.location, language)}
               </span>
-              <span
-                className={`inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-brand-100/90 border border-emerald-brand-200 text-emerald-brand-800 text-[10px] sm:text-[11px] font-bold leading-none shrink-0 ${
-                  language === "en" ? "font-english" : "font-heading"
-                }`}
-              >
+              <span className="inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-brand-100/90 border border-emerald-brand-200 text-emerald-brand-800 font-heading text-[10px] sm:text-[11px] font-bold leading-none shrink-0">
                 {tText(SITE_INFO.establishedBadge, language)}
               </span>
             </div>

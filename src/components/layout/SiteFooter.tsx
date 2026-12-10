@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, type MouseEvent } from "react";
+import { usePathname } from "next/navigation";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { LiveVisitorCounter } from "./LiveVisitorCounter";
@@ -8,14 +10,30 @@ import { SITE_INFO, UI_LABELS, tText } from "@/data/siteData";
 import { getCurrentYear } from "@/lib/dateUtils";
 
 export function SiteFooter() {
+  const pathname = usePathname();
   const { openInfoModal, language } = useSiteUI();
+  const [torch, setTorch] = useState({ x: 700, y: 85, active: false });
+
+  if (pathname === "/login") return null;
+
   const currentYear = getCurrentYear();
   const isBn = language === "bn";
+  const displayBrandName = isBn
+    ? SITE_INFO.name.bn
+    : SITE_INFO.name.en.toUpperCase();
+
+  const handleTorchMove = (e: MouseEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = ((e.clientX - rect.left) / rect.width) * 1400;
+    const y = ((e.clientY - rect.top) / rect.height) * 175;
+    setTorch({ x, y, active: true });
+  };
 
   return (
     <footer
       id="footer-contact"
-      className="print:hidden relative overflow-hidden scroll-mt-[114px] sm:scroll-mt-[110px] bg-slate-950 text-slate-300 pt-8 pb-6 sm:pt-14 sm:pb-8 border-t border-emerald-brand-900/60"
+      className="print:hidden relative overflow-hidden scroll-mt-[114px] sm:scroll-mt-[110px] bg-slate-950 text-slate-300 pt-8 pb-0 sm:pt-14 sm:pb-0 border-t border-emerald-brand-900/60"
     >
       {/* Animated Ambient Gradient Glow Orbs & Subtle Grid Backdrop */}
       <div
@@ -89,15 +107,9 @@ export function SiteFooter() {
             <ul className="space-y-3 text-sm text-slate-400">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-amber-brand-400 shrink-0 mt-1" />
-                <span className={language === "en" ? "font-english" : ""}>
-                  {tText(SITE_INFO.location, language)}
-                </span>
+                <span>{tText(SITE_INFO.location, language)}</span>
               </li>
-              <li
-                className={`flex items-center gap-2.5 ${
-                  language === "en" ? "font-english" : ""
-                }`}
-              >
+              <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-amber-brand-400 shrink-0" />
                 <a
                   href={SITE_INFO.primaryPhoneHref}
@@ -106,7 +118,7 @@ export function SiteFooter() {
                   {tText(SITE_INFO.phones, language)}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5 font-english">
+              <li className="flex items-center gap-2.5 font-english-secondary">
                 <Mail className="w-4 h-4 text-amber-brand-400 shrink-0" />
                 <a
                   href={SITE_INFO.emailHref}
@@ -181,49 +193,153 @@ export function SiteFooter() {
 
           {/* Col 4: Live Dynamic Cross-Device Visitor Counter */}
           <div className="space-y-3">
-            <h4
-              className={`font-heading text-white font-bold text-base ${
-                language === "en" ? "font-english" : ""
-              }`}
-            >
+            <h4 className="font-heading text-white font-bold text-base">
               {tText(UI_LABELS.footer.visitorHeading, language)}
             </h4>
             <LiveVisitorCounter />
           </div>
         </div>
 
-        {/* Giant Bilingual School Name Watermark with Smooth Bottom Fade Overlay */}
-        <div
-          aria-hidden="true"
-          className="relative pt-6 pb-1 sm:pt-10 sm:pb-2 overflow-hidden select-none text-center"
-        >
-          <p
-            className={`font-extrabold tracking-tight leading-[1.06] bg-gradient-to-b from-white via-emerald-100/85 to-slate-950/15 bg-clip-text text-transparent whitespace-nowrap text-[clamp(1.75rem,6.6vw,6rem)] ${
-              language === "en" ? "font-english" : "font-heading"
-            }`}
-          >
-            {tText(SITE_INFO.name, language)}
-          </p>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent" />
-        </div>
-
-        {/* Bottom Copyright (Dynamic Year) & Highlighted Developer Credit */}
-        <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs text-slate-400 text-center sm:text-left">
-          <p className="font-english text-center sm:text-left">
+        {/* Copyright Row ABOVE the Giant Brand Name */}
+        <div className="py-5 border-b border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs text-slate-400 text-center sm:text-left">
+          <p className="font-english-secondary text-center sm:text-left">
             Copyright © {currentYear} MACS School &amp; College. All Rights
             Reserved
           </p>
-          <p className="font-english text-slate-400 text-center sm:text-right">
+          <p className="font-english-secondary text-slate-400 text-center sm:text-right">
             Developed by{" "}
             <a
               href={SITE_INFO.developerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-extrabold text-amber-brand-400 hover:text-amber-brand-300 underline decoration-amber-brand-400/60 underline-offset-4 transition-colors"
+              className="font-english font-extrabold text-amber-brand-400 hover:text-amber-brand-300 underline decoration-amber-brand-400/60 underline-offset-4 transition-colors"
             >
               {SITE_INFO.developerName}
             </a>
           </p>
+        </div>
+
+        {/* Full-Width Stretched Subtle Dark Brand Name at Very Bottom with Torch-Light Hover Spotlight */}
+        <div className="relative pt-3 sm:pt-5 pb-0 overflow-hidden select-none">
+          <svg
+            viewBox="0 0 1400 175"
+            onMouseMove={handleTorchMove}
+            onMouseEnter={handleTorchMove}
+            onMouseLeave={() => setTorch((prev) => ({ ...prev, active: false }))}
+            className="w-full h-auto block cursor-crosshair"
+            role="img"
+            aria-label={displayBrandName}
+          >
+            <defs>
+              {/* Subtle Moody Dark Charcoal Gradient (Matches 1st reference image) */}
+              <linearGradient id="footerBrandBaseGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#334155" stopOpacity="0.62" />
+                <stop offset="52%" stopColor="#1E293B" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#020617" stopOpacity="0.06" />
+              </linearGradient>
+
+              {/* Torch-Illuminated Bright Text Gradient */}
+              <linearGradient id="footerBrandLitGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
+                <stop offset="58%" stopColor="#A7F3D0" stopOpacity="0.92" />
+                <stop offset="100%" stopColor="#FBBF24" stopOpacity="0.55" />
+              </linearGradient>
+
+              {/* Dynamic Radial Torch Beam Mask */}
+              <radialGradient
+                id="footerTorchMaskGrad"
+                gradientUnits="userSpaceOnUse"
+                cx={torch.x}
+                cy={torch.y}
+                r="245"
+              >
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+                <stop offset="48%" stopColor="#FFFFFF" stopOpacity="0.82" />
+                <stop offset="78%" stopColor="#FFFFFF" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+              </radialGradient>
+
+              {/* Soft Ambient Torch Glow Backdrop */}
+              <radialGradient
+                id="footerTorchAuraGrad"
+                gradientUnits="userSpaceOnUse"
+                cx={torch.x}
+                cy={torch.y}
+                r="260"
+              >
+                <stop offset="0%" stopColor="#10B981" stopOpacity="0.22" />
+                <stop offset="55%" stopColor="#F59E0B" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="#020617" stopOpacity="0" />
+              </radialGradient>
+
+              <mask id="footerTorchMask">
+                <rect
+                  x="0"
+                  y="0"
+                  width="1400"
+                  height="175"
+                  fill="url(#footerTorchMaskGrad)"
+                />
+              </mask>
+            </defs>
+
+            {/* Subtle Torch Glow Halo on Hover */}
+            <rect
+              x="0"
+              y="0"
+              width="1400"
+              height="175"
+              fill="url(#footerTorchAuraGrad)"
+              className={`transition-opacity duration-300 pointer-events-none ${
+                torch.active ? "opacity-100" : "opacity-0"
+              }`}
+            />
+
+            {/* Layer 1: Always-Visible Subtle Dark Watermark Stretched Full Container Width */}
+            <text
+              x="700"
+              y="142"
+              textAnchor="middle"
+              textLength="1392"
+              lengthAdjust="spacingAndGlyphs"
+              fill="url(#footerBrandBaseGrad)"
+              fontSize={isBn ? "132" : "116"}
+              fontWeight="900"
+              letterSpacing={isBn ? "0" : "-2"}
+              className={isBn ? "font-heading" : "font-english"}
+            >
+              {displayBrandName}
+            </text>
+
+            {/* Layer 2: Torch-Light Spotlight Revealed Text on Hover */}
+            <g
+              mask="url(#footerTorchMask)"
+              className={`transition-opacity duration-300 pointer-events-none ${
+                torch.active ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <text
+                x="700"
+                y="142"
+                textAnchor="middle"
+                textLength="1392"
+                lengthAdjust="spacingAndGlyphs"
+                fill="url(#footerBrandLitGrad)"
+                stroke="#34D399"
+                strokeOpacity="0.35"
+                strokeWidth="1.2"
+                fontSize={isBn ? "132" : "116"}
+                fontWeight="900"
+                letterSpacing={isBn ? "0" : "-2"}
+                className={isBn ? "font-heading" : "font-english"}
+              >
+                {displayBrandName}
+              </text>
+            </g>
+          </svg>
+
+          {/* Subtle Bottom Dark Fade Overlay Veil */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
         </div>
       </Container>
     </footer>

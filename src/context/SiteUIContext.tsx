@@ -27,6 +27,9 @@ interface SiteUIContextValue {
   setLanguage: (lang: Language) => void;
   isLangTransitioning: boolean;
 
+  isPreloaderDone: boolean;
+  markPreloaderDone: () => void;
+
   activeNavKey: NavMenuKey;
   selectNavKey: (key: NavMenuKey) => void;
   registerNavSection: (sectionId: string, navKey: NavMenuKey, el: HTMLElement | null) => void;
@@ -77,12 +80,43 @@ const SiteUIContext = createContext<SiteUIContextValue | null>(null);
 
 const LANG_STORAGE_KEY = "macs_site_language";
 
+/**
+ * Dynamically binds the active Primary (Heading) and Secondary (Body) fonts
+ * on the root <html> element whenever the site language changes:
+ * - English ("en"): Primary = Geologica, Secondary = Google Sans
+ * - Bangla  ("bn"): Primary = Hind Siliguri, Secondary = Noto Sans Bengali
+ */
+function syncDocumentLanguageFonts(lang: Language) {
+  const root = document.documentElement;
+  root.lang = lang;
+  if (lang === "en") {
+    root.style.setProperty(
+      "--macs-font-primary",
+      "var(--font-geologica), var(--font-google-sans), sans-serif",
+    );
+    root.style.setProperty(
+      "--macs-font-secondary",
+      "var(--font-google-sans), var(--font-geologica), sans-serif",
+    );
+  } else {
+    root.style.setProperty(
+      "--macs-font-primary",
+      "var(--font-hind-siliguri), var(--font-geologica), sans-serif",
+    );
+    root.style.setProperty(
+      "--macs-font-secondary",
+      "var(--font-noto-bengali), var(--font-google-sans), sans-serif",
+    );
+  }
+}
+
 export function SiteUIProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   // Always defaults to Bangla ("bn") on first visit
   const [language, setLanguageState] = useState<Language>("bn");
   const [isLangTransitioning, setIsLangTransitioning] = useState(false);
+  const [isPreloaderDone, setIsPreloaderDone] = useState(false);
 
   const [homeActiveNav, setHomeActiveNav] = useState<NavMenuKey>("home");
   const sectionsMapRef = useRef<Map<string, { el: HTMLElement; navKey: NavMenuKey }>>(
@@ -121,15 +155,21 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
     }
 
     if (saved === "bn" || saved === "en") {
-      document.documentElement.lang = saved;
+      syncDocumentLanguageFonts(saved);
       if (saved !== "bn") {
         const rafId = requestAnimationFrame(() => {
           setLanguageState(saved);
         });
         return () => cancelAnimationFrame(rafId);
       }
+    } else {
+      syncDocumentLanguageFonts("bn");
     }
   }, []);
+
+  useEffect(() => {
+    syncDocumentLanguageFonts(language);
+  }, [language]);
 
   const registerNavSection = useCallback(
     (sectionId: string, navKey: NavMenuKey, el: HTMLElement | null) => {
@@ -218,7 +258,7 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
     setIsLangTransitioning(true);
     setTimeout(() => {
       setLanguageState(nextLang);
-      document.documentElement.lang = nextLang;
+      syncDocumentLanguageFonts(nextLang);
       try {
         localStorage.setItem(LANG_STORAGE_KEY, nextLang);
       } catch {
@@ -227,6 +267,8 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
       setIsLangTransitioning(false);
     }, 120);
   }, []);
+
+  const markPreloaderDone = useCallback(() => setIsPreloaderDone(true), []);
 
   const openMobileMenu = useCallback(() => setIsMobileMenuOpen(true), []);
   const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
@@ -277,6 +319,8 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
         language,
         setLanguage,
         isLangTransitioning,
+        isPreloaderDone,
+        markPreloaderDone,
         activeNavKey,
         selectNavKey,
         registerNavSection,

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-heading: var(--font-hind-siliguri), var(--font-geologica), var(--font-google-sans), sans-serif;
-  --font-sans: var(--font-noto-bengali), var(--font-google-sans), var(--font-geologica), sans-serif;
+  --font-heading: var(--macs-font-primary, var(--font-hind-siliguri), var(--font-geologica), sans-serif);
+  --font-sans: var(--macs-font-secondary, var(--font-noto-bengali), var(--font-google-sans), sans-serif);
   --font-english: var(--font-geologica), var(--font-google-sans), sans-serif;
   --font-english-secondary: var(--font-google-sans), var(--font-geologica), sans-serif;
 }
@@ -89,6 +89,7 @@
   /* Footer Ambient Gradient Orb Animations */
   --animate-footer-orb: footerOrbDrift 14s ease-in-out infinite;
   --animate-footer-orb-alt: footerOrbDriftAlt 18s ease-in-out infinite;
+  --animate-card-cloud: cardCloudDrift 28s linear infinite;
 
   /* Widescreen Hero Slider Animations (Ken Burns, Caption Reveal, Shimmer, Progress) */
   --animate-ken-burns: kenBurnsSlow 7.5s ease-out forwards;
@@ -592,6 +593,15 @@
     }
     50% {
       transform: translate(-36px, 22px) scale(1.1);
+    }
+  }
+
+  @keyframes cardCloudDrift {
+    0% {
+      transform: translateX(-110px);
+    }
+    100% {
+      transform: translateX(480px);
     }
   }
 

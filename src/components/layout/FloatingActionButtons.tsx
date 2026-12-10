@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import { useSiteUI } from "@/context/SiteUIContext";
 import { SITE_INFO, UI_LABELS, tText } from "@/data/siteData";
 
 export function FloatingActionButtons() {
+  const pathname = usePathname();
+  const isLoginPage = pathname === "/login";
   const { language } = useSiteUI();
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    if (isLoginPage) return;
+
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight =
@@ -27,7 +32,9 @@ export function FloatingActionButtons() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isLoginPage]);
+
+  if (isLoginPage) return null;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });

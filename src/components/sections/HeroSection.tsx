@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { StaticImageData } from "next/image";
 import {
   ArrowRight,
@@ -34,22 +34,30 @@ const HERO_IMAGE_MAP: Record<HeroSlide["imageKey"], StaticImageData> = {
 const LIQUID_CTA_SHIMMER =
   "relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 after:content-[''] after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:w-[45%] after:bg-gradient-to-r after:from-transparent after:via-white/40 after:to-transparent after:-translate-x-[140%] after:-skew-x-12 hover:after:animate-liquid-shimmer";
 
+const TARGET_EST_YEAR = 2007;
+const TARGET_STUDENTS = 1200;
+const TARGET_PASS_RATE = 98;
+
 export function HeroSection() {
-  const { openAdmissionModal, language, registerNavSection } = useSiteUI();
+  const {
+    openAdmissionModal,
+    language,
+    registerNavSection,
+    isPreloaderDone,
+  } = useSiteUI();
   const [currentIdx, setCurrentIdx] = useState(0);
   const [cycleId, setCycleId] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
+  // Smooth animated counter values triggered right after preloader finishes
+  const [counts, setCounts] = useState({
+    estYear: 0,
+    students: 0,
+    passRate: 0,
+  });
+
   const isBn = language === "bn";
   const totalSlides = HERO_SLIDES.length;
-
-  const goToSlide = useCallback(
-    (index: number) => {
-      setCurrentIdx((index + totalSlides) % totalSlides);
-      setCycleId((c) => c + 1);
-    },
-    [totalSlides],
-  );
 
   const nextSlide = useCallback(() => {
     setCurrentIdx((prev) => (prev + 1) % totalSlides);
@@ -61,23 +69,70 @@ export function HeroSection() {
     setCycleId((c) => c + 1);
   }, [totalSlides]);
 
+  // Smooth auto-play carousel (paused on hover)
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(nextSlide, 6000);
+    return () => clearInterval(timer);
+  }, [isPaused, nextSlide]);
+
+  // Smooth easeOutCubic counter animation starting immediately once Preloader ends
+  useEffect(() => {
+    if (!isPreloaderDone) return;
+
+    let rafId = 0;
+    const duration = 1650;
+    let startTime = 0;
+
+    const tick = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      setCounts({
+        estYear: Math.round(eased * TARGET_EST_YEAR),
+        students: Math.round(eased * TARGET_STUDENTS),
+        passRate: Math.round(eased * TARGET_PASS_RATE),
+      });
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isPreloaderDone]);
+
   const activeSlide = HERO_SLIDES[currentIdx];
 
-  const numericCounter = isBn
-    ? `${toBengaliDigits(String(currentIdx + 1).padStart(2, "0"))} / ${toBengaliDigits(String(totalSlides).padStart(2, "0"))}`
-    : `${String(currentIdx + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+  const estDisplay = isBn
+    ? `স্থাপিত: ${toBengaliDigits(counts.estYear)}`
+    : `Est. ${counts.estYear}`;
+
+  const studentsFormatted = counts.students.toLocaleString("en-US");
+  const studentsDisplay = isBn
+    ? `${toBengaliDigits(studentsFormatted)}+ শিক্ষার্থী`
+    : `${studentsFormatted}+ Students`;
+
+  const passRateDisplay = isBn
+    ? `${toBengaliDigits(counts.passRate)}% পাসের হার`
+    : `${counts.passRate}% Pass Rate`;
+
+  const animatedStatValues = [estDisplay, studentsDisplay, passRateDisplay];
 
   return (
     <section
       ref={(el) => registerNavSection("hero", "home", el)}
-      className="relative bg-slate-50 pb-5 sm:pb-8 select-none"
+      className="relative bg-white pb-4 sm:pb-6 select-none"
     >
-      {/* Widescreen Landscape Image Slider Hero (index.html architecture in pure Next.js + Tailwind v4) */}
+      {/* Widescreen Landscape Image Slider Hero */}
       <div
         id="hero-slider-section"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative w-full min-h-[430px] sm:h-[465px] lg:h-[505px] overflow-hidden bg-emerald-brand-950 border-b border-emerald-brand-900/40"
+        className="relative w-full min-h-[390px] sm:h-[445px] lg:h-[490px] overflow-hidden bg-emerald-brand-950"
       >
         {/* Full-Bleed Crossfade Image Layers with Ken Burns Slow Zoom */}
         <div className="absolute inset-0 w-full h-full">
@@ -133,8 +188,8 @@ export function HeroSection() {
           className="pointer-events-none absolute top-3.5 right-3.5 sm:top-4 sm:right-8 w-8 h-8 sm:w-10 sm:h-10 border-t-2 border-r-2 border-amber-brand-400/40 rounded-tr-xl z-20"
         />
 
-        {/* Main Landscape Content Container (Extra bottom padding leaves room for floating stats bar below) */}
-        <Container className="relative z-20 h-full min-h-[430px] sm:min-h-0 flex flex-col justify-between pt-6 pb-11 sm:pt-8 sm:pb-14">
+        {/* Main Landscape Content Container */}
+        <Container className="relative z-20 h-full min-h-[390px] sm:min-h-0 flex flex-col justify-between pt-6 pb-11 sm:pt-8 sm:pb-14">
           {/* Left-Aligned Slogan, Subtitle, Liquid CTAs & Inline Trust Strip */}
           <div
             key={`${activeSlide.id}-${cycleId}`}
@@ -184,28 +239,27 @@ export function HeroSection() {
                 </button>
               </div>
 
-              {/* Compact Inline Trust Strip */}
-              <div className="hidden md:inline-flex items-center gap-2 text-xs font-semibold text-emerald-100/95 bg-emerald-brand-950/60 backdrop-blur-sm border border-emerald-500/30 px-3 py-1.5 rounded-xl w-fit">
+              {/* Compact Inline Trust Strip (Live Synced Counter Values) */}
+              <div className="hidden md:inline-flex items-center gap-2 text-xs font-semibold text-emerald-100/95 bg-emerald-brand-950/60 backdrop-blur-sm border border-emerald-500/30 px-3 py-1.5 rounded-xl w-fit tabular-nums">
                 <span className="text-amber-brand-300 font-bold">
-                  {tText(HERO_STATS[0].value, language)}
+                  {estDisplay}
                 </span>
                 <span className="text-emerald-500">•</span>
-                <span>{tText(HERO_STATS[2].value, language)}</span>
+                <span>{passRateDisplay}</span>
                 <span className="text-emerald-500">•</span>
-                <span>{tText(HERO_STATS[1].value, language)}</span>
+                <span>{studentsDisplay}</span>
               </div>
             </div>
           </div>
 
-          {/* Bottom Bar: Left Prev/Next Controls (Hidden on Mobile) + 3-Card Thumbnail Filmstrip Dock */}
-          <div className="flex items-end justify-between gap-3 pt-4">
-            {/* Sleek Prev / Next Arrows & Slide Counter (Desktop & Tablet Only) */}
-            <div className="hidden sm:flex items-center gap-2 shrink-0">
+          {/* Bottom Bar: Clean Prev / Next Arrows Only (Visible on Mobile, Tablet & Desktop) */}
+          <div className="flex items-center justify-between pt-3">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={prevSlide}
                 aria-label={isBn ? "পূর্ববর্তী স্লাইড" : "Previous slide"}
-                className="w-9 h-9 rounded-xl bg-white/12 hover:bg-amber-brand-400 text-white hover:text-slate-950 backdrop-blur-md border border-white/25 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-white/15 hover:bg-amber-brand-400 text-white hover:text-slate-950 backdrop-blur-md border border-white/25 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -213,81 +267,18 @@ export function HeroSection() {
                 type="button"
                 onClick={nextSlide}
                 aria-label={isBn ? "পরবর্তী স্লাইড" : "Next slide"}
-                className="w-9 h-9 rounded-xl bg-white/12 hover:bg-amber-brand-400 text-white hover:text-slate-950 backdrop-blur-md border border-white/25 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-white/15 hover:bg-amber-brand-400 text-white hover:text-slate-950 backdrop-blur-md border border-white/25 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
-              <span
-                className={`inline-block text-xs font-bold text-emerald-200/90 ml-1 tracking-wider ${
-                  language === "en" ? "font-english" : "font-heading"
-                }`}
-              >
-                {numericCounter}
-              </span>
-            </div>
-
-            {/* Floating Glassmorphic 3-Card Interactive Thumbnail Filmstrip Dock (All 3 side-by-side on Mobile) */}
-            <div className="grid grid-cols-3 gap-1.5 w-full sm:w-auto sm:flex sm:items-center sm:gap-2.5">
-              {HERO_SLIDES.map((slide, idx) => {
-                const isActive = idx === currentIdx;
-                const thumbSrc = slide.imageUrl ?? HERO_IMAGE_MAP[slide.imageKey];
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => goToSlide(idx)}
-                    className={`group relative flex items-center gap-1.5 sm:gap-2.5 p-1.5 sm:p-2 rounded-xl backdrop-blur-md border transition-all duration-300 text-left overflow-hidden min-w-0 sm:shrink-0 cursor-pointer ${
-                      isActive
-                        ? "bg-emerald-brand-950/85 border-amber-brand-400 shadow-lg shadow-black/30 sm:w-48 lg:w-52"
-                        : "bg-slate-950/55 hover:bg-emerald-brand-950/75 border-white/20 sm:w-40 lg:w-44 opacity-85 hover:opacity-100"
-                    }`}
-                  >
-                    <div className="w-7 h-7 sm:w-11 sm:h-11 rounded-md sm:rounded-lg overflow-hidden shrink-0 bg-emerald-brand-900 border border-white/15 relative">
-                      <OptimizedImage
-                        src={thumbSrc}
-                        alt={tText(slide.shortLabel, language)}
-                        fill
-                        sizes="48px"
-                        className="object-cover group-hover:scale-110 transition-transform duration-300"
-                      />
-                      <span className="hidden sm:inline-block absolute bottom-0.5 right-0.5 bg-slate-950/85 text-amber-brand-300 text-[9px] font-bold px-1 rounded leading-tight">
-                        {tText(slide.slideNumber, language)}
-                      </span>
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="text-[9px] sm:text-[10px] font-bold text-amber-brand-300 leading-none mb-0.5 sm:mb-1 truncate">
-                        {isBn ? "স্লাইড" : "Slide"}{" "}
-                        {tText(slide.slideNumber, language)}
-                      </div>
-                      <div className="text-[9.5px] sm:text-xs font-semibold text-white truncate leading-tight">
-                        {tText(slide.shortLabel, language)}
-                      </div>
-                    </div>
-
-                    {/* Animated Golden Progress Bar on Active Card */}
-                    <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/15">
-                      {isActive && (
-                        <div
-                          key={`bar-${slide.id}-${cycleId}`}
-                          onAnimationEnd={nextSlide}
-                          className={`h-full w-full origin-left bg-amber-brand-400 animate-hero-progress ${
-                            isPaused ? "[animation-play-state:paused]" : ""
-                          }`}
-                        />
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
             </div>
           </div>
         </Container>
       </div>
 
-      {/* 2nd Image Floating Compact Bottom Stats Banner (Fully Responsive Mobile/Tablet/Desktop) */}
+      {/* Floating Compact Bottom Stats Banner with Animated Post-Preloader Counters on Pure White Backdrop */}
       <Container className="relative z-30 -mt-6 sm:-mt-8">
-        <div className="max-w-4xl mx-auto rounded-2xl bg-white/95 backdrop-blur-md border border-emerald-brand-100 shadow-soft grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 overflow-hidden">
+        <div className="max-w-4xl mx-auto rounded-2xl bg-white border border-emerald-brand-100 shadow-soft grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 overflow-hidden">
           {HERO_STATS.map((stat, idx) => (
             <div
               key={stat.id}
@@ -306,13 +297,13 @@ export function HeroSection() {
               </span>
               <div className="min-w-0">
                 <p
-                  className={`font-heading text-base sm:text-lg font-extrabold leading-tight ${
+                  className={`font-heading text-base sm:text-lg font-extrabold leading-tight tabular-nums ${
                     stat.accent === "amber"
                       ? "text-amber-brand-600"
                       : "text-emerald-brand-900"
                   }`}
                 >
-                  {tText(stat.value, language)}
+                  {animatedStatValues[idx]}
                 </p>
                 <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">
                   {tText(stat.label, language)}

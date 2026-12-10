@@ -63,14 +63,15 @@ Every current and future page or section **must** maintain identical visual iden
   - Subtle nested surface: `bg-slate-50`
   - Text hierarchy: `text-slate-900` (headings), `text-slate-700` / `text-slate-600` (body), `text-slate-500` (metadata)
 
-### Typography Classes
-- `font-heading` — Bengali & display headings (`Hind Siliguri` + `Geologica` primary English)
-- `font-sans` — Default Bengali & body text (`Noto Sans Bengali` + `Google Sans` secondary English)
-- `font-english` — Primary English branding, titles, numeric codes, and labels (`Geologica` + `Google Sans` fallback)
-- `font-english-secondary` — Secondary English supporting labels and addresses (`Google Sans` + `Geologica` fallback)
+### Typography Classes (Automatic Language-Aware Dual Fonts)
+- Switching language automatically swaps BOTH Primary (`font-heading`) and Secondary (`font-sans`) fonts globally via root CSS custom properties (`--macs-font-primary`, `--macs-font-secondary`) synced in `SiteUIContext`:
+  - **Bangla (`bn`)**: Primary (`font-heading`) = `Hind Siliguri` | Secondary (`font-sans`) = `Noto Sans Bengali`
+  - **English (`en`)**: Primary (`font-heading`) = `Geologica` | Secondary (`font-sans`) = `Google Sans`
+- `font-english` — Explicit English Primary (`Geologica` + `Google Sans` fallback) for fixed Latin codes/numbers.
+- `font-english-secondary` — Explicit English Secondary (`Google Sans` + `Geologica` fallback) for fixed Latin emails/copyright labels.
 
 ### Surface & Shape Consistency
-- Section containers: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` via `<Container />`
+- Section containers: `max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8` via `<Container />`
 - Major cards & modals: `rounded-3xl`
 - Nested cards & panels: `rounded-2xl`
 - Buttons, inputs, tabs, dropdown triggers: `rounded-xl`
@@ -144,7 +145,7 @@ Every page and component must be verified and clean across all device tiers with
 - **Mobile**: `< 640px` (`default`) — Off-canvas left-to-right navbar, stacked single-column grids, box-type table cards, full-width touch-friendly buttons.
 - **Tablet**: `640px – 1023px` (`sm`, `md`) — 2-column grids, balanced header actions, off-canvas drawer.
 - **Laptop**: `1024px – 1279px` (`lg`) — Full desktop horizontal mega-menu navbar, 12-column split Bento layouts, desktop tables.
-- **PC / Wide Desktop**: `1280px+` (`xl`, `2xl`) — Comfortable breathing room inside `max-w-7xl` container.
+- **PC / Wide Desktop**: `1280px+` (`xl`, `2xl`) — Comfortable breathing room inside `max-w-[1400px]` container.
 
 ---
 
