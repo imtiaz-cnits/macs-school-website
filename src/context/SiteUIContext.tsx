@@ -356,7 +356,9 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
         setActiveResultCat,
       }}
     >
-      {children}
+      <div className={!isPreloaderDone ? "h-screen overflow-hidden" : undefined}>
+        {children}
+      </div>
     </SiteUIContext.Provider>
   );
 }

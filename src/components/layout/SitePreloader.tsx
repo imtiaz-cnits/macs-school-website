@@ -13,8 +13,13 @@ export function SitePreloader() {
   const [phase, setPhase] = useState<"showing" | "fading" | "hidden">("showing");
 
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
 
     const fadeTimer = setTimeout(() => {
       setPhase("fading");
@@ -22,14 +27,16 @@ export function SitePreloader() {
 
     const hideTimer = setTimeout(() => {
       setPhase("hidden");
-      document.body.style.overflow = prevOverflow;
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
       markPreloaderDone();
     }, 3000);
 
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
-      document.body.style.overflow = prevOverflow;
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
     };
   }, [markPreloaderDone]);
 
@@ -39,24 +46,22 @@ export function SitePreloader() {
     <div
       role="status"
       aria-label="ওয়েবসাইট লোড হচ্ছে"
-      className={`print:hidden fixed inset-0 z-[100] bg-gradient-to-br from-emerald-brand-950 via-emerald-brand-900 to-emerald-brand-950 flex flex-col items-center justify-center p-6 transition-all duration-400 ease-out ${
+      className={`print:hidden fixed inset-0 w-screen h-screen overflow-hidden z-[100] bg-gradient-to-br from-emerald-brand-950 via-emerald-brand-900 to-emerald-brand-950 flex flex-col items-center justify-center p-6 transition-all duration-400 ease-out ${
         phase === "fading"
           ? "opacity-0 scale-105 pointer-events-none"
           : "opacity-100 scale-100"
       }`}
     >
-      {/* Logo Crest with Orbital Ring */}
+      {/* Clean Logo Crest with Orbital Ring (No Overlay / No Shadow Box) */}
       <div className="relative flex items-center justify-center">
-        <span className="absolute w-36 h-36 sm:w-40 sm:h-40 rounded-full border-2 border-dashed border-amber-brand-400/50 animate-spin [animation-duration:10s]" />
-        <span className="absolute w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-amber-brand-400/15 animate-ping [animation-duration:2.2s]" />
-        <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-2.5 shadow-2xl ring-4 ring-amber-brand-400/80 flex items-center justify-center animate-scale-in">
+        <span className="pointer-events-none absolute w-36 h-36 sm:w-40 sm:h-40 rounded-full border-2 border-dashed border-amber-brand-400/60 animate-spin [animation-duration:10s]" />
+        <div className="relative z-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-2.5 ring-4 ring-amber-brand-400/80 flex items-center justify-center overflow-hidden animate-scale-in">
           <OptimizedImage
             src={schoolLogo}
             alt="MACS School & College"
             width={112}
             height={112}
             priority
-            placeholder="blur"
             className="w-full h-full object-contain"
           />
         </div>
