@@ -7,14 +7,25 @@ import { SscSuccessSection } from "@/components/sections/SscSuccessSection";
 import { InstitutionalRecordsSection } from "@/components/sections/InstitutionalRecordsSection";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { DownloadsLinksSection } from "@/components/sections/DownloadsLinksSection";
+import {
+  getPublicEvents,
+  getPublicNotices,
+} from "@/lib/server/websiteContent";
 
-export default function HomePage() {
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const [notices, events] = await Promise.all([
+    getPublicNotices(),
+    getPublicEvents(),
+  ]);
+
   return (
     <>
       <NoticeTicker />
       <HeroSection />
       <AboutSection />
-      <NewsAndNoticeSection />
+      <NewsAndNoticeSection notices={notices} events={events} />
       <ResultSearchSection />
       <SscSuccessSection />
       <InstitutionalRecordsSection />

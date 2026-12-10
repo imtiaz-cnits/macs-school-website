@@ -1,46 +1,27 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
+const SAFE_MEDIA_PROXY_PATTERN =
+  /^\/api\/media\/(notices|events)\/[A-Za-z0-9._/-]+$/;
 
-interface ApiFetchOptions {
-  tags?: string[];
-  revalidate?: number | false;
-}
-
-/**
- * Unified API helper ready for PHP Laravel REST API + Next.js On-Demand ISR.
- * When NEXT_PUBLIC_API_BASE_URL is configured, fetches live data from Laravel;
- * otherwise safely returns the provided fallback dataset so UI stays instant.
- */
-export async function fetchFromApi<T>(
-  endpoint: string,
-  fallback: T,
-  options: ApiFetchOptions = {},
-): Promise<T> {
-  if (!API_BASE_URL) {
-    return fallback;
+function isSafeDownloadTarget(url: string): boolean {
+  if (
+    SAFE_MEDIA_PROXY_PATTERN.test(url) &&
+    !url.includes("..") &&
+    !url.includes("\\")
+  ) {
+    return true;
   }
 
   try {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      headers: { Accept: "application/json" },
-      next: {
-        revalidate: options.revalidate ?? 300,
-        tags: options.tags,
-      },
-    });
-
-    if (!response.ok) {
-      return fallback;
-    }
-
-    return (await response.json()) as T;
+    const parsed = new URL(url);
+    return parsed.protocol === "https:";
   } catch {
-    return fallback;
+    return false;
   }
 }
 
 /**
- * Triggers a clean download for a real Laravel file URL or creates a local
- * downloadable document preview when running with demo data.
+ * Triggers a clean download for a same-origin proxied media file (`/api/media/...`)
+ * or validated HTTPS URL, falling back to a local demo text document when running
+ * with static placeholder entries.
  */
 export function triggerResourceDownload(params: {
   fileName: string;
@@ -49,8 +30,11 @@ export function triggerResourceDownload(params: {
   date: string;
   downloadUrl?: string;
 }) {
-  if (params.downloadUrl && params.downloadUrl.startsWith("http")) {
-    window.open(params.downloadUrl, "_blank", "noopener,noreferrer");
+  if (params.downloadUrl && isSafeDownloadTarget(params.downloadUrl)) {
+    const targetUrl = params.downloadUrl.startsWith("/api/media/")
+      ? `${params.downloadUrl}${params.downloadUrl.includes("?") ? "&" : "?"}download=1`
+      : params.downloadUrl;
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
     return;
   }
 
@@ -62,8 +46,7 @@ export function triggerResourceDownload(params: {
     `Document : ${params.title}`,
     `Published: ${params.date}`,
     "",
-    "Note: Connect NEXT_PUBLIC_API_BASE_URL to your Laravel backend to",
-    "stream the official signed PDF attachment directly from storage.",
+    "No PDF file is attached to this notice.",
   ].join("\n");
 
   const blob = new Blob([content], { type: "text/plain;charset=utf-8" });

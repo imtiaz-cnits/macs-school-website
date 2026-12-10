@@ -19,7 +19,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useSiteUI } from "@/context/SiteUIContext";
 import { NEWS_EVENTS, NOTICES_DATA, UI_LABELS, tText } from "@/data/siteData";
 import { toBengaliDigits } from "@/lib/dateUtils";
-import type { NoticeCategory, NoticeItem } from "@/types";
+import type { NewsEventItem, NoticeCategory, NoticeItem } from "@/types";
 
 const NOTICE_BADGE_STYLES: Record<NoticeItem["category"], string> = {
   important:
@@ -65,7 +65,15 @@ function splitNoticeDate(dateStr: string) {
   };
 }
 
-export function NewsAndNoticeSection() {
+interface NewsAndNoticeSectionProps {
+  notices?: NoticeItem[];
+  events?: NewsEventItem[];
+}
+
+export function NewsAndNoticeSection({
+  notices = NOTICES_DATA,
+  events = NEWS_EVENTS,
+}: NewsAndNoticeSectionProps) {
   const { openInfoModal, openAdmissionModal, language, registerNavSection } =
     useSiteUI();
   const [activeCategory, setActiveCategory] = useState<NoticeCategory>("all");
@@ -76,17 +84,17 @@ export function NewsAndNoticeSection() {
 
   const categoryCounts = useMemo(() => {
     const counts: Record<NoticeCategory, number> = {
-      all: NOTICES_DATA.length,
+      all: notices.length,
       important: 0,
       holiday: 0,
       exam: 0,
       others: 0,
     };
-    for (const item of NOTICES_DATA) {
+    for (const item of notices) {
       counts[item.category] += 1;
     }
     return counts;
-  }, []);
+  }, [notices]);
 
   const noticeTabs: Array<{ key: NoticeCategory; label: string; count: number }> =
     useMemo(
@@ -122,7 +130,7 @@ export function NewsAndNoticeSection() {
 
   const filteredNotices = useMemo(() => {
     const normalized = searchQuery.trim().toLowerCase();
-    return NOTICES_DATA.filter((item) => {
+    return notices.filter((item) => {
       const matchCat =
         activeCategory === "all" || item.category === activeCategory;
       const title = tText(item.title, language).toLowerCase();
@@ -135,10 +143,10 @@ export function NewsAndNoticeSection() {
         memo.includes(normalized);
       return matchCat && matchQuery;
     });
-  }, [activeCategory, searchQuery, language]);
+  }, [notices, activeCategory, searchQuery, language]);
 
-  const featuredEvent = NEWS_EVENTS[0];
-  const timelineEvents = NEWS_EVENTS.slice(1);
+  const featuredEvent = events[0];
+  const timelineEvents = events.slice(1);
   const leadNotice = filteredNotices[0] ?? null;
   const feedNotices = filteredNotices.slice(1, 5);
 
@@ -153,8 +161,12 @@ export function NewsAndNoticeSection() {
         issuedBy: tText(notice.issuedBy, language),
         targetAudience: tText(notice.targetAudience, language),
         details: notice.details.map((d) => tText(d, language)),
-        fileSize: notice.fileSize,
-        fileName: `macs-notice-${notice.id}.txt`,
+        fileSize: notice.fileSize || undefined,
+        fileName:
+          notice.attachmentName ??
+          (notice.downloadUrl
+            ? `macs-notice-${notice.id}.pdf`
+            : `macs-notice-${notice.id}.txt`),
         downloadUrl: notice.downloadUrl,
       },
     });
@@ -207,8 +219,8 @@ export function NewsAndNoticeSection() {
                   <Megaphone className="w-3.5 h-3.5 text-emerald-brand-700" />
                   <span>
                     {isBn
-                      ? `${formatNum(NOTICES_DATA.length)}টি সক্রিয় নোটিশ`
-                      : `${formatNum(NOTICES_DATA.length)} Active Circulars`}
+                      ? `${formatNum(notices.length)}টি সক্রিয় নোটিশ`
+                      : `${formatNum(notices.length)} Active Circulars`}
                   </span>
                 </span>
                 <Link
@@ -239,7 +251,7 @@ export function NewsAndNoticeSection() {
                 </div>
 
                 {/* 1. Signature Dark Emerald Spotlight Card for Top Featured Event */}
-                {featuredEvent && (
+                {featuredEvent ? (
                   <button
                     type="button"
                     onClick={() =>
@@ -308,69 +320,77 @@ export function NewsAndNoticeSection() {
                       </div>
                     </div>
                   </button>
+                ) : (
+                  <div className="flex-1 flex items-center justify-center rounded-3xl bg-white border border-slate-200/80 p-8 text-center text-sm text-slate-500">
+                    {isBn
+                      ? "বর্তমানে কোনো প্রকাশিত ইভেন্ট নেই"
+                      : "No published events available right now"}
+                  </div>
                 )}
 
                 {/* 2. Connected Vertical Timeline Rail for Remaining Campus Events */}
-                <div className="relative pl-5 sm:pl-6 space-y-3 flex-1">
-                  {/* Gradient Vertical Timeline Rail */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-[7px] top-4 bottom-4 w-[2px] rounded-full bg-gradient-to-b from-emerald-brand-600 via-amber-brand-400 to-slate-200"
-                  />
+                {timelineEvents.length > 0 && (
+                  <div className="relative pl-5 sm:pl-6 space-y-3 flex-1">
+                    {/* Gradient Vertical Timeline Rail */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-[7px] top-4 bottom-4 w-[2px] rounded-full bg-gradient-to-b from-emerald-brand-600 via-amber-brand-400 to-slate-200"
+                    />
 
-                  {timelineEvents.map((evt) => (
-                    <div key={evt.id} className="relative">
-                      {/* Glowing Timeline Node */}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute -left-[19px] sm:-left-[23px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full ring-4 ring-white shadow-xs ${EVENT_NODE_COLORS[evt.dateBoxTone]}`}
-                      />
+                    {timelineEvents.map((evt) => (
+                      <div key={evt.id} className="relative">
+                        {/* Glowing Timeline Node */}
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -left-[19px] sm:-left-[23px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full ring-4 ring-white shadow-xs ${EVENT_NODE_COLORS[evt.dateBoxTone]}`}
+                        />
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openInfoModal({
-                            title: tText(evt.modalTitle, language),
-                            description: tText(evt.modalBody, language),
-                          })
-                        }
-                        className="w-full text-left cursor-pointer group bg-white hover:bg-emerald-brand-50/40 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 hover:border-emerald-brand-400/80 shadow-card hover:shadow-soft hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-3.5"
-                      >
-                        {/* Sculpted Date Tile */}
-                        <div
-                          className={`w-13 h-13 sm:w-14 sm:h-14 rounded-xl border flex flex-col items-center justify-center shrink-0 font-heading ${EVENT_DATE_TILES[evt.dateBoxTone]}`}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openInfoModal({
+                              title: tText(evt.modalTitle, language),
+                              description: tText(evt.modalBody, language),
+                            })
+                          }
+                          className="w-full text-left cursor-pointer group bg-white hover:bg-emerald-brand-50/40 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 hover:border-emerald-brand-400/80 shadow-card hover:shadow-soft hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-3.5"
                         >
-                          <span className="text-base sm:text-lg font-extrabold leading-none">
-                            {tText(evt.day, language)}
-                          </span>
-                          <span className="text-[10px] font-bold uppercase mt-1 opacity-80">
-                            {tText(evt.monthYear, language)}
-                          </span>
-                        </div>
-
-                        {/* Content */}
-                        <div className="flex-1 min-w-0">
-                          <span
-                            className={`inline-block font-heading text-[10.5px] font-bold px-2 py-0.5 rounded-full ${EVENT_TAG_STYLES[evt.tagTone]}`}
+                          {/* Sculpted Date Tile */}
+                          <div
+                            className={`w-13 h-13 sm:w-14 sm:h-14 rounded-xl border flex flex-col items-center justify-center shrink-0 font-heading ${EVENT_DATE_TILES[evt.dateBoxTone]}`}
                           >
-                            {tText(evt.tag, language)}
-                          </span>
-                          <h4 className="font-heading font-bold text-slate-900 group-hover:text-emerald-brand-800 text-sm sm:text-base mt-1 leading-snug transition-colors">
-                            {tText(evt.title, language)}
-                          </h4>
-                          <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">
-                            {tText(evt.subtitle, language)}
-                          </p>
-                        </div>
+                            <span className="text-base sm:text-lg font-extrabold leading-none">
+                              {tText(evt.day, language)}
+                            </span>
+                            <span className="text-[10px] font-bold uppercase mt-1 opacity-80">
+                              {tText(evt.monthYear, language)}
+                            </span>
+                          </div>
 
-                        {/* Circular Interactive Arrow */}
-                        <span className="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-emerald-brand-800 text-slate-500 group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-200">
-                          <ArrowUpRight className="w-4 h-4" />
-                        </span>
-                      </button>
-                    </div>
-                  ))}
-                </div>
+                          {/* Content */}
+                          <div className="flex-1 min-w-0">
+                            <span
+                              className={`inline-block font-heading text-[10.5px] font-bold px-2 py-0.5 rounded-full ${EVENT_TAG_STYLES[evt.tagTone]}`}
+                            >
+                              {tText(evt.tag, language)}
+                            </span>
+                            <h4 className="font-heading font-bold text-slate-900 group-hover:text-emerald-brand-800 text-sm sm:text-base mt-1 leading-snug transition-colors">
+                              {tText(evt.title, language)}
+                            </h4>
+                            <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">
+                              {tText(evt.subtitle, language)}
+                            </p>
+                          </div>
+
+                          {/* Circular Interactive Arrow */}
+                          <span className="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-emerald-brand-800 text-slate-500 group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-200">
+                            <ArrowUpRight className="w-4 h-4" />
+                          </span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* 3. Subtle Interactive Admission Callout Strip (Balances Editorial Grid) */}
                 <div className="rounded-2xl bg-gradient-to-r from-amber-brand-50 via-white to-emerald-brand-50 border border-emerald-brand-200/70 p-3.5 sm:p-4 flex items-center justify-between gap-3">

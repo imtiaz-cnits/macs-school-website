@@ -79,6 +79,7 @@ export interface NewsEventItem {
   subtitle: LocalizedText;
   modalTitle: LocalizedText;
   modalBody: LocalizedText;
+  mediaUrl?: string;
 }
 
 export interface NoticeItem {
@@ -96,6 +97,7 @@ export interface NoticeItem {
   isPinned?: boolean;
   isUrgent?: boolean;
   fileSize: string;
+  attachmentName?: string;
   downloadUrl?: string;
 }
 

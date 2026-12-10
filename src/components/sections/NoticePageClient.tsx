@@ -53,7 +53,12 @@ import {
 } from "@/data/siteData";
 import { triggerResourceDownload } from "@/lib/api";
 import { getAcademicSession, toBengaliDigits } from "@/lib/dateUtils";
-import type { NoticeCategory, NoticeItem, SelectOption } from "@/types";
+import type {
+  NewsEventItem,
+  NoticeCategory,
+  NoticeItem,
+  SelectOption,
+} from "@/types";
 
 type SortMode = "newest" | "oldest" | "urgent";
 type ViewMode = "cards" | "table";
@@ -79,7 +84,15 @@ const EVENT_MONTH_TEXT_COLORS = {
   slate: "text-emerald-300",
 } as const;
 
-export function NoticePageClient() {
+interface NoticePageClientProps {
+  notices?: NoticeItem[];
+  events?: NewsEventItem[];
+}
+
+export function NoticePageClient({
+  notices = NOTICES_DATA,
+  events = NEWS_EVENTS,
+}: NoticePageClientProps) {
   const { language, openInfoModal, openAdmissionModal } = useSiteUI();
   const isBn = language === "bn";
   const session = getAcademicSession();
@@ -95,16 +108,16 @@ export function NoticePageClient() {
 
   const fmtNum = (n: number) => (isBn ? toBengaliDigits(n) : String(n));
 
-  // Category Counts computed dynamically from NOTICES_DATA
+  // Category Counts computed dynamically from notices
   const categoryCounts = useMemo(() => {
     return {
-      all: NOTICES_DATA.length,
-      important: NOTICES_DATA.filter((n) => n.category === "important").length,
-      exam: NOTICES_DATA.filter((n) => n.category === "exam").length,
-      holiday: NOTICES_DATA.filter((n) => n.category === "holiday").length,
-      others: NOTICES_DATA.filter((n) => n.category === "others").length,
+      all: notices.length,
+      important: notices.filter((n) => n.category === "important").length,
+      exam: notices.filter((n) => n.category === "exam").length,
+      holiday: notices.filter((n) => n.category === "holiday").length,
+      others: notices.filter((n) => n.category === "others").length,
     };
-  }, []);
+  }, [notices]);
 
   const heroFilterCards: Array<{
     key: NoticeCategory;
@@ -154,8 +167,8 @@ export function NoticePageClient() {
   );
 
   const pinnedNotice = useMemo(
-    () => NOTICES_DATA.find((n) => n.isPinned) ?? NOTICES_DATA[0],
-    [],
+    () => notices.find((n) => n.isPinned) ?? notices[0],
+    [notices],
   );
 
   const noticeTabs: TabOption<NoticeCategory>[] = useMemo(
@@ -209,7 +222,7 @@ export function NoticePageClient() {
 
   const filteredNotices = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const list = NOTICES_DATA.filter((item) => {
+    const list = notices.filter((item) => {
       if (activeCategory !== "all" && item.category !== activeCategory) {
         return false;
       }
@@ -237,7 +250,7 @@ export function NoticePageClient() {
       if (sortMode === "oldest") return a.isoDate.localeCompare(b.isoDate);
       return b.isoDate.localeCompare(a.isoDate);
     });
-  }, [activeCategory, searchQuery, sortMode, fromDate, language]);
+  }, [notices, activeCategory, searchQuery, sortMode, fromDate, language]);
 
   const visibleNotices = useMemo(
     () =>
@@ -294,8 +307,12 @@ export function NoticePageClient() {
         issuedBy: tText(notice.issuedBy, language),
         targetAudience: tText(notice.targetAudience, language),
         details: notice.details.map((d) => tText(d, language)),
-        fileSize: notice.fileSize,
-        fileName: `macs-notice-${notice.id}.txt`,
+        fileSize: notice.fileSize || undefined,
+        fileName:
+          notice.attachmentName ??
+          (notice.downloadUrl
+            ? `macs-notice-${notice.id}.pdf`
+            : `macs-notice-${notice.id}.txt`),
         downloadUrl: notice.downloadUrl,
       },
     });
@@ -303,7 +320,11 @@ export function NoticePageClient() {
 
   const handleDirectDownload = (notice: NoticeItem) => {
     triggerResourceDownload({
-      fileName: `macs-notice-${notice.id}.txt`,
+      fileName:
+        notice.attachmentName ??
+        (notice.downloadUrl
+          ? `macs-notice-${notice.id}.pdf`
+          : `macs-notice-${notice.id}.txt`),
       title: tText(notice.title, language),
       categoryLabel: tText(notice.catLabel, language),
       date: tText(notice.date, language),
@@ -408,7 +429,9 @@ export function NoticePageClient() {
               ) : (
                 <Download className="w-3.5 h-3.5" />
               )}
-              <span className="font-english text-[11px]">{row.fileSize}</span>
+              <span className="font-english text-[11px]">
+                {row.fileSize || (row.downloadUrl ? "PDF" : isBn ? "বিবরণ" : "Text")}
+              </span>
             </button>
           </div>
         ),
@@ -573,17 +596,19 @@ export function NoticePageClient() {
                       {tText(pinnedNotice.summary, language)}
                     </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                      {pinnedNotice.details.slice(0, 2).map((point, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-2 rounded-xl bg-white/90 border border-emerald-brand-100 px-3 py-2 text-xs text-slate-700"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-emerald-brand-700 shrink-0 mt-0.5" />
-                          <span>{tText(point, language)}</span>
-                        </div>
-                      ))}
-                    </div>
+                    {pinnedNotice.details.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        {pinnedNotice.details.slice(0, 2).map((point, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-start gap-2 rounded-xl bg-white/90 border border-emerald-brand-100 px-3 py-2 text-xs text-slate-700"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-emerald-brand-700 shrink-0 mt-0.5" />
+                            <span>{tText(point, language)}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* Right Action Box */}
@@ -610,7 +635,13 @@ export function NoticePageClient() {
                           {isBn ? "সংযুক্ত ফাইল" : "Attachment"}
                         </span>
                         <span className="font-english font-bold text-slate-700">
-                          PDF • {pinnedNotice.fileSize}
+                          {pinnedNotice.fileSize
+                            ? `PDF • ${pinnedNotice.fileSize}`
+                            : pinnedNotice.downloadUrl
+                              ? "PDF"
+                              : isBn
+                                ? "সংযুক্তি নেই"
+                                : "No PDF"}
                         </span>
                       </div>
                     </div>
@@ -883,7 +914,9 @@ export function NoticePageClient() {
                           ) : (
                             <Download className="w-3.5 h-3.5" />
                           )}
-                          <span>{row.fileSize}</span>
+                          <span>
+                            {row.fileSize || (row.downloadUrl ? "PDF" : isBn ? "ডাউনলোড" : "Save")}
+                          </span>
                         </button>
                       </div>
                     </div>
@@ -1005,7 +1038,15 @@ export function NoticePageClient() {
                       <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-english font-semibold text-slate-500">
                           <FileText className="w-3.5 h-3.5 text-emerald-brand-700" />
-                          <span>PDF • {notice.fileSize}</span>
+                          <span>
+                            {notice.fileSize
+                              ? `PDF • ${notice.fileSize}`
+                              : notice.downloadUrl
+                                ? "PDF"
+                                : isBn
+                                  ? "সংযুক্তি নেই"
+                                  : "Text Notice"}
+                          </span>
                         </span>
 
                         <div className="flex items-center gap-2">
@@ -1183,7 +1224,14 @@ export function NoticePageClient() {
                 </div>
 
                 <div className="space-y-2.5">
-                  {NEWS_EVENTS.map((evt) => (
+                  {events.length === 0 ? (
+                    <div className="rounded-2xl bg-white border border-slate-200/80 p-4 text-center text-xs text-slate-500">
+                      {isBn
+                        ? "বর্তমানে কোনো প্রকাশিত ইভেন্ট নেই"
+                        : "No published events right now"}
+                    </div>
+                  ) : (
+                  events.map((evt) => (
                     <button
                       key={evt.id}
                       type="button"
@@ -1219,7 +1267,8 @@ export function NoticePageClient() {
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-brand-700 shrink-0" />
                     </button>
-                  ))}
+                  ))
+                  )}
                 </div>
               </div>
             </ScrollReveal>
