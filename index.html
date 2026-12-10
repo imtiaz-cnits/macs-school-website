@@ -4,14 +4,21 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MACS School And College — ম্যাকস স্কুল এন্ড কলেজ | জালালপুর, পাবনা সদর</title>
+    <title>MACS School & College — শিক্ষার্থী পোর্টাল (Atifa Tanzim)</title>
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Bilingual Bangla & English -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
         rel="stylesheet" />
+
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
         :root {
             --font-heading: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
@@ -38,596 +45,26 @@
             font-family: var(--font-en);
         }
 
-        /* Notice Ticker Animation */
-        @keyframes tickerScroll {
-            0% {
-                transform: translateX(0%);
-            }
-
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        .animate-ticker {
-            display: inline-flex;
-            white-space: nowrap;
-            animation: tickerScroll 34s linear infinite;
-        }
-
-        .animate-ticker:hover {
-            animation-play-state: paused;
-        }
-
-        /* Rural Bangladeshi Header Scene Keyframes */
-        @keyframes sunFloatGlow {
-
-            0%,
-            100% {
-                transform: translateY(0px) scale(1);
-            }
-
-            50% {
-                transform: translateY(-3px) scale(1.04);
-            }
-        }
-
-        @keyframes sunRaysRotate {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes cloudDriftSlow {
-            0% {
-                transform: translateX(-220px);
-            }
-
-            100% {
-                transform: translateX(1520px);
-            }
-        }
-
-        @keyframes cloudDriftMid {
-            0% {
-                transform: translateX(-200px);
-            }
-
-            100% {
-                transform: translateX(1540px);
-            }
-        }
-
-        @keyframes cloudDriftFast {
-            0% {
-                transform: translateX(1520px);
-            }
-
-            100% {
-                transform: translateX(-220px);
-            }
-        }
-
-        @keyframes planeFlySky {
-            0% {
-                transform: translateX(-180px);
-            }
-
-            100% {
-                transform: translateX(1600px);
-            }
-        }
-
-        @keyframes wingNavBlink {
-
-            0%,
-            100% {
-                opacity: 0.2;
-            }
-
-            50% {
-                opacity: 1;
-            }
-        }
-
-        @keyframes birdFlockGlide {
-            0% {
-                transform: translate(0px, 0px);
-            }
-
-            50% {
-                transform: translate(26px, -7px);
-            }
-
-            100% {
-                transform: translate(54px, 2px);
-            }
-        }
-
-        @keyframes birdWingFlap {
-
-            0%,
-            100% {
-                transform: scaleY(1);
-            }
-
-            50% {
-                transform: scaleY(0.55);
-            }
-        }
-
-        @keyframes kiteSway {
-
-            0%,
-            100% {
-                transform: translate(0px, 0px) rotate(-4deg);
-            }
-
-            50% {
-                transform: translate(6px, -6px) rotate(5deg);
-            }
-        }
-
-        @keyframes kiteTailWave {
-
-            0%,
-            100% {
-                transform: skewX(-6deg);
-            }
-
-            50% {
-                transform: skewX(8deg);
-            }
-        }
-
-        @keyframes spoolHandTwist {
-
-            0%,
-            100% {
-                transform: rotate(-6deg);
-            }
-
-            50% {
-                transform: rotate(8deg);
-            }
-        }
-
-        @keyframes treeCanopySway {
-
-            0%,
-            100% {
-                transform: rotate(-1.8deg);
-            }
-
-            50% {
-                transform: rotate(2.2deg);
-            }
-        }
-
-        @keyframes branchSwayAlt {
-
-            0%,
-            100% {
-                transform: rotate(2deg);
-            }
-
-            50% {
-                transform: rotate(-2.2deg);
-            }
-        }
-
-        @keyframes palmSway {
-
-            0%,
-            100% {
-                transform: rotate(-3deg);
-            }
-
-            50% {
-                transform: rotate(3.6deg);
-            }
-        }
-
-        @keyframes flagWave {
-
-            0%,
-            100% {
-                transform: skewY(0deg) scaleX(1);
-            }
-
-            50% {
-                transform: skewY(-4deg) scaleX(0.95);
-            }
-        }
-
-        @keyframes smokeRise {
-            0% {
-                transform: translate(0px, 0px) scale(0.75);
-                opacity: 0.7;
-            }
-
-            50% {
-                transform: translate(6px, -11px) scale(1.15);
-                opacity: 0.4;
-            }
-
-            100% {
-                transform: translate(13px, -22px) scale(1.5);
-                opacity: 0;
-            }
-        }
-
-        @keyframes riverRipple {
-
-            0%,
-            100% {
-                transform: translateX(0px);
-                opacity: 0.6;
-            }
-
-            50% {
-                transform: translateX(8px);
-                opacity: 0.95;
-            }
-        }
-
-        @keyframes fishLeapArc {
-
-            0%,
-            52% {
-                transform: translate(0px, 14px) rotate(-42deg) scale(0.85);
-                opacity: 0;
-            }
-
-            58% {
-                opacity: 1;
-            }
-
-            72% {
-                transform: translate(16px, -13px) rotate(5deg) scale(1);
-                opacity: 1;
-            }
-
-            86% {
-                transform: translate(32px, 12px) rotate(48deg) scale(0.9);
-                opacity: 0.95;
-            }
-
-            92%,
-            100% {
-                transform: translate(36px, 16px) rotate(55deg) scale(0.8);
-                opacity: 0;
-            }
-        }
-
-        @keyframes pondSplashRing {
-
-            0%,
-            54% {
-                transform: scale(0.2);
-                opacity: 0;
-            }
-
-            60% {
-                transform: scale(0.45);
-                opacity: 0.85;
-            }
-
-            84% {
-                transform: scale(1.65);
-                opacity: 0.45;
-            }
-
-            100% {
-                transform: scale(2.2);
-                opacity: 0;
-            }
-        }
-
-        @keyframes studentsWalk {
-            0% {
-                transform: translateX(-110px);
-            }
-
-            100% {
-                transform: translateX(1520px);
-            }
-        }
-
-        @keyframes walkBodyBounce {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-1.5px);
-            }
-        }
-
-        @keyframes legSwingLeft {
-
-            0%,
-            100% {
-                transform: rotate(-20deg);
-            }
-
-            50% {
-                transform: rotate(20deg);
-            }
-        }
-
-        @keyframes legSwingRight {
-
-            0%,
-            100% {
-                transform: rotate(20deg);
-            }
-
-            50% {
-                transform: rotate(-20deg);
-            }
-        }
-
-        @keyframes armSwing {
-
-            0%,
-            100% {
-                transform: rotate(16deg);
-            }
-
-            50% {
-                transform: rotate(-16deg);
-            }
-        }
-
-        @keyframes cyclistRide {
-            0% {
-                transform: translateX(-130px);
-            }
-
-            100% {
-                transform: translateX(1540px);
-            }
-        }
-
-        @keyframes wheelSpin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        .animate-sun-float {
-            animation: sunFloatGlow 6s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .animate-sun-rays {
-            animation: sunRaysRotate 28s linear infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .animate-cloud-slow {
-            animation: cloudDriftSlow 56s linear infinite;
-        }
-
-        .animate-cloud-mid {
-            animation: cloudDriftMid 42s linear infinite;
-        }
-
-        .animate-cloud-fast {
-            animation: cloudDriftFast 30s linear infinite;
-        }
-
-        .animate-plane-sky {
-            animation: planeFlySky 26s linear infinite;
-        }
-
-        .animate-nav-blink {
-            animation: wingNavBlink 1.1s ease-in-out infinite;
-        }
-
-        .animate-bird-flock {
-            animation: birdFlockGlide 11s ease-in-out infinite alternate;
-        }
-
-        .animate-bird-flap {
-            animation: birdWingFlap 0.65s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .animate-kite-sway {
-            animation: kiteSway 4.6s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: bottom left;
-        }
-
-        .animate-kite-tail {
-            animation: kiteTailWave 1.5s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: top center;
-        }
-
-        .animate-spool-twist {
-            animation: spoolHandTwist 2.2s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .animate-tree-sway {
-            animation: treeCanopySway 5.4s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: bottom center;
-        }
-
-        .animate-branch-sway {
-            animation: branchSwayAlt 4.8s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: bottom center;
-        }
-
-        .animate-palm-sway {
-            animation: palmSway 4.8s ease-in-out infinite;
-            transform-origin: 0px 0px;
-        }
-
-        .animate-flag-wave {
-            animation: flagWave 2.2s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: left center;
-        }
-
-        .animate-smoke-rise {
-            animation: smokeRise 4.2s ease-out infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .animate-river-ripple {
-            animation: riverRipple 3.6s ease-in-out infinite;
-        }
-
-        .animate-fish-leap {
-            animation: fishLeapArc 5.5s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .animate-pond-splash {
-            animation: pondSplashRing 5.5s ease-out infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .animate-students-walk {
-            animation: studentsWalk 34s linear infinite;
-        }
-
-        .animate-walk-bounce {
-            animation: walkBodyBounce 0.65s ease-in-out infinite;
-        }
-
-        .animate-leg-left {
-            animation: legSwingLeft 0.65s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: top center;
-        }
-
-        .animate-leg-right {
-            animation: legSwingRight 0.65s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: top center;
-        }
-
-        .animate-arm-swing {
-            animation: armSwing 0.65s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: top center;
-        }
-
-        .animate-cyclist-ride {
-            animation: cyclistRide 19s linear infinite;
-        }
-
-        .animate-wheel-spin {
-            animation: wheelSpin 0.85s linear infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        /* =================================================================== */
-        /* WIDESCREEN LANDSCAPE IMAGE SLIDER HERO ANIMATIONS                   */
-        /* =================================================================== */
-        @keyframes kenBurnsSlow {
-            0% {
-                transform: scale(1.0) translate3d(0, 0, 0);
-            }
-
-            100% {
-                transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
-            }
-        }
-
-        .hero-slide-bg {
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .hero-slide-active .hero-slide-img {
-            animation: kenBurnsSlow 7.5s ease-out forwards;
-        }
-
-        @keyframes slideCaptionReveal {
-            0% {
-                opacity: 0;
-                transform: translateY(16px);
-                filter: blur(4px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-                filter: blur(0);
-            }
-        }
-
-        .caption-reveal-1 {
-            animation: slideCaptionReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
-        }
-
-        .caption-reveal-2 {
-            animation: slideCaptionReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
-        }
-
-        .caption-reveal-3 {
-            animation: slideCaptionReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
-        }
-
-        .caption-reveal-4 {
-            animation: slideCaptionReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
-        }
-
-        /* Magnetic Liquid Shimmer Sweep on CTA */
-        @keyframes liquidShimmer {
-            0% {
-                transform: translateX(-140%) skewX(-20deg);
-            }
-
-            100% {
-                transform: translateX(260%) skewX(-20deg);
-            }
-        }
-
-        .cta-liquid-btn {
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-        }
-
-        .cta-liquid-btn::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 45%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
-            transform: translateX(-140%) skewX(-20deg);
-        }
-
-        .cta-liquid-btn:hover::after {
-            animation: liquidShimmer 0.85s ease-in-out;
+        /* Section Scroll Margin & Active Highlight */
+        .portal-section {
+            scroll-margin-top: 84px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .portal-section.is-active-section {
+            border-color: #059669 !important;
+            box-shadow: 0 12px 30px -10px rgba(6, 95, 70, 0.16) !important;
+        }
+
+        /* Login Screen Subtle Grid Background */
+        .login-grid-bg {
+            background-color: #F8FAFC;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.14) 0%, transparent 42%),
+                linear-gradient(to right, rgba(6, 95, 70, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 95, 70, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
         }
 
         /* Hide Scrollbars Cleanly */
@@ -640,42 +77,25 @@
             scrollbar-width: none;
         }
 
-        /* Horizontal Menu Dropdown Hover Logic */
-        .nav-item-group:hover .mega-dropdown,
-        .nav-item-group:focus-within .mega-dropdown {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0px);
-            pointer-events: auto;
-        }
-
-        /* Dev Mode API Badges */
-        .api-badge {
-            display: none;
-        }
-
-        body.dev-mode-active .api-badge {
-            display: inline-flex;
-        }
-
-        /* Print Styles for Marksheet */
+        /* Print Styles for Marksheet & Receipt */
         @media print {
             body * {
                 visibility: hidden;
             }
 
-            #printable-marksheet,
-            #printable-marksheet * {
+            #printable-area,
+            #printable-area * {
                 visibility: visible;
             }
 
-            #printable-marksheet {
+            #printable-area {
                 position: fixed;
                 left: 0;
                 top: 0;
                 width: 100%;
-                background: white !important;
+                background: #ffffff !important;
                 box-shadow: none !important;
+                padding: 20px !important;
             }
 
             .no-print {
@@ -685,1111 +105,1335 @@
     </style>
 </head>
 
-<body id="top" class="antialiased selection:bg-emerald-700 selection:text-white">
+<body class="antialiased selection:bg-emerald-700 selection:text-white">
 
     <!-- ========================================================= -->
-    <!-- 1. TOP UTILITY BAR                                        -->
+    <!-- TOAST NOTIFICATION                                        -->
     <!-- ========================================================= -->
-    <div class="bg-[#064E3B] text-emerald-50 text-xs sm:text-sm border-b border-emerald-800/80 relative z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-                <span class="inline-flex items-center gap-1.5 text-emerald-100">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-                    <span class="font-en">Jalalpur, Pabna Sadar, Pabna</span>
-                </span>
-                <span class="hidden sm:inline text-emerald-700">|</span>
-                <a href="tel:01896220299"
-                    class="inline-flex items-center gap-1.5 hover:text-amber-300 transition font-en">
-                    <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-                    <span>01896-220299, 01896-220300</span>
-                </a>
-                <span class="hidden md:inline text-emerald-700">|</span>
-                <a href="mailto:macsinfo17@gmail.com"
-                    class="hidden md:inline-flex items-center gap-1.5 hover:text-amber-300 transition font-en">
-                    <i data-lucide="mail" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-                    <span>macsinfo17@gmail.com</span>
-                </a>
-            </div>
-
-            <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
-                <button onclick="openAdmissionModal()"
-                    class="inline-flex items-center gap-2 bg-emerald-900/90 hover:bg-emerald-800 border border-amber-400/60 text-amber-300 px-3 py-1 rounded-full text-xs font-semibold transition shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                    <span class="font-en">Admission Going On (2026–27)</span>
-                </button>
-
-                <button id="devModeToggleBtn" onclick="toggleDevMode()"
-                    class="inline-flex items-center gap-1.5 bg-slate-900/80 hover:bg-slate-900 text-emerald-300 border border-emerald-600/60 px-3 py-1 rounded-full text-xs font-medium transition font-en"
-                    title="Toggle Laravel API & Webhook Endpoint Map">
-                    <i data-lucide="code-2" class="w-3.5 h-3.5 text-amber-400"></i>
-                    <span id="devModeLabel">Dev Mode: Laravel API Map</span>
-                </button>
-            </div>
-        </div>
+    <div id="toastBanner"
+        class="hidden fixed bottom-5 right-5 z-50 bg-[#064E3B] text-white border border-amber-400/50 px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span id="toastText">সফলভাবে সম্পন্ন হয়েছে!</span>
     </div>
 
     <!-- ========================================================= -->
-    <!-- 2. ANIMATED RURAL BANGLADESHI SCENIC BRANDING HEADER      -->
+    <!-- VIEW 1: STUDENT PROFILE PORTAL (HORIZONTAL TABS + SCROLL) -->
     <!-- ========================================================= -->
-    <header
-        class="relative h-[175px] sm:h-[195px] md:h-[215px] overflow-hidden border-b border-emerald-200/80 bg-gradient-to-b from-amber-50 via-emerald-50/40 to-emerald-100/40">
-        <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-            <svg class="w-full h-full object-cover" viewBox="0 0 1440 215" preserveAspectRatio="xMidYMax slice"
-                xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="morningSkyGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#FFF8DC" />
-                        <stop offset="55%" stop-color="#F3FBF4" />
-                        <stop offset="100%" stop-color="#DDF3E6" />
-                    </linearGradient>
-                    <linearGradient id="cloudFluffyGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#FFFFFF" />
-                        <stop offset="72%" stop-color="#F8FAFC" />
-                        <stop offset="100%" stop-color="#E0F2FE" />
-                    </linearGradient>
-                    <radialGradient id="morningSunHalo" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#FDE047" stop-opacity="0.88" />
-                        <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.28" />
-                        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
-                    </radialGradient>
-                    <linearGradient id="sunCoreGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#FEF08A" />
-                        <stop offset="50%" stop-color="#FBBF24" />
-                        <stop offset="100%" stop-color="#F59E0B" />
-                    </linearGradient>
-                    <linearGradient id="farHillsGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.65" />
-                        <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.75" />
-                    </linearGradient>
-                    <linearGradient id="midHillsGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.78" />
-                        <stop offset="100%" stop-color="#34D399" stop-opacity="0.85" />
-                    </linearGradient>
-                    <linearGradient id="riverWaterGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.68" />
-                        <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.88" />
-                        <stop offset="100%" stop-color="#0284C7" stop-opacity="0.68" />
-                    </linearGradient>
-                    <linearGradient id="treeTrunkGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#5C2D0C" />
-                        <stop offset="55%" stop-color="#78350F" />
-                        <stop offset="100%" stop-color="#451A03" />
-                    </linearGradient>
-                    <linearGradient id="villageRoadGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#E5DAC7" />
-                        <stop offset="55%" stop-color="#D3C4AC" />
-                        <stop offset="100%" stop-color="#C0AE91" />
-                    </linearGradient>
-                </defs>
+    <div id="portalProfileView" class="min-h-screen bg-[#F8FAFC] pb-14">
 
-                <!-- Sky & Center Rising Sun -->
-                <rect width="1440" height="215" fill="url(#morningSkyGrad)" />
-                <g transform="translate(755, 68)">
-                    <circle cx="0" cy="0" r="60" fill="url(#morningSunHalo)" />
-                    <g class="animate-sun-rays" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" opacity="0.75">
-                        <line x1="0" y1="-41" x2="0" y2="-29" />
-                        <line x1="0" y1="29" x2="0" y2="41" />
-                        <line x1="-41" y1="0" x2="-29" y2="0" />
-                        <line x1="29" y1="0" x2="41" y2="0" />
-                        <line x1="-29" y1="-29" x2="-21" y2="-21" />
-                        <line x1="21" y1="21" x2="29" y2="29" />
-                        <line x1="29" y1="-29" x2="21" y2="-21" />
-                        <line x1="-21" y1="21" x2="-29" y2="29" />
-                    </g>
-                    <circle cx="0" cy="0" r="21" fill="url(#sunCoreGrad)" class="animate-sun-float" />
-                </g>
+        <!-- STICKY SLEEK WHITE HORIZONTAL TAB NAVIGATION BAR -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
 
-                <!-- Commercial Airplane Gliding Across Upper Sky -->
-                <g transform="translate(0, 24)">
-                    <g class="animate-plane-sky">
-                        <line x1="-95" y1="7" x2="-4" y2="7" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"
-                            opacity="0.82" />
-                        <line x1="-68" y1="10" x2="-6" y2="10" stroke="#BAE6FD" stroke-width="1.2"
-                            stroke-linecap="round" opacity="0.62" />
-                        <polygon points="0,7 6,0 13,7" fill="#047857" />
-                        <polygon points="2,7 6,1.5 9,7" fill="#F59E0B" />
-                        <path d="M0 7 L34 7 Q42 7 44 9.5 Q42 11.5 34 11.5 L3 11.5 Z" fill="#FFFFFF" stroke="#475569"
-                            stroke-width="0.75" />
-                        <path d="M36 7.6 L40.5 8.8 L36 9.3 Z" fill="#0F172A" />
-                        <circle cx="14" cy="9" r="0.75" fill="#065F46" />
-                        <circle cx="18" cy="9" r="0.75" fill="#065F46" />
-                        <circle cx="22" cy="9" r="0.75" fill="#065F46" />
-                        <circle cx="26" cy="9" r="0.75" fill="#065F46" />
-                        <circle cx="30" cy="9" r="0.75" fill="#065F46" />
-                        <polygon points="18,10 11,16 17,16 26,10" fill="#CBD5E1" stroke="#475569" stroke-width="0.6" />
-                        <circle cx="14" cy="15.5" r="1.5" fill="#EF4444" class="animate-nav-blink" />
-                    </g>
-                </g>
-
-                <!-- Floating Fluffy White Clouds -->
-                <g class="animate-cloud-slow" style="animation-delay: -24s;">
-                    <path d="M28 40 Q42 20 66 26 Q82 12 104 26 Q124 26 126 42 Q126 53 110 53 L32 53 Q16 53 18 42 Z"
-                        fill="url(#cloudFluffyGrad)" stroke="#BAE6FD" stroke-width="0.95" />
-                </g>
-                <g class="animate-cloud-mid" style="animation-delay: -34s;">
-                    <path d="M22 60 Q35 42 56 47 Q70 35 89 47 Q106 47 108 61 Q108 71 94 71 L26 71 Q12 71 14 61 Z"
-                        fill="url(#cloudFluffyGrad)" stroke="#BAE6FD" stroke-width="0.9" />
-                </g>
-                <g class="animate-cloud-fast" style="animation-delay: -16s;">
-                    <path d="M20 34 Q33 17 52 22 Q66 11 84 22 Q100 22 102 35 Q102 45 88 45 L24 45 Q11 45 13 35 Z"
-                        fill="url(#cloudFluffyGrad)" stroke="#BAE6FD" stroke-width="0.9" />
-                </g>
-                <g class="animate-cloud-slow" style="animation-delay: -46s;">
-                    <path d="M24 54 Q36 39 52 43 Q64 33 80 43 Q94 43 96 55 Q96 63 84 63 L28 63 Q16 63 18 55 Z"
-                        fill="url(#cloudFluffyGrad)" stroke="#BAE6FD" stroke-width="0.85" />
-                </g>
-
-                <!-- Two Flocks of Birds Gliding -->
-                <g class="animate-bird-flock" stroke="#065F46" stroke-width="1.5" stroke-linecap="round" fill="none"
-                    opacity="0.72">
-                    <path d="M515 55 Q520 49 525 55 Q530 49 535 55" class="animate-bird-flap" />
-                    <path d="M541 47 Q545 42 549 47 Q553 42 557 47" class="animate-bird-flap" />
-                    <path d="M531 64 Q535 59 539 64 Q543 59 547 64" class="animate-bird-flap" />
-                    <path d="M563 56 Q566 51 569 56 Q572 51 575 56" class="animate-bird-flap" />
-                </g>
-                <g class="animate-bird-flock" style="animation-delay: -2.2s;" stroke="#064E3B" stroke-width="1.8"
-                    stroke-linecap="round" fill="none" opacity="0.85">
-                    <path d="M1016 62 Q1023 54 1030 62 Q1037 54 1044 62" class="animate-bird-flap" />
-                    <path d="M1052 54 Q1058 47 1064 54 Q1070 47 1076 54" class="animate-bird-flap" />
-                    <path d="M1038 74 Q1044 67 1050 74 Q1056 67 1062 74" class="animate-bird-flap" />
-                    <path d="M1074 68 Q1079 62 1084 68 Q1089 62 1094 68" class="animate-bird-flap" />
-                </g>
-
-                <!-- Rolling Hills -->
-                <path
-                    d="M-20 156 L-20 118 Q120 84 265 114 Q420 80 575 112 Q735 78 890 112 Q1045 82 1200 112 Q1330 88 1460 114 L1460 156 Z"
-                    fill="url(#farHillsGrad)" />
-                <path
-                    d="M-30 156 L-30 128 C70 112, 175 126, 280 116 C385 106, 490 124, 600 114 C710 104, 820 122, 930 112 C1040 102, 1150 120, 1260 112 C1345 106, 1400 118, 1470 114 L1470 156 Z"
-                    fill="url(#midHillsGrad)" />
-
-                <!-- Pond with Blooming Shapla & Leaping Fish -->
-                <g>
-                    <path d="M565 156 C610 130, 675 124, 745 124 C815 124, 875 130, 920 156 Z"
-                        fill="url(#riverWaterGrad)" />
-                    <g class="animate-river-ripple" stroke="#FFFFFF" stroke-width="1.15" stroke-linecap="round"
-                        fill="none">
-                        <path d="M615 142 Q642 139 668 142" />
-                        <path d="M785 140 Q815 137 845 140" />
-                        <path d="M665 149 Q695 146 725 149" />
-                    </g>
-                    <g transform="translate(622, 146)">
-                        <ellipse cx="0" cy="2" rx="8.5" ry="3" fill="#15803D" />
-                        <polygon points="0,-6.5 -2.3,-1 2.3,-1" fill="#F472B6" />
-                        <polygon points="-4.8,-4.5 -3.2,0.5 0,0.5" fill="#EC4899" />
-                        <polygon points="4.8,-4.5 0,0.5 3.2,0.5" fill="#EC4899" />
-                        <circle cx="0" cy="-1.5" r="1.3" fill="#FACC15" />
-                    </g>
-                    <g transform="translate(668, 137)">
-                        <ellipse cx="0" cy="2" rx="7.5" ry="2.6" fill="#16A34A" />
-                        <polygon points="0,-6 -2.1,-1 2.1,-1" fill="#FFFFFF" />
-                        <polygon points="-4.2,-4.2 -2.8,0.5 0,0.5" fill="#F8FAFC" />
-                        <polygon points="4.2,-4.2 0,0.5 2.8,0.5" fill="#F8FAFC" />
-                        <circle cx="0" cy="-1.4" r="1.2" fill="#F59E0B" />
-                    </g>
-                    <g transform="translate(852, 145)">
-                        <ellipse cx="0" cy="2" rx="9" ry="3" fill="#15803D" />
-                        <polygon points="0,-6.5 -2.3,-1 2.3,-1" fill="#EC4899" />
-                        <polygon points="-5,-4.5 -3.2,0.5 0,0.5" fill="#F472B6" />
-                        <polygon points="5,-4.5 0,0.5 3.2,0.5" fill="#F472B6" />
-                        <circle cx="0" cy="-1.4" r="1.3" fill="#FDE047" />
-                    </g>
-                    <g transform="translate(748, 139)">
-                        <ellipse cx="16" cy="4" rx="13" ry="3.6" fill="none" stroke="#FFFFFF" stroke-width="1.2"
-                            class="animate-pond-splash" />
-                        <ellipse cx="16" cy="4" rx="8.5" ry="2.4" fill="none" stroke="#BAE6FD" stroke-width="1"
-                            class="animate-pond-splash" style="animation-delay: 0.35s;" />
-                        <g class="animate-fish-leap">
-                            <path d="M-8 0 Q0 -5 9 0 Q0 5 -8 0 Z" fill="#E2E8F0" stroke="#475569" stroke-width="0.7" />
-                            <polygon points="-8,0 -13,-3.5 -11.5,0 -13,3.5" fill="#64748B" />
-                            <circle cx="5.5" cy="-0.8" r="0.9" fill="#0F172A" />
-                        </g>
-                    </g>
-                </g>
-
-                <!-- Two Village Cottages with Rising Smoke + School Building -->
-                <g transform="translate(285, 112)">
-                    <rect x="33" y="4" width="5" height="10" fill="#78350F" />
-                    <circle cx="35.5" cy="1" r="2.5" fill="#FFFFFF" class="animate-smoke-rise" />
-                    <circle cx="37" cy="-2" r="3" fill="#F8FAFC" class="animate-smoke-rise"
-                        style="animation-delay: 1.4s;" />
-                    <polygon points="22,6 2,20 42,20" fill="#D97706" />
-                    <polygon points="22,6 22,20 42,20" fill="#B45309" />
-                    <rect x="6" y="20" width="32" height="24" fill="#FEF3C7" stroke="#D97706" stroke-width="0.8" />
-                    <rect x="18" y="30" width="8" height="14" rx="1" fill="#78350F" />
-                    <rect x="9" y="25" width="6" height="6" fill="#38BDF8" />
-                    <rect x="29" y="25" width="6" height="6" fill="#38BDF8" />
-                </g>
-                <g transform="translate(1340, 108)">
-                    <rect x="14" y="5" width="5" height="11" fill="#78350F" />
-                    <circle cx="16.5" cy="2" r="2.5" fill="#FFFFFF" class="animate-smoke-rise" />
-                    <circle cx="18" cy="-1" r="3" fill="#F8FAFC" class="animate-smoke-rise"
-                        style="animation-delay: 1.7s;" />
-                    <polygon points="29,7 4,22 54,22" fill="#B91C1C" />
-                    <polygon points="29,7 29,22 54,22" fill="#991B1B" />
-                    <rect x="9" y="22" width="40" height="26" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9" />
-                    <rect x="24" y="32" width="10" height="16" rx="1" fill="#78350F" />
-                    <rect x="13" y="27" width="7" height="7" fill="#38BDF8" stroke="#78350F" stroke-width="0.7" />
-                    <rect x="38" y="27" width="7" height="7" fill="#38BDF8" stroke="#78350F" stroke-width="0.7" />
-                </g>
-                <g transform="translate(1225, 108)">
-                    <line x1="12" y1="2" x2="12" y2="48" stroke="#334155" stroke-width="1.8" />
-                    <g transform="translate(12, 4)" class="animate-flag-wave">
-                        <rect x="0" y="0" width="22" height="13" fill="#006A4E" rx="1" />
-                        <circle cx="9.5" cy="6.5" r="4.2" fill="#F42A41" />
-                    </g>
-                    <polygon points="56,14 22,24 90,24" fill="#991B1B" />
-                    <rect x="26" y="24" width="60" height="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-                    <rect x="33" y="29" width="9" height="8" fill="#BAE6FD" stroke="#64748B" stroke-width="0.7" />
-                    <rect x="51" y="31" width="10" height="17" fill="#065F46" />
-                    <rect x="70" y="29" width="9" height="8" fill="#BAE6FD" stroke="#64748B" stroke-width="0.7" />
-                </g>
-
-                <!-- Swaying Banyan & Date Palm Trees -->
-                <g transform="translate(195, 88)">
-                    <path d="M25 68 Q30 63 31 43 L37 43 Q38 63 43 68 Z" fill="url(#treeTrunkGrad)" />
-                    <path d="M31 45 Q21 34 12 27" stroke="#5C2D0C" stroke-width="3.5" stroke-linecap="round"
-                        fill="none" />
-                    <path d="M36 44 Q46 33 55 26" stroke="#5C2D0C" stroke-width="3.5" stroke-linecap="round"
-                        fill="none" />
-                    <g class="animate-tree-sway">
-                        <circle cx="15" cy="27" r="14" fill="#166534" />
-                        <circle cx="52" cy="27" r="14" fill="#15803D" />
-                        <circle cx="34" cy="16" r="18" fill="#16A34A" />
-                        <circle cx="23" cy="21" r="11" fill="#22C55E" opacity="0.88" />
-                    </g>
-                </g>
-                <g transform="translate(415, 88)">
-                    <path d="M25 68 Q30 63 31 43 L37 43 Q38 63 43 68 Z" fill="url(#treeTrunkGrad)" />
-                    <path d="M31 45 Q21 34 12 27" stroke="#5C2D0C" stroke-width="3.5" stroke-linecap="round"
-                        fill="none" />
-                    <path d="M36 44 Q46 33 55 26" stroke="#5C2D0C" stroke-width="3.5" stroke-linecap="round"
-                        fill="none" />
-                    <g class="animate-branch-sway">
-                        <circle cx="15" cy="27" r="14" fill="#166534" />
-                        <circle cx="52" cy="27" r="14" fill="#15803D" />
-                        <circle cx="34" cy="16" r="18" fill="#16A34A" />
-                        <circle cx="23" cy="21" r="11" fill="#22C55E" opacity="0.88" />
-                    </g>
-                </g>
-                <g transform="translate(495, 156)">
-                    <ellipse cx="0" cy="0.5" rx="7" ry="1.8" fill="#065F46" opacity="0.3" />
-                    <path d="M0 0 Q2 -28 10 -58" stroke="#78350F" stroke-width="5.2" fill="none"
-                        stroke-linecap="round" />
-                    <path d="M0 0 Q2 -28 10 -58" stroke="#92400E" stroke-width="3.2" fill="none"
-                        stroke-linecap="round" />
-                    <g transform="translate(10, -58)">
-                        <g class="animate-palm-sway">
-                            <circle cx="-5" cy="10" r="1.6" fill="#F59E0B" />
-                            <circle cx="-7" cy="12" r="1.5" fill="#D97706" />
-                            <circle cx="6" cy="10" r="1.6" fill="#F59E0B" />
-                            <circle cx="8" cy="12" r="1.5" fill="#D97706" />
-                            <path d="M0 0 Q-16 -7 -26 6" stroke="#15803D" stroke-width="2.4" fill="none"
-                                stroke-linecap="round" />
-                            <path d="M0 0 Q16 -7 26 6" stroke="#166534" stroke-width="2.4" fill="none"
-                                stroke-linecap="round" />
-                            <path d="M0 0 Q-14 4 -22 18" stroke="#16A34A" stroke-width="2.2" fill="none"
-                                stroke-linecap="round" />
-                            <path d="M0 0 Q14 4 22 18" stroke="#15803D" stroke-width="2.2" fill="none"
-                                stroke-linecap="round" />
-                            <path d="M0 0 Q-10 -14 -17 -19" stroke="#22C55E" stroke-width="2.1" fill="none"
-                                stroke-linecap="round" />
-                            <path d="M0 0 Q10 -14 17 -19" stroke="#22C55E" stroke-width="2.1" fill="none"
-                                stroke-linecap="round" />
-                        </g>
-                    </g>
-                </g>
-                <g transform="translate(980, 88)">
-                    <path d="M25 68 Q30 63 31 43 L37 43 Q38 63 43 68 Z" fill="url(#treeTrunkGrad)" />
-                    <path d="M31 45 Q21 34 12 27" stroke="#5C2D0C" stroke-width="3.5" stroke-linecap="round"
-                        fill="none" />
-                    <path d="M36 44 Q46 33 55 26" stroke="#5C2D0C" stroke-width="3.5" stroke-linecap="round"
-                        fill="none" />
-                    <g class="animate-tree-sway">
-                        <circle cx="15" cy="27" r="14" fill="#166534" />
-                        <circle cx="52" cy="27" r="14" fill="#15803D" />
-                        <circle cx="34" cy="16" r="18" fill="#16A34A" />
-                        <circle cx="23" cy="21" r="11" fill="#22C55E" opacity="0.88" />
-                    </g>
-                </g>
-
-                <!-- Earthy Rural Road & Grass Border -->
-                <rect x="0" y="152" width="1440" height="63" fill="#86EFAC" opacity="0.6" />
-                <rect x="0" y="156" width="1440" height="28" fill="url(#villageRoadGrad)" />
-                <line x1="0" y1="156" x2="1440" y2="156" stroke="#A8957A" stroke-width="1.8" />
-                <line x1="0" y1="184" x2="1440" y2="184" stroke="#8E7B60" stroke-width="1.6" />
-                <line x1="0" y1="170" x2="1440" y2="170" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.88"
-                    stroke-dasharray="18 14" />
-
-                <!-- Kite-Flying Boy with Rotating Wooden Spool -->
-                <g>
-                    <path d="M627 144.5 Q656 98 690 52" stroke="#475569" stroke-width="1.05" stroke-dasharray="2.5 1.5"
-                        fill="none" opacity="0.88" />
-                    <g class="animate-kite-sway">
-                        <polygon points="690,30 704,42 690,54 676,42" fill="#F59E0B" stroke="#B45309"
-                            stroke-width="1" />
-                        <polygon points="690,30 704,42 690,42" fill="#EF4444" />
-                        <polygon points="690,42 676,42 690,54" fill="#10B981" />
-                        <line x1="676" y1="42" x2="704" y2="42" stroke="#FFFFFF" stroke-width="0.85" />
-                        <line x1="690" y1="30" x2="690" y2="54" stroke="#FFFFFF" stroke-width="0.85" />
-                        <g class="animate-kite-tail">
-                            <path d="M690 54 Q684 61 691 67 Q697 73 689 79" stroke="#EF4444" stroke-width="1.6"
-                                fill="none" />
-                        </g>
-                    </g>
-                    <g transform="translate(612, 134)">
-                        <ellipse cx="8" cy="33" rx="7" ry="1.7" fill="#065F46" opacity="0.32" />
-                        <circle cx="8" cy="6" r="3.8" fill="#FDBA74" />
-                        <path d="M4.2 5.5 Q8 1.2 11.8 5.5 Z" fill="#0F172A" />
-                        <rect x="4.5" y="10" width="7" height="11" rx="1.8" fill="#EA580C" />
-                        <line x1="6.5" y1="21" x2="5.5" y2="32.5" stroke="#1E3A8A" stroke-width="2.4"
-                            stroke-linecap="round" />
-                        <line x1="9.5" y1="21" x2="10.5" y2="32.5" stroke="#172554" stroke-width="2.4"
-                            stroke-linecap="round" />
-                        <line x1="10" y1="12" x2="15" y2="10.5" stroke="#FDBA74" stroke-width="2.1"
-                            stroke-linecap="round" />
-                        <g transform="translate(15, 10.5)">
-                            <g class="animate-spool-twist">
-                                <line x1="0" y1="-5" x2="0" y2="5" stroke="#451A03" stroke-width="1.3"
-                                    stroke-linecap="round" />
-                                <rect x="-2.6" y="-3.4" width="5.2" height="1.2" rx="0.5" fill="#78350F" />
-                                <rect x="-2.6" y="2.2" width="5.2" height="1.2" rx="0.5" fill="#78350F" />
-                                <rect x="-2" y="-2.2" width="4" height="4.4" rx="0.4" fill="#FEF3C7" stroke="#B45309"
-                                    stroke-width="0.6" />
-                            </g>
-                        </g>
-                    </g>
-                </g>
-
-                <!-- Walking Students & Grounded Cyclist -->
-                <g transform="translate(0, 145)">
-                    <g class="animate-students-walk">
-                        <g class="animate-walk-bounce">
-                            <ellipse cx="12" cy="36" rx="7" ry="1.8" fill="#475569" opacity="0.4" />
-                            <rect x="4" y="13" width="5.5" height="10" rx="1.8" fill="#F59E0B" />
-                            <circle cx="12" cy="6.5" r="4" fill="#FDBA74" />
-                            <path d="M8 6 Q12 1 16 6 L15 11 L9 11 Z" fill="#0F172A" />
-                            <polygon points="8,11 16,11 18,26 6,26" fill="#047857" />
-                            <path d="M9 11 L15 21" stroke="#FFFFFF" stroke-width="1.8" />
-                            <line x1="10.5" y1="26" x2="9" y2="35.5" stroke="#0F172A" stroke-width="2.1"
-                                stroke-linecap="round" class="animate-leg-left" />
-                            <line x1="13.5" y1="26" x2="15" y2="35.5" stroke="#0F172A" stroke-width="2.1"
-                                stroke-linecap="round" class="animate-leg-right" />
-                        </g>
-                        <g transform="translate(26, 0)" class="animate-walk-bounce" style="animation-delay: 0.25s;">
-                            <ellipse cx="12" cy="36" rx="7" ry="1.8" fill="#475569" opacity="0.4" />
-                            <rect x="4" y="12.5" width="5.5" height="10.5" rx="1.8" fill="#1D4ED8" />
-                            <circle cx="12" cy="6" r="4" fill="#FDBA74" />
-                            <path d="M8 5.5 Q12 1.5 16 5.5 Z" fill="#0F172A" />
-                            <rect x="8.5" y="10.5" width="7" height="12" rx="1.5" fill="#FFFFFF" stroke="#CBD5E1"
-                                stroke-width="0.6" />
-                            <line x1="10.5" y1="22.5" x2="9" y2="35.5" stroke="#1E293B" stroke-width="2.4"
-                                stroke-linecap="round" class="animate-leg-right" />
-                            <line x1="13.5" y1="22.5" x2="15" y2="35.5" stroke="#0F172A" stroke-width="2.4"
-                                stroke-linecap="round" class="animate-leg-left" />
-                        </g>
-                    </g>
-                </g>
-
-                <g transform="translate(0, 142)">
-                    <g class="animate-cyclist-ride">
-                        <ellipse cx="26" cy="38.5" rx="22" ry="2.2" fill="#334155" opacity="0.4" />
-                        <g transform="translate(12, 30)">
-                            <g class="animate-wheel-spin">
-                                <circle cx="0" cy="0" r="8" fill="none" stroke="#0F172A" stroke-width="1.9" />
-                                <line x1="-7" y1="0" x2="7" y2="0" stroke="#475569" stroke-width="0.7" />
-                                <line x1="0" y1="-7" x2="0" y2="7" stroke="#475569" stroke-width="0.7" />
-                            </g>
-                            <circle cx="0" cy="0" r="1.5" fill="#0F172A" />
-                        </g>
-                        <g transform="translate(40, 30)">
-                            <g class="animate-wheel-spin">
-                                <circle cx="0" cy="0" r="8" fill="none" stroke="#0F172A" stroke-width="1.9" />
-                                <line x1="-7" y1="0" x2="7" y2="0" stroke="#475569" stroke-width="0.7" />
-                                <line x1="0" y1="-7" x2="0" y2="7" stroke="#475569" stroke-width="0.7" />
-                            </g>
-                            <circle cx="0" cy="0" r="1.5" fill="#0F172A" />
-                        </g>
-                        <g stroke="#047857" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                            fill="none">
-                            <line x1="12" y1="30" x2="24" y2="31" />
-                            <line x1="12" y1="30" x2="20" y2="16" />
-                            <line x1="24" y1="31" x2="20" y2="16" />
-                            <line x1="20" y1="16" x2="35" y2="16" />
-                            <line x1="24" y1="31" x2="35" y2="16" />
-                            <line x1="35" y1="15" x2="40" y2="30" />
-                        </g>
-                        <rect x="13.5" y="6" width="5" height="8.5" rx="1.5" fill="#F59E0B" />
-                        <path d="M18.5 14 L23 6.5 L27.5 8 L22.5 15 Z" fill="#FFFFFF" stroke="#CBD5E1"
-                            stroke-width="0.6" />
-                        <circle cx="26.5" cy="3.5" r="3.4" fill="#FDBA74" />
-                        <path d="M23.5 3 Q26.5 0 29.5 3 Z" fill="#0F172A" />
-                        <line x1="25.5" y1="8.5" x2="36.5" y2="12" stroke="#FDBA74" stroke-width="1.8"
-                            stroke-linecap="round" />
-                        <polyline points="20.5,14.5 26,22.5 24.5,34" fill="none" stroke="#1E293B" stroke-width="2.2"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </g>
-                </g>
-            </svg>
-        </div>
-
-        <!-- Top-Aligned Frosted School Identity Card & Action Buttons -->
-        <div
-            class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 pt-2.5 sm:pt-3 flex items-start justify-between gap-2.5">
-            <a href="#top"
-                class="inline-flex items-center gap-2.5 sm:gap-3 bg-white/95 backdrop-blur-md border border-emerald-200/90 shadow-sm hover:shadow-md rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 transition group max-w-[62%] sm:max-w-none">
-                <div
-                    class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#065F46] to-[#047857] border-2 border-amber-400 flex items-center justify-center shrink-0 shadow-inner relative">
+                <!-- Left: Compact MACS Crest & Student Badge -->
+                <div class="flex items-center gap-2.5 shrink-0">
                     <div
-                        class="w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-dashed border-amber-300/80 flex flex-col items-center justify-center text-white leading-none">
-                        <i data-lucide="book-open-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300"></i>
-                        <span
-                            class="font-en text-[6.5px] sm:text-[7.5px] font-extrabold tracking-tighter mt-0.5">MACS</span>
+                        class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#065F46] to-[#047857] text-amber-300 flex items-center justify-center shadow-sm ring-2 ring-amber-400/40 shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm0 4.5l5 2.5v3.5l-5 2.5-5-2.5V9l5-2.5z" />
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block leading-tight">
+                        <div class="font-en text-xs font-extrabold text-[#064E3B] tracking-tight">MACS • শিক্ষার্থী
+                            পোর্টাল</div>
+                        <div class="mt-0.5">
+                            <span
+                                class="inline-flex items-center gap-1 font-en text-[10px] font-bold bg-emerald-50 text-[#065F46] border border-emerald-200 px-2 py-0.5 rounded-full">
+                                Atifa Tanzim • ID: 12345
+                            </span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 sm:gap-2">
-                        <h1
-                            class="font-en font-extrabold text-xs sm:text-base md:text-lg text-[#064E3B] group-hover:text-emerald-700 transition leading-tight truncate">
-                            MACS School And College
-                        </h1>
+                <!-- Center: 4 Horizontal Tab Buttons -->
+                <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1"
+                    aria-label="Student Profile Sections">
+                    <button type="button" data-target="section-info" onclick="activatePortalSection('section-info')"
+                        class="htab-btn inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#065F46] text-white shadow-sm transition shrink-0 cursor-pointer">
+                        <i data-lucide="user-square-2" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                        <span>Student Information <span
+                                class="hidden lg:inline font-normal text-emerald-100">(শিক্ষার্থীর তথ্য)</span></span>
+                    </button>
+
+                    <button type="button" data-target="section-attendance"
+                        onclick="activatePortalSection('section-attendance')"
+                        class="htab-btn inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-[#065F46] transition shrink-0 cursor-pointer">
+                        <i data-lucide="calendar-check-2" class="w-4 h-4 text-[#065F46] shrink-0"></i>
+                        <span>Attendance <span class="hidden lg:inline font-normal text-slate-500">(উপস্থিতি ও
+                                ছুটি)</span></span>
+                    </button>
+
+                    <button type="button" data-target="section-result" onclick="activatePortalSection('section-result')"
+                        class="htab-btn inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-[#065F46] transition shrink-0 cursor-pointer">
+                        <i data-lucide="award" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                        <span>Result <span class="hidden lg:inline font-normal text-slate-500">(পরীক্ষার
+                                ফলাফল)</span></span>
+                    </button>
+
+                    <button type="button" data-target="section-fee" onclick="activatePortalSection('section-fee')"
+                        class="htab-btn inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-[#065F46] transition shrink-0 cursor-pointer">
+                        <i data-lucide="wallet" class="w-4 h-4 text-[#065F46] shrink-0"></i>
+                        <span>Fee <span class="hidden lg:inline font-normal text-slate-500">(ফি ও পেমেন্ট)</span></span>
+                    </button>
+                </nav>
+
+                <!-- Right: Logout Button -->
+                <button type="button" onclick="switchToLoginView()"
+                    class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs px-3 py-2 rounded-xl transition shrink-0 cursor-pointer">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span>লগআউট</span>
+                </button>
+
+            </div>
+        </header>
+
+        <!-- MAIN CONTINUOUS SCROLLABLE CONTENT -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+
+            <!-- ======================================================= -->
+            <!-- SECTION 1: STUDENT INFORMATION (#section-info)          -->
+            <!-- ======================================================= -->
+            <section id="section-info"
+                class="portal-section is-active-section bg-white rounded-2xl border-2 border-emerald-600 p-5 sm:p-6 shadow-sm space-y-5">
+                <!-- Section Title Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+                    <div class="flex items-center gap-2.5">
                         <span
-                            class="hidden sm:inline-block font-en text-[9px] sm:text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 px-1.5 py-0.5 rounded-full leading-none shrink-0">
-                            Est. 2007
+                            class="w-9 h-9 rounded-xl bg-emerald-50 text-[#065F46] flex items-center justify-center shrink-0">
+                            <i data-lucide="user-square-2" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Student Information — শিক্ষার্থীর
+                                পূর্ণাঙ্গ তথ্য</h2>
+                            <p class="text-xs text-slate-500">ব্যক্তিগত, পারিবারিক, ঠিকানা ও একাডেমিক পরিচয়পত্রের বিবরণ
+                            </p>
+                        </div>
+                    </div>
+                    <span
+                        class="sec-active-pill inline-flex items-center gap-1.5 bg-emerald-100 text-[#065F46] font-en text-[11px] font-bold px-3 py-1 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-[#065F46]"></span> Active Section
+                    </span>
+                </div>
+
+                <!-- Compact White Profile Header Card -->
+                <div
+                    class="bg-slate-50/90 rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+                    <div class="flex items-center gap-4">
+                        <!-- Constrained Student Avatar (w-20 h-20) -->
+                        <div
+                            class="w-20 h-20 rounded-2xl bg-amber-50 border-2 border-[#065F46] overflow-hidden shrink-0 shadow-sm relative">
+                            <svg class="w-20 h-20 block" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="100" fill="#FEF3C7" />
+                                <circle cx="50" cy="36" r="19" fill="#FDBA74" />
+                                <path d="M29 34 Q50 10 71 34 L75 62 L25 62 Z" fill="#1E293B" />
+                                <circle cx="50" cy="37" r="15" fill="#FDBA74" />
+                                <circle cx="44.5" cy="35" r="1.8" fill="#0F172A" />
+                                <circle cx="55.5" cy="35" r="1.8" fill="#0F172A" />
+                                <path d="M45 43.5 Q50 47.5 55 43.5" stroke="#9A3412" stroke-width="1.8" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M20 98 C22 68, 78 68, 80 98 Z" fill="#065F46" />
+                                <polygon points="41,68 59,68 50,86" fill="#FFFFFF" />
+                            </svg>
+                            <span
+                                class="absolute bottom-0.5 inset-x-1 text-center bg-[#065F46] text-white font-en text-[8.5px] font-bold py-0.5 rounded">
+                                ACTIVE
+                            </span>
+                        </div>
+
+                        <!-- Core Identity Metadata -->
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-en text-xl sm:text-2xl font-extrabold text-slate-900">Atifa Tanzim</h3>
+                                <span
+                                    class="text-xs sm:text-sm font-bold text-[#065F46] bg-emerald-100/90 px-2.5 py-0.5 rounded-lg">
+                                    আতিফা তানজীম
+                                </span>
+                                <span
+                                    class="font-en text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">
+                                    ACTIVE
+                                </span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-en text-xs">
+                                <span class="bg-amber-400 text-slate-950 font-extrabold px-2.5 py-1 rounded-lg">User ID:
+                                    12345</span>
+                                <span
+                                    class="bg-white border border-slate-200 text-slate-800 font-bold px-2.5 py-1 rounded-lg">Class
+                                    Six • Section A • Roll: 01</span>
+                                <span
+                                    class="bg-rose-50 border border-rose-200 text-rose-700 font-bold px-2.5 py-1 rounded-lg">Blood:
+                                    B+</span>
+                            </div>
+
+                            <div class="pt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+                                <span><i data-lucide="building-2"
+                                        class="w-3.5 h-3.5 inline text-[#065F46] mr-1"></i>Branch: <strong
+                                        class="font-en text-slate-900">Jalalpur</strong></span>
+                                <span><i data-lucide="sun" class="w-3.5 h-3.5 inline text-amber-500 mr-1"></i>Shift:
+                                    <strong class="font-en text-slate-900">Morning</strong></span>
+                                <span><i data-lucide="credit-card"
+                                        class="w-3.5 h-3.5 inline text-[#065F46] mr-1"></i>RFID: <strong
+                                        class="font-en text-slate-900">0009544276</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Compact KPI Badges -->
+                    <div class="grid grid-cols-3 gap-2.5 w-full lg:w-auto shrink-0">
+                        <div class="bg-white border border-emerald-200 rounded-xl px-3.5 py-2.5 text-center">
+                            <div class="text-[11px] font-semibold text-slate-500">Attendance</div>
+                            <div class="font-en text-base sm:text-lg font-extrabold text-[#065F46] mt-0.5">78.0%</div>
+                        </div>
+                        <div class="bg-white border border-amber-200 rounded-xl px-3.5 py-2.5 text-center">
+                            <div class="text-[11px] font-semibold text-slate-500">Avg GPA</div>
+                            <div class="font-en text-base sm:text-lg font-extrabold text-amber-600 mt-0.5">3.33</div>
+                        </div>
+                        <div class="bg-white border border-rose-200 rounded-xl px-3.5 py-2.5 text-center">
+                            <div class="text-[11px] font-semibold text-slate-500">Due Fee</div>
+                            <div class="font-en text-base sm:text-lg font-extrabold text-rose-600 mt-0.5">৳900</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills + Search Input -->
+                <div
+                    class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-infocat="all" onclick="selectInfoCategory('all')"
+                            class="info-cat-pill bg-[#065F46] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            সব তথ্য
+                        </button>
+                        <button type="button" data-infocat="ব্যক্তিগত ও একাডেমিক"
+                            onclick="selectInfoCategory('ব্যক্তিগত ও একাডেমিক')"
+                            class="info-cat-pill bg-white hover:bg-emerald-50 text-slate-700 border border-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            ব্যক্তিগত ও একাডেমিক
+                        </button>
+                        <button type="button" data-infocat="পরিবার ও অভিভাবক"
+                            onclick="selectInfoCategory('পরিবার ও অভিভাবক')"
+                            class="info-cat-pill bg-white hover:bg-emerald-50 text-slate-700 border border-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            পরিবার ও অভিভাবক
+                        </button>
+                        <button type="button" data-infocat="ঠিকানা ও পরিচয়পত্র"
+                            onclick="selectInfoCategory('ঠিকানা ও পরিচয়পত্র')"
+                            class="info-cat-pill bg-white hover:bg-emerald-50 text-slate-700 border border-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            ঠিকানা ও পরিচয়পত্র
+                        </button>
+                    </div>
+
+                    <div class="relative w-full md:w-72">
+                        <input type="text" id="infoSearchInput" oninput="filterStudentInfoTable()"
+                            placeholder="তথ্য খুঁজুন... (Father, Pabna, RFID)"
+                            class="w-full text-xs bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-2 focus:outline-none focus:border-[#065F46]" />
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+                    </div>
+                </div>
+
+                <!-- Student Information Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead class="bg-[#065F46] text-white">
+                            <tr>
+                                <th class="py-3 px-4 font-semibold w-14">ক্রমিক</th>
+                                <th class="py-3 px-4 font-semibold">ক্যাটাগরি (Category)</th>
+                                <th class="py-3 px-4 font-semibold">তথ্যের শিরোনাম (Field)</th>
+                                <th class="py-3 px-4 font-semibold">বিস্তারিত বিবরণ (Value)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentInfoTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ======================================================= -->
+            <!-- SECTION 2: ATTENDANCE & LEAVE (#section-attendance)     -->
+            <!-- ======================================================= -->
+            <section id="section-attendance"
+                class="portal-section bg-white rounded-2xl border border-emerald-100 p-5 sm:p-6 shadow-sm space-y-5">
+                <!-- Section Title Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <span
+                            class="w-9 h-9 rounded-xl bg-emerald-50 text-[#065F46] flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Attendance & Leave — উপস্থিতি ও
+                                ছুটির বিবরণ</h2>
+                            <p class="text-xs text-slate-500">নির্দিষ্ট তারিখ, মাস ও স্ট্যাটাস (Present, Absent, Late,
+                                Leave) ফিল্টার করে দেখুন</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="sec-active-pill hidden items-center gap-1.5 bg-emerald-100 text-[#065F46] font-en text-[11px] font-bold px-3 py-1 rounded-full">
+                            <span class="w-2 h-2 rounded-full bg-[#065F46]"></span> Active Section
+                        </span>
+                        <span id="attVisibleCount"
+                            class="font-en text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">
+                            Showing 14 Records
                         </span>
                     </div>
-                    <p class="text-[10px] sm:text-[11px] text-emerald-800 font-medium leading-tight mt-0.5 truncate">
-                        ম্যাকস স্কুল এন্ড কলেজ <span class="text-emerald-600 mx-0.5">•</span> জালালপুর, পাবনা সদর, পাবনা
-                    </p>
                 </div>
-            </a>
 
-            <div class="flex flex-row items-center justify-end gap-1.5 sm:gap-2 shrink-0">
-                <button onclick="openAdmissionModal()"
-                    class="inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-amber-600 text-slate-950 font-semibold text-[11px] sm:text-xs px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg shadow-sm shadow-amber-500/20 transition transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
-                    <i data-lucide="file-edit" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span>অনলাইন ফর্মফিলাপ</span>
-                </button>
-                <a href="#downloads-section"
-                    class="inline-flex items-center gap-1.5 bg-white/95 hover:bg-emerald-50 text-[#065F46] font-semibold text-[11px] sm:text-xs px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg border border-[#065F46] shadow-sm transition transform hover:-translate-y-0.5 whitespace-nowrap">
-                    <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span>ফর্ম ডাউনলোড</span>
-                </a>
-            </div>
+                <!-- Compact 5-Card KPI Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+                        <div class="text-[11px] font-semibold text-slate-500">মোট কার্যদিবস</div>
+                        <div id="kpiAttTotal" class="font-en text-xl font-extrabold text-slate-900 mt-0.5">41</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                        <div class="text-[11px] font-semibold text-emerald-700">উপস্থিত / Present</div>
+                        <div id="kpiAttPresent" class="font-en text-xl font-extrabold text-[#065F46] mt-0.5">32</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                        <div class="text-[11px] font-semibold text-rose-700">অনুপস্থিত / Absent</div>
+                        <div id="kpiAttAbsent" class="font-en text-xl font-extrabold text-rose-600 mt-0.5">6</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        <div class="text-[11px] font-semibold text-amber-800">বিলম্ব / Late</div>
+                        <div id="kpiAttLate" class="font-en text-xl font-extrabold text-amber-600 mt-0.5">2</div>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 bg-sky-50 border border-sky-200 rounded-xl p-3">
+                        <div class="text-[11px] font-semibold text-sky-800">অনুমোদিত ছুটি / Leave</div>
+                        <div id="kpiAttLeave" class="font-en text-xl font-extrabold text-sky-700 mt-0.5">1</div>
+                    </div>
+                </div>
+
+                <!-- Attendance Filter Bar -->
+                <div
+                    class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">তারিখ নির্বাচন (Date)</label>
+                        <input type="date" id="attDateFilter" onchange="filterAttendanceTable()"
+                            class="w-full font-en text-xs bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#065F46]" />
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">মাস নির্বাচন (Month)</label>
+                        <select id="attMonthFilter" onchange="filterAttendanceTable()"
+                            class="w-full font-en text-xs bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#065F46]">
+                            <option value="all">সব মাস (All Months)</option>
+                            <option value="2026-12">December 2026</option>
+                            <option value="2026-11">November 2026</option>
+                            <option value="2026-10">October 2026</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">স্ট্যাটাস (Status)</label>
+                        <select id="attStatusFilter" onchange="filterAttendanceTable()"
+                            class="w-full text-xs bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#065F46]">
+                            <option value="all">সব স্ট্যাটাস (All Status)</option>
+                            <option value="Present">Present (উপস্থিত)</option>
+                            <option value="Absent">Absent (অনুপস্থিত)</option>
+                            <option value="Late">Late (বিলম্ব)</option>
+                            <option value="Leave">Leave (অনুমোদিত ছুটি)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-end">
+                        <button type="button" onclick="resetAttendanceFilters()"
+                            class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-emerald-50 text-[#065F46] border border-emerald-300 font-bold text-xs px-3 py-2 rounded-lg transition cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>ফিল্টার রিসেট</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Attendance Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead class="bg-[#065F46] text-white">
+                            <tr>
+                                <th class="py-3 px-4 font-semibold">তারিখ (Date)</th>
+                                <th class="py-3 px-4 font-semibold">বার (Day)</th>
+                                <th class="py-3 px-4 font-semibold">প্রবেশ (Check-in)</th>
+                                <th class="py-3 px-4 font-semibold">প্রস্থান (Check-out)</th>
+                                <th class="py-3 px-4 font-semibold text-center">স্ট্যাটাস (Status)</th>
+                                <th class="py-3 px-4 font-semibold">মন্তব্য / ছুটির কারণ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ======================================================= -->
+            <!-- SECTION 3: RESULT (#section-result)                     -->
+            <!-- ======================================================= -->
+            <section id="section-result"
+                class="portal-section bg-white rounded-2xl border border-emerald-100 p-5 sm:p-6 shadow-sm space-y-5">
+                <!-- Section Title Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <span
+                            class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Exam Result — পরীক্ষার ফলাফল ও
+                                নম্বরপত্র</h2>
+                            <p class="text-xs text-slate-500">সকল সাময়িক ও বার্ষিক পরীক্ষার বিষয়ভিত্তিক নম্বর, গ্রেড ও
+                                GPA অনুসন্ধান করুন</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="sec-active-pill hidden items-center gap-1.5 bg-emerald-100 text-[#065F46] font-en text-[11px] font-bold px-3 py-1 rounded-full">
+                            <span class="w-2 h-2 rounded-full bg-[#065F46]"></span> Active Section
+                        </span>
+                        <button type="button" onclick="openMarksheetModal()"
+                            class="inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            <span>মার্কশিট প্রিন্ট করুন</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Compact 4-Card KPI Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                        <div class="text-[11px] font-semibold text-emerald-700">গড় GPA (Avg GPA)</div>
+                        <div class="font-en text-xl font-extrabold text-[#065F46] mt-0.5">3.33</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        <div class="text-[11px] font-semibold text-amber-800">সর্বোচ্চ নম্বর</div>
+                        <div class="font-en text-base sm:text-lg font-extrabold text-amber-700 mt-0.5">99.0 <span
+                                class="font-body text-xs font-bold">(আরবী / ধর্মশিক্ষা)</span></div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <div class="text-[11px] font-semibold text-slate-600">উত্তীর্ণ বিষয় (Passed)</div>
+                        <div class="font-en text-xl font-extrabold text-slate-900 mt-0.5">15</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <div class="text-[11px] font-semibold text-slate-600">মোট পরীক্ষা (Total Exams)</div>
+                        <div class="font-en text-xl font-extrabold text-slate-900 mt-0.5">3</div>
+                    </div>
+                </div>
+
+                <!-- Result Filter Bar -->
+                <div
+                    class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">পরীক্ষা নির্বাচন (Exam)</label>
+                        <select id="resExamFilter" onchange="filterResultTable()"
+                            class="w-full font-en text-xs bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#065F46]">
+                            <option value="all">সব পরীক্ষা (All Exams)</option>
+                            <option value="Annual Exam 2026">Annual Exam 2026</option>
+                            <option value="2nd Term Exam 2026">2nd Term Exam 2026</option>
+                            <option value="1st Term Exam 2026">1st Term Exam 2026</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">ফলাফল স্ট্যাটাস (Status)</label>
+                        <select id="resStatusFilter" onchange="filterResultTable()"
+                            class="w-full text-xs bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#065F46]">
+                            <option value="all">সব ফলাফল (All Results)</option>
+                            <option value="PASSED">PASSED (উত্তীর্ণ)</option>
+                            <option value="FAILED">FAILED (অকৃতকার্য)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">বিষয় অনুসন্ধান (Subject
+                            Search)</label>
+                        <div class="relative">
+                            <input type="text" id="resSubjectSearch" oninput="filterResultTable()"
+                                placeholder="যেমন: বাংলা, ইংরেজী, গণিত, আরবী..."
+                                class="w-full text-xs bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-2 focus:outline-none focus:border-[#065F46]" />
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Result Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead class="bg-[#065F46] text-white">
+                            <tr>
+                                <th class="py-3 px-4 font-semibold">পরীক্ষার নাম (Exam)</th>
+                                <th class="py-3 px-4 font-semibold">বিষয় (Subject)</th>
+                                <th class="py-3 px-4 font-semibold text-center">পূর্ণমান</th>
+                                <th class="py-3 px-4 font-semibold text-center">প্রাপ্ত নম্বর</th>
+                                <th class="py-3 px-4 font-semibold text-center">গ্রেড</th>
+                                <th class="py-3 px-4 font-semibold text-center">GPA</th>
+                                <th class="py-3 px-4 font-semibold text-center">স্ট্যাটাস</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ======================================================= -->
+            <!-- SECTION 4: FEE & INVOICES (#section-fee)                -->
+            <!-- ======================================================= -->
+            <section id="section-fee"
+                class="portal-section bg-white rounded-2xl border border-emerald-100 p-5 sm:p-6 shadow-sm space-y-5">
+                <!-- Section Title Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <span
+                            class="w-9 h-9 rounded-xl bg-emerald-50 text-[#065F46] flex items-center justify-center shrink-0">
+                            <i data-lucide="wallet" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Fee & Payment — বেতন, পরীক্ষার ফি ও
+                                বকেয়া বিবরণ</h2>
+                            <p class="text-xs text-slate-500">মাসিক বেতন, টার্ম পরীক্ষার ফি, সেশন ফি ও বকেয়া রসিদ
+                                ফিল্টার ও প্রিন্ট করুন</p>
+                        </div>
+                    </div>
+                    <span
+                        class="sec-active-pill hidden items-center gap-1.5 bg-emerald-100 text-[#065F46] font-en text-[11px] font-bold px-3 py-1 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-[#065F46]"></span> Active Section
+                    </span>
+                </div>
+
+                <!-- Compact 3-Card KPI Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">মোট নির্ধারিত ফি (Total
+                                Billed)</span>
+                            <strong
+                                class="font-en text-xl font-extrabold text-slate-900 mt-0.5 block">৳5,850.00</strong>
+                        </div>
+                        <span
+                            class="w-10 h-10 rounded-xl bg-slate-200/70 text-slate-700 flex items-center justify-center">
+                            <i data-lucide="receipt" class="w-5 h-5"></i>
+                        </span>
+                    </div>
+
+                    <div
+                        class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-emerald-700 block">মোট পরিশোধিত (Total Paid)</span>
+                            <strong
+                                class="font-en text-xl font-extrabold text-[#065F46] mt-0.5 block">৳4,950.00</strong>
+                        </div>
+                        <span
+                            class="w-10 h-10 rounded-xl bg-emerald-200/70 text-[#065F46] flex items-center justify-center">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </span>
+                    </div>
+
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-rose-700 block">মোট বকেয়া (Total Due)</span>
+                            <strong class="font-en text-xl font-extrabold text-rose-600 mt-0.5 block">৳900.00</strong>
+                        </div>
+                        <span
+                            class="w-10 h-10 rounded-xl bg-rose-200/70 text-rose-600 flex items-center justify-center">
+                            <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Fee Filter Bar -->
+                <div
+                    class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">ফির ধরন (Fee Type)</label>
+                        <select id="feeTypeFilter" onchange="filterFeeTable()"
+                            class="w-full text-xs bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#065F46]">
+                            <option value="all">সব ফি (All Fee Types)</option>
+                            <option value="Monthly Fee">Monthly Fee</option>
+                            <option value="Term Exam Fee">Term Exam Fee</option>
+                            <option value="Session / Admission Fee">Session / Admission Fee</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">মাস নির্বাচন (Month)</label>
+                        <select id="feeMonthFilter" onchange="filterFeeTable()"
+                            class="w-full font-en text-xs bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#065F46]">
+                            <option value="all">সব মাস (All Months)</option>
+                            <option value="December 2026">December 2026</option>
+                            <option value="November 2026">November 2026</option>
+                            <option value="October 2026">October 2026</option>
+                            <option value="September 2026">September 2026</option>
+                            <option value="August 2026">August 2026</option>
+                            <option value="July 2026">July 2026</option>
+                            <option value="June 2026">June 2026</option>
+                            <option value="April 2026">April 2026</option>
+                            <option value="March 2026">March 2026</option>
+                            <option value="January 2026">January 2026</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">পেমেন্ট স্ট্যাটাস
+                            (Status)</label>
+                        <select id="feeStatusFilter" onchange="filterFeeTable()"
+                            class="w-full text-xs bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#065F46]">
+                            <option value="all">সব স্ট্যাটাস (All Status)</option>
+                            <option value="Paid">Paid (পরিশোধিত)</option>
+                            <option value="Partial / Due">Partial / Due (আংশিক বকেয়া)</option>
+                            <option value="Unpaid">Unpaid (অপরিশোধিত)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">ইনভয়েস নম্বর (Invoice No)</label>
+                        <div class="relative">
+                            <input type="text" id="feeSearchInput" oninput="filterFeeTable()" placeholder="INV-2026..."
+                                class="w-full font-en text-xs bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-2 focus:outline-none focus:border-[#065F46]" />
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fee & Payment Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead class="bg-[#065F46] text-white">
+                            <tr>
+                                <th class="py-3 px-3.5 font-semibold">ইনভয়েস নং</th>
+                                <th class="py-3 px-3.5 font-semibold">ফির ধরন ও মাস</th>
+                                <th class="py-3 px-3.5 font-semibold text-right">নির্ধারিত (Net)</th>
+                                <th class="py-3 px-3.5 font-semibold text-right">পরিশোধিত (Paid)</th>
+                                <th class="py-3 px-3.5 font-semibold text-right">বকেয়া (Due)</th>
+                                <th class="py-3 px-3.5 font-semibold text-center">স্ট্যাটাস</th>
+                                <th class="py-3 px-3.5 font-semibold text-center">রসিদ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feeTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: STUDENT PORTAL LOGIN SCREEN                       -->
+    <!-- ========================================================= -->
+    <div id="portalLoginView"
+        class="hidden min-h-screen login-grid-bg relative flex flex-col justify-between p-4 sm:p-6 overflow-hidden">
+        <!-- Top Left Quick Return Pill -->
+        <div class="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between">
+            <button type="button" onclick="switchToProfileView()"
+                class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-[#065F46] border border-emerald-200 font-bold text-xs px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>প্রোফাইলে ফিরে যান</span>
+            </button>
+            <span
+                class="font-en text-xs font-bold text-slate-500 bg-white/90 border border-slate-200 px-3 py-1.5 rounded-full">
+                Demo ID: <strong class="text-[#065F46]">12345</strong> • Pass: <strong
+                    class="text-[#065F46]">12345678</strong>
+            </span>
         </div>
-    </header>
 
-    <!-- ========================================================= -->
-    <!-- 3. FULL-WIDTH HORIZONTAL MEGA-MENU NAVBAR                 -->
-    <!-- ========================================================= -->
-    <nav
-        class="sticky top-0 z-50 bg-gradient-to-r from-[#065F46] via-[#047857] to-[#065F46] text-white shadow-lg border-b border-emerald-800">
-        <div class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
+        <!-- Centered Dual-Panel Emerald / White Login Card -->
+        <div class="relative z-10 max-w-4xl w-full mx-auto my-auto py-6">
             <div
-                class="flex items-center justify-between overflow-x-auto overflow-y-hidden lg:overflow-visible no-scrollbar">
-                <ul class="flex items-center shrink-0 divide-x divide-emerald-600/40 text-xs xl:text-sm font-semibold">
-                    <li>
-                        <a href="#top"
-                            class="inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-3 bg-emerald-900/45 border-b-4 border-amber-400 text-amber-300 transition whitespace-nowrap">
-                            <span>সূচনা</span>
-                        </a>
-                    </li>
+                class="bg-white rounded-3xl shadow-2xl border border-emerald-100 overflow-hidden grid grid-cols-1 md:grid-cols-12">
 
-                    <li class="relative nav-item-group">
-                        <button
-                            class="inline-flex items-center gap-1 px-2 xl:px-3.5 py-3 hover:bg-emerald-800/70 transition whitespace-nowrap">
-                            <span>কার্যাবলী</span>
-                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-emerald-200"></i>
-                        </button>
-                        <div
-                            class="mega-dropdown opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute left-0 top-full w-[540px] bg-white text-slate-800 rounded-b-2xl shadow-2xl border border-emerald-100 p-5 grid grid-cols-2 gap-4 z-50">
-                            <div>
-                                <h4
-                                    class="text-xs font-bold uppercase tracking-wider text-emerald-700 border-b border-emerald-100 pb-1.5 mb-2">
-                                    ভর্তি কার্য</h4>
-                                <ul class="space-y-1.5 text-sm">
-                                    <li><button onclick="openAdmissionModal()"
-                                            class="hover:text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500"></i>
-                                            ভর্তির তথ্য</button></li>
-                                    <li><a href="#downloads-section"
-                                            class="hover:text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500"></i>
-                                            ভর্তির আবেদন ফর্ম</a></li>
-                                    <li><button onclick="openAdmissionModal()"
-                                            class="hover:text-emerald-700 font-semibold text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> অনলাইন
-                                            ভর্তি</button></li>
-                                </ul>
-                                <h4
-                                    class="text-xs font-bold uppercase tracking-wider text-emerald-700 border-b border-emerald-100 pb-1.5 mt-4 mb-2">
-                                    ফি সম্পর্কিত</h4>
-                                <ul class="space-y-1.5 text-sm">
-                                    <li><a href="#about-section"
-                                            class="hover:text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500"></i>
-                                            মোবাইল ব্যাংকিং</a></li>
-                                    <li><a href="#about-section"
-                                            class="hover:text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500"></i> বেতন
-                                            বিস্তারিত</a></li>
-                                </ul>
+                <!-- Left Deep Emerald Panel -->
+                <div
+                    class="md:col-span-5 bg-gradient-to-br from-[#064E3B] via-[#065F46] to-[#047857] text-white p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div class="space-y-4 relative z-10">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-11 h-11 rounded-full bg-white/10 border-2 border-amber-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="currentColor"
+                                    aria-hidden="true">
+                                    <path
+                                        d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm0 4.5l5 2.5v3.5l-5 2.5-5-2.5V9l5-2.5z" />
+                                </svg>
                             </div>
                             <div>
-                                <h4
-                                    class="text-xs font-bold uppercase tracking-wider text-emerald-700 border-b border-emerald-100 pb-1.5 mb-2">
-                                    সহশিক্ষাক্রমিক কার্যক্রম</h4>
-                                <ul class="space-y-1.5 text-sm">
-                                    <li><a href="#gallery-section"
-                                            class="hover:text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500"></i>
-                                            বিএনসিসি (BNCC)</a></li>
-                                    <li><a href="#gallery-section"
-                                            class="hover:text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500"></i>
-                                            বিতর্ক প্রতিযোগিতা</a></li>
-                                    <li><a href="#gallery-section"
-                                            class="hover:text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500"></i>
-                                            পাঠাগার</a></li>
-                                    <li><a href="#gallery-section"
-                                            class="hover:text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500"></i>
-                                            খেলাধুলা</a></li>
-                                </ul>
-                                <h4
-                                    class="text-xs font-bold uppercase tracking-wider text-emerald-700 border-b border-emerald-100 pb-1.5 mt-4 mb-2">
-                                    অন্যান্য</h4>
-                                <ul class="space-y-1.5 text-sm">
-                                    <li><a href="#notices-section"
-                                            class="hover:text-emerald-700 flex items-center gap-1.5"><i
-                                                data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500"></i> এন ও
-                                            সি (NOC)</a></li>
-                                </ul>
+                                <div class="font-bold text-base leading-tight">ম্যাকস স্কুল এন্ড কলেজ</div>
+                                <div class="text-xs text-emerald-200">জালালপুর, পাবনা সদর, পাবনা</div>
                             </div>
                         </div>
-                    </li>
 
-                    <li class="relative nav-item-group">
-                        <button
-                            class="inline-flex items-center gap-1 px-2 xl:px-3.5 py-3 hover:bg-emerald-800/70 transition whitespace-nowrap">
-                            <span>তথ্যাবলি</span>
-                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-emerald-200"></i>
-                        </button>
-                        <div
-                            class="mega-dropdown opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute left-0 top-full w-[640px] bg-white text-slate-800 rounded-b-2xl shadow-2xl border border-emerald-100 p-5 grid grid-cols-3 gap-4 z-50">
-                            <div>
-                                <h4
-                                    class="text-xs font-bold uppercase tracking-wider text-emerald-700 border-b border-emerald-100 pb-1.5 mb-2">
-                                    আমাদের কথা</h4>
-                                <ul class="space-y-1.5 text-sm">
-                                    <li><a href="#about-section" class="hover:text-emerald-700">প্রতিষ্ঠানের পরিচিতি</a>
-                                    </li>
-                                    <li><a href="#info-tables-section" class="hover:text-emerald-700">কমিটি ও
-                                            অনুমতিপত্রসমুহ</a></li>
-                                    <li><a href="#about-section" onclick="switchMessageTab('chairman')"
-                                            class="hover:text-emerald-700">সভাপতির বাণী</a></li>
-                                    <li><a href="#about-section" onclick="switchMessageTab('principal')"
-                                            class="hover:text-emerald-700">প্রতিষ্ঠান প্রধানের বাণী</a></li>
-                                    <li><a href="#about-section" onclick="switchMessageTab('ict')"
-                                            class="hover:text-emerald-700">আই সি টি এর বাণী</a></li>
-                                    <li><a href="#about-section" class="hover:text-emerald-700">এক নজরে সব তথ্য</a></li>
-                                    <li><a href="#success-section" class="hover:text-emerald-700">অর্জন ও
-                                            প্রসপেক্টাস</a></li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4
-                                    class="text-xs font-bold uppercase tracking-wider text-emerald-700 border-b border-emerald-100 pb-1.5 mb-2">
-                                    পরিচিতি</h4>
-                                <ul class="space-y-1.5 text-sm">
-                                    <li><a href="#info-tables-section" onclick="switchInfoTab('teachers')"
-                                            class="hover:text-emerald-700">শিক্ষক পরিচিতি</a></li>
-                                    <li><a href="#info-tables-section" onclick="switchInfoTab('teachers')"
-                                            class="hover:text-emerald-700">ক্লাস টিচার পরিচিতি</a></li>
-                                    <li><a href="#info-tables-section" class="hover:text-emerald-700">শিক্ষার্থী
-                                            পরিচিতি</a></li>
-                                    <li><a href="#info-tables-section" onclick="switchInfoTab('teachers')"
-                                            class="hover:text-emerald-700">কর্মচারী পরিচিতি</a></li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4
-                                    class="text-xs font-bold uppercase tracking-wider text-emerald-700 border-b border-emerald-100 pb-1.5 mb-2">
-                                    স্মৃতির পাতা ও নিয়োগ</h4>
-                                <ul class="space-y-1.5 text-sm">
-                                    <li><a href="#success-section" class="hover:text-emerald-700">কৃতি শিক্ষার্থীরা</a>
-                                    </li>
-                                    <li><a href="#about-section" class="hover:text-emerald-700">প্রতিষ্ঠানের
-                                            নীতিমালা</a></li>
-                                    <li><a href="#notices-section" class="hover:text-emerald-700">শূন্য পদের তথ্য</a>
-                                    </li>
-                                    <li><a href="#notices-section" class="hover:text-emerald-700">নিয়োগ বিজ্ঞপ্তি</a>
-                                    </li>
-                                </ul>
-                            </div>
+                        <div class="pt-3">
+                            <span
+                                class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full">
+                                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                                <span>শুধুমাত্র শিক্ষার্থীদের জন্য</span>
+                            </span>
+                            <h1 class="text-2xl sm:text-3xl font-bold mt-3 leading-snug">শিক্ষার্থী পোর্টাল লগইন</h1>
+                            <p class="text-xs sm:text-sm text-emerald-100/90 mt-2 leading-relaxed">
+                                প্রতিষ্ঠান কর্তৃক প্রদত্ত আপনার নির্ধারিত ইউজার আইডি এবং পাসওয়ার্ড ব্যবহার করে
+                                শিক্ষার্থী পোর্টালে লগইন করুন।
+                            </p>
                         </div>
-                    </li>
+                    </div>
 
-                    <li class="relative nav-item-group">
-                        <button
-                            class="inline-flex items-center gap-1 px-2 xl:px-3.5 py-3 hover:bg-emerald-800/70 transition whitespace-nowrap">
-                            <span>দৃশ্যাবলী</span>
-                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-emerald-200"></i>
-                        </button>
-                        <div
-                            class="mega-dropdown opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute left-0 top-full w-48 bg-white text-slate-800 rounded-b-xl shadow-xl border border-emerald-100 py-2 z-50">
-                            <a href="#gallery-section"
-                                class="block px-4 py-2 text-sm hover:bg-emerald-50 hover:text-emerald-700">ছবিঘর (Photo
-                                Gallery)</a>
-                            <a href="#gallery-section"
-                                class="block px-4 py-2 text-sm hover:bg-emerald-50 hover:text-emerald-700">ভিডিও
-                                গ্যালারি</a>
-                        </div>
-                    </li>
-
-                    <li class="relative nav-item-group">
-                        <button
-                            class="inline-flex items-center gap-1 px-2 xl:px-3.5 py-3 hover:bg-emerald-800/70 transition whitespace-nowrap">
-                            <span>ফলাফল</span>
-                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-emerald-200"></i>
-                        </button>
-                        <div
-                            class="mega-dropdown opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute left-0 top-full w-60 bg-white text-slate-800 rounded-b-xl shadow-xl border border-emerald-100 py-2 z-50">
-                            <a href="#result-section" onclick="selectResultTab('board')"
-                                class="block px-4 py-2 text-sm hover:bg-emerald-50 hover:text-emerald-700">বোর্ড পরীক্ষা
-                                ফলাফল</a>
-                            <a href="#result-section" onclick="selectResultTab('admission')"
-                                class="block px-4 py-2 text-sm hover:bg-emerald-50 hover:text-emerald-700">ভর্তি পরীক্ষা
-                                ফলাফল</a>
-                            <a href="#result-section" onclick="selectResultTab('internal')"
-                                class="block px-4 py-2 text-sm hover:bg-emerald-50 hover:text-emerald-700">প্রতিষ্ঠানের
-                                পরীক্ষা ফলাফল</a>
-                            <a href="#result-section" onclick="selectResultTab('online')"
-                                class="block px-4 py-2 text-sm hover:bg-emerald-50 hover:text-emerald-700">অনলাইন
-                                পরীক্ষা ফলাফল</a>
-                        </div>
-                    </li>
-
-                    <li class="relative nav-item-group">
-                        <button
-                            class="inline-flex items-center gap-1 px-2 xl:px-3.5 py-3 hover:bg-emerald-800/70 transition whitespace-nowrap">
-                            <span>লিংক সমূহ</span>
-                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-emerald-200"></i>
-                        </button>
-                        <div
-                            class="mega-dropdown opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute right-0 lg:left-0 top-full w-[440px] bg-white text-slate-800 rounded-b-2xl shadow-2xl border border-emerald-100 p-4 grid grid-cols-2 gap-2 text-xs z-50">
-                            <a href="#portals-section"
-                                class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">MMC Login</a>
-                            <a href="#portals-section"
-                                class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">DSHE</a>
-                            <a href="#portals-section"
-                                class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">NCTB</a>
-                            <a href="#portals-section" class="p-2 rounded-lg hover:bg-emerald-50 font-medium">শিক্ষক
-                                বাতায়ন</a>
-                            <a href="#portals-section"
-                                class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">BANBEIS</a>
-                            <a href="#portals-section"
-                                class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">Rajshahi Education
-                                Board</a>
-                            <a href="#portals-section"
-                                class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">Ministry of Education</a>
-                            <a href="#portals-section"
-                                class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">Dhaka Education Board</a>
-                            <a href="#portals-section"
-                                class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">Madrasah Education
-                                Board</a>
-                            <a href="#portals-section"
-                                class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">National University</a>
-                            <a href="#portals-section" class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">NU
-                                Notice</a>
-                            <a href="#portals-section" class="p-2 rounded-lg hover:bg-emerald-50 font-en font-medium">NU
-                                Result</a>
-                        </div>
-                    </li>
-
-                    <li>
-                        <a href="#notices-section"
-                            class="inline-flex items-center gap-1 px-2 xl:px-3.5 py-3 hover:bg-emerald-800/70 transition whitespace-nowrap">
-                            <span>নোটিশ</span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <button onclick="openLoginModal()"
-                            class="inline-flex items-center gap-1 px-2 xl:px-3.5 py-3 hover:bg-emerald-800/70 transition whitespace-nowrap">
-                            <span>লগইন</span>
-                        </button>
-                    </li>
-                </ul>
-
-                <div class="flex items-center gap-1.5 pl-2 py-1.5 shrink-0">
-                    <a href="#downloads-section"
-                        class="inline-flex items-center gap-1 bg-[#F59E0B] hover:bg-amber-400 text-slate-950 font-bold text-[11px] xl:text-xs px-2.5 xl:px-3.5 py-1.5 rounded-full shadow transition whitespace-nowrap">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                        <span>ডাউনলোড</span>
-                    </a>
-                    <button onclick="showToast('MACS Android App (v2.4) ডাউনলোড শুরু হচ্ছে...')"
-                        class="inline-flex items-center gap-1 bg-emerald-950/60 hover:bg-emerald-950 text-emerald-100 border border-emerald-400/50 font-semibold text-[11px] xl:text-xs px-2.5 xl:px-3.5 py-1.5 rounded-full transition whitespace-nowrap">
-                        <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-400"></i>
-                        <span>মোবাইল অ্যাপ</span>
-                    </button>
+                    <ul class="space-y-2.5 text-xs text-emerald-100 pt-6 border-t border-emerald-500/30 relative z-10">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>ব্যক্তিগত তথ্য ও ডিজিটাল প্রোফাইল</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>দৈনিক উপস্থিতি, ছুটি ও পরীক্ষার ফলাফল</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>মাসিক বেতন ও বকেয়া ফি-এর রসিদ</span>
+                        </li>
+                    </ul>
                 </div>
+
+                <!-- Right Crisp White Form Panel -->
+                <div class="md:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
+                    <div class="mb-6">
+                        <span
+                            class="inline-flex items-center gap-1.5 bg-emerald-50 text-[#065F46] border border-emerald-200 text-xs font-bold px-3 py-1 rounded-full">
+                            <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-500"></i>
+                            <span>স্টুডেন্ট অ্যাকাউন্ট অ্যাক্সেস</span>
+                        </span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-2.5">আপনার অ্যাকাউন্টে প্রবেশ করুন</h2>
+                        <p class="text-xs text-slate-500 mt-1">বিদ্যালয় থেকে দেওয়া ইউজার আইডি ও পাসওয়ার্ড নিচে লিখুন।
+                        </p>
+                    </div>
+
+                    <!-- Validation Error Box -->
+                    <div id="loginErrorAlert"
+                        class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                        <span>সঠিক ইউজার আইডি (12345) এবং পাসওয়ার্ড (12345678) প্রদান করুন।</span>
+                    </div>
+
+                    <form onsubmit="handleStudentPortalLogin(event)" class="space-y-4">
+                        <div>
+                            <label for="loginUserId" class="block text-xs font-bold text-slate-700 mb-1.5">ইউজার আইডি /
+                                শিক্ষার্থী আইডি</label>
+                            <div class="relative">
+                                <input type="text" id="loginUserId" value="12345" required
+                                    placeholder="ইউজার আইডি লিখুন"
+                                    class="w-full font-en text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3.5 py-3 focus:outline-none focus:bg-white focus:border-[#065F46] focus:ring-2 focus:ring-emerald-500/20" />
+                                <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="loginPassword"
+                                class="block text-xs font-bold text-slate-700 mb-1.5">পাসওয়ার্ড</label>
+                            <div class="relative">
+                                <input type="password" id="loginPassword" value="12345678" required
+                                    placeholder="পাসওয়ার্ড লিখুন"
+                                    class="w-full font-en text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-10 py-3 focus:outline-none focus:bg-white focus:border-[#065F46] focus:ring-2 focus:ring-emerald-500/20" />
+                                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                                <button type="button" onclick="togglePasswordVisibility()"
+                                    aria-label="Toggle Password Visibility"
+                                    class="text-slate-400 hover:text-slate-700 absolute right-3.5 top-3.5 cursor-pointer">
+                                    <i id="passwordEyeIcon" data-lucide="eye-off" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-[#065F46] hover:bg-[#047857] text-white font-bold text-sm py-3.5 rounded-xl shadow-lg shadow-emerald-900/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="log-in" class="w-4 h-4 text-amber-300"></i>
+                            <span>শিক্ষার্থী লগইন করুন</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+
+                    <div
+                        class="mt-5 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 flex items-start gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-[#065F46] shrink-0 mt-0.5"></i>
+                        <span>লগইন সংক্রান্ত যেকোনো সহায়তার জন্য আপনার শ্রেণি শিক্ষক অথবা প্রতিষ্ঠানের আইসিটি অফিসে
+                            যোগাযোগ করুন।</span>
+                    </div>
+                </div>
+
             </div>
         </div>
-    </nav>
+
+        <div class="text-center text-[11px] text-slate-500 font-en">
+            © 2026 MACS School And College • Student Portal
+        </div>
+    </div>
 
     <!-- ========================================================= -->
-    <!-- 4. LIVE SCROLLING NOTICE TICKER                           -->
+    <!-- MODAL 1: PRINTABLE A4 ACADEMIC MARKSHEET                  -->
     <!-- ========================================================= -->
-    <div class="bg-[#064E3B] text-white border-b border-emerald-800/80 py-2">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3 overflow-hidden">
-            <span
-                class="inline-flex items-center gap-1.5 bg-[#F59E0B] text-slate-950 font-bold text-xs px-3 py-1 rounded-full shrink-0 shadow-sm">
-                <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
-                <span>সর্বশেষ আপডেট</span>
-            </span>
-            <span
-                class="api-badge bg-slate-900 text-amber-300 border border-amber-400/40 text-[11px] font-en px-2 py-0.5 rounded shrink-0">
-                GET /api/v1/notices • ISR tag: 'notices'
-            </span>
-            <div class="overflow-hidden flex-1 relative">
-                <div class="animate-ticker text-xs sm:text-sm text-emerald-50 space-x-10">
-                    <span class="inline-flex items-center gap-2">
-                        <span class="bg-emerald-700 text-amber-300 font-en font-semibold text-xs px-2 py-0.5 rounded">02
-                            Dec 2025</span>
-                        <span>Admission Going on — ২০২৬–২৭ শিক্ষাবর্ষে অনলাইন ভর্তি আবেদন চলছে</span>
-                    </span>
-                    <span class="text-amber-400">•</span>
-                    <span class="inline-flex items-center gap-2">
-                        <span class="bg-emerald-700 text-amber-300 font-en font-semibold text-xs px-2 py-0.5 rounded">01
-                            Dec 2025</span>
-                        <span>19th Year Ceremony — ম্যাকস স্কুল এন্ড কলেজের ১৯তম বর্ষপূর্তি উদযাপন</span>
-                    </span>
-                    <span class="text-amber-400">•</span>
-                    <span class="inline-flex items-center gap-2">
-                        <span class="bg-emerald-700 text-amber-300 font-en font-semibold text-xs px-2 py-0.5 rounded">14
-                            Aug 2025</span>
-                        <span>Merit Student Award Ceremony — কৃতি শিক্ষার্থী সংবর্ধনা অনুষ্ঠান ২০২৫</span>
-                    </span>
-                    <span class="text-amber-400">•</span>
-                    <span class="inline-flex items-center gap-2">
-                        <span class="bg-emerald-700 text-amber-300 font-en font-semibold text-xs px-2 py-0.5 rounded">02
-                            Dec 2025</span>
-                        <span>Admission Going on — ২০২৬–২৭ শিক্ষাবর্ষে অনলাইন ভর্তি আবেদন চলছে</span>
-                    </span>
-                    <span class="text-amber-400">•</span>
-                    <span class="inline-flex items-center gap-2">
-                        <span class="bg-emerald-700 text-amber-300 font-en font-semibold text-xs px-2 py-0.5 rounded">01
-                            Dec 2025</span>
-                        <span>19th Year Ceremony — ম্যাকস স্কুল এন্ড কলেজের ১৯তম বর্ষপূর্তি উদযাপন</span>
+    <div id="marksheetModal"
+        class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-emerald-200 overflow-hidden my-8">
+            <div class="bg-[#065F46] text-white px-6 py-4 flex items-center justify-between no-print">
+                <span class="font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="award" class="w-4 h-4 text-amber-300"></i>
+                    <span>একাডেমিক মার্কশিট প্রিভিউ (A4 Print Ready)</span>
+                </span>
+                <button type="button" onclick="closeModal('marksheetModal')"
+                    class="text-emerald-100 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="marksheetPrintableBox" class="p-6 sm:p-8 space-y-5">
+                <div class="text-center border-b-2 border-[#065F46] pb-4">
+                    <h3 class="font-en text-xl font-extrabold text-[#064E3B]">MACS School And College</h3>
+                    <p class="text-xs text-slate-600">ম্যাকস স্কুল এন্ড কলেজ • জালালপুর, পাবনা সদর, পাবনা</p>
+                    <span
+                        class="inline-block mt-2 bg-amber-100 text-amber-900 font-en text-xs font-extrabold px-3 py-1 rounded-full">
+                        ACADEMIC TRANSCRIPT — ANNUAL EXAMINATION 2026
                     </span>
                 </div>
+
+                <div
+                    class="grid grid-cols-2 gap-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs sm:text-sm">
+                    <div><span class="text-slate-500">শিক্ষার্থীর নাম:</span> <strong class="font-en">Atifa
+                            Tanzim</strong></div>
+                    <div><span class="text-slate-500">User ID & Roll:</span> <strong
+                            class="font-en text-[#065F46]">12345 • Roll: 01</strong></div>
+                    <div><span class="text-slate-500">পিতার নাম:</span> <strong class="font-en">Md. Aslam Uddin</strong>
+                    </div>
+                    <div><span class="text-slate-500">শ্রেণি ও শাখা:</span> <strong class="font-en">Class Six • Section
+                            A</strong></div>
+                    <div><span class="text-slate-500">মাতার নাম:</span> <strong class="font-en">Ayesha Khatun</strong>
+                    </div>
+                    <div><span class="text-slate-500">গড় GPA:</span> <strong
+                            class="font-en text-amber-600 text-base">3.33</strong></div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-emerald-900 text-white">
+                            <tr>
+                                <th class="py-2.5 px-3">বিষয় (Subject)</th>
+                                <th class="py-2.5 px-3 text-center">পূর্ণমান</th>
+                                <th class="py-2.5 px-3 text-center">প্রাপ্ত নম্বর</th>
+                                <th class="py-2.5 px-3 text-center">গ্রেড</th>
+                                <th class="py-2.5 px-3 text-center">GPA</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marksheetModalRows" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+
+                <div class="pt-6 flex items-center justify-between text-xs text-slate-600">
+                    <div class="border-t border-slate-400 pt-1.5 px-4">শ্রেণি শিক্ষকের স্বাক্ষর</div>
+                    <div class="border-t border-slate-400 pt-1.5 px-4">অধ্যক্ষের স্বাক্ষর</div>
+                </div>
+            </div>
+
+            <div
+                class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex items-center justify-end gap-2.5 no-print">
+                <button type="button" onclick="closeModal('marksheetModal')"
+                    class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200 cursor-pointer">
+                    বন্ধ করুন
+                </button>
+                <button type="button" onclick="printElement('marksheetPrintableBox')"
+                    class="inline-flex items-center gap-1.5 bg-[#065F46] hover:bg-[#047857] text-white font-bold text-xs px-4 py-2 rounded-xl cursor-pointer">
+                    <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i>
+                    <span>প্রিন্ট / PDF ডাউনলোড</span>
+                </button>
             </div>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- 5. WIDESCREEN LANDSCAPE IMAGE SLIDER HERO SECTION         -->
-    <!--    (Compact Height • Ken Burns • Reference Slogans)       -->
+    <!-- MODAL 2: PRINTABLE FEE PAYMENT RECEIPT                    -->
     <!-- ========================================================= -->
-    <section id="hero-slider-section"
-        class="relative w-full h-[410px] sm:h-[430px] lg:h-[460px] overflow-hidden bg-[#022C22] border-b border-emerald-900/40 select-none">
-
-        <!-- Laravel API Endpoint Badge (Visible in Dev Mode) -->
-        <div
-            class="api-badge absolute top-3.5 right-4 sm:right-8 z-30 bg-slate-950/90 text-amber-300 border border-amber-400/50 text-[11px] font-en px-3 py-1 rounded-full shadow-lg">
-            GET /api/v1/sliders • ISR tag: 'sliders'
-        </div>
-
-        <!-- Full-Bleed Crossfade Image Layers (Populated via JS from Laravel-ready array) -->
-        <div id="heroSlidesViewport" class="absolute inset-0 w-full h-full"></div>
-
-        <!-- Directional Emerald-to-Transparent Scrim for Razor-Sharp Legibility -->
-        <div
-            class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#022C22]/95 via-[#064E3B]/80 to-[#022C22]/25 z-10">
-        </div>
-        <div
-            class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#022C22]/85 via-[#022C22]/30 to-transparent z-10">
-        </div>
-
-        <!-- Subtle Golden Architectural Corner Frame Accents -->
-        <div
-            class="pointer-events-none absolute top-4 left-4 sm:left-8 w-10 h-10 border-t-2 border-l-2 border-amber-400/50 rounded-tl-xl z-20">
-        </div>
-        <div
-            class="pointer-events-none absolute top-4 right-4 sm:right-8 w-10 h-10 border-t-2 border-r-2 border-amber-400/40 rounded-tr-xl z-20">
-        </div>
-
-        <!-- Main Landscape Content Container -->
-        <div
-            class="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-between py-6 sm:py-8">
-
-            <!-- Left-Aligned Slogan, Subtitle & Compact CTAs -->
-            <div id="heroCaptionBox" class="my-auto max-w-2xl space-y-3 sm:space-y-3.5">
-                <!-- Category Pill + Campus Tag -->
-                <div
-                    class="caption-reveal-1 inline-flex items-center gap-2 bg-white/12 backdrop-blur-md border border-amber-300/40 px-3 py-1 rounded-full text-xs font-semibold text-amber-300">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span id="heroSlideCategory">মূল আদর্শ ও অঙ্গীকার</span>
-                    <span class="text-emerald-300/60">|</span>
-                    <span class="font-en text-emerald-100 text-[11px]">MACS Campus</span>
-                </div>
-
-                <!-- Dynamic Slogan Headline (Starts with Handwritten Reference Slogan) -->
-                <h2 id="heroSlideHeadline"
-                    class="caption-reveal-2 text-2xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.24] tracking-tight drop-shadow-sm">
-                    শিক্ষার আলোয় বিকশিত হোক নব প্রাণ
-                </h2>
-
-                <!-- Concise Supporting Subtitle -->
-                <p id="heroSlideSubtitle"
-                    class="caption-reveal-3 text-emerald-50/90 text-xs sm:text-sm lg:text-[15px] leading-relaxed max-w-xl">
-                    জালালপুর, পাবনা সদরের ঐতিহ্যবাহী বিদ্যাপীঠ ম্যাকস স্কুল এন্ড কলেজে আধুনিক পাঠদান, নৈতিক মূল্যবোধ ও
-                    সৃজনশীল চর্চার মাধ্যমে গড়ে উঠছে আগামীর আলোকিত প্রজন্ম।
-                </p>
-
-                <!-- Compact Inline CTA Buttons + Single-Line Institution Trust Strip -->
-                <div class="caption-reveal-4 pt-1 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-                    <div class="flex items-center gap-2.5 shrink-0">
-                        <a href="#result-section"
-                            class="cta-liquid-btn inline-flex items-center gap-2 bg-[#F59E0B] hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/25">
-                            <i data-lucide="award" class="w-4 h-4"></i>
-                            <span>ফলাফল দেখুন</span>
-                        </a>
-                        <button onclick="openAdmissionModal()"
-                            class="cta-liquid-btn inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl transition cursor-pointer">
-                            <span>অনলাইন ভর্তি</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 text-amber-300"></i>
-                        </button>
-                    </div>
-
-                    <!-- Compact Inline Trust Strip -->
-                    <div
-                        class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-emerald-100/95 bg-emerald-950/55 backdrop-blur-sm border border-emerald-500/30 px-3 py-1.5 rounded-xl w-fit">
-                        <span class="text-amber-300 font-bold">স্থাপিত: ২০০৭</span>
-                        <span class="text-emerald-500">•</span>
-                        <span>৯৮% পাসের হার</span>
-                        <span class="text-emerald-500">•</span>
-                        <span>১,২০০+ শিক্ষার্থী</span>
-                    </div>
-                </div>
+    <div id="feeReceiptModal"
+        class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-emerald-200 overflow-hidden my-8">
+            <div class="bg-[#065F46] text-white px-5 py-3.5 flex items-center justify-between no-print">
+                <span class="font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="receipt" class="w-4 h-4 text-amber-300"></i>
+                    <span>ফি পেমেন্ট রসিদ / ইনভয়েস</span>
+                </span>
+                <button type="button" onclick="closeModal('feeReceiptModal')"
+                    class="text-emerald-100 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
 
-            <!-- Bottom Bar: Left Prev/Next Controls + Bottom-Right 3-Card Thumbnail Filmstrip Dock -->
-            <div class="flex items-end justify-between gap-4 pt-2">
-                <!-- Sleek Prev / Next Arrows & Slide Counter -->
-                <div class="flex items-center gap-2">
-                    <button onclick="changeHeroSlide(-1)" aria-label="Previous Slide"
-                        class="w-9 h-9 rounded-xl bg-white/12 hover:bg-amber-400 text-white hover:text-slate-950 backdrop-blur-md border border-white/25 flex items-center justify-center transition cursor-pointer">
-                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    </button>
-                    <button onclick="changeHeroSlide(1)" aria-label="Next Slide"
-                        class="w-9 h-9 rounded-xl bg-white/12 hover:bg-amber-400 text-white hover:text-slate-950 backdrop-blur-md border border-white/25 flex items-center justify-center transition cursor-pointer">
-                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    </button>
-                    <span id="heroSlideNumeric"
-                        class="hidden sm:inline-block font-en text-xs font-bold text-emerald-200/90 ml-1.5 tracking-wider">
-                        01 / 03
-                    </span>
-                </div>
+            <div id="feeReceiptPrintableBox" class="p-6 space-y-4 text-xs sm:text-sm"></div>
 
-                <!-- Floating Glassmorphic 3-Card Interactive Thumbnail Filmstrip Dock -->
-                <div id="heroFilmstripDock"
-                    class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar max-w-[78%] sm:max-w-none">
-                </div>
+            <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-end gap-2 no-print">
+                <button type="button" onclick="closeModal('feeReceiptModal')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200 cursor-pointer">
+                    বন্ধ করুন
+                </button>
+                <button type="button" onclick="printElement('feeReceiptPrintableBox')"
+                    class="inline-flex items-center gap-1.5 bg-[#065F46] hover:bg-[#047857] text-white font-bold text-xs px-4 py-2 rounded-xl cursor-pointer">
+                    <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i>
+                    <span>রসিদ প্রিন্ট করুন</span>
+                </button>
             </div>
         </div>
-    </section>
+    </div>
 
     <!-- ========================================================= -->
-    <!-- 6. LIVE GPA RESULT SEARCH PORTAL                          -->
-    <!-- ========================================================= -->
-    <!-- JAVASCRIPT: HERO IMAGE SLIDER, NOTICES, TABLES & MODALS   -->
+    <!-- VANILLA JAVASCRIPT: TABS, SCROLL-SPY, FILTERS & MODALS    -->
     <!-- ========================================================= -->
     <script>
         lucide.createIcons();
 
         /* --------------------------------------------------------- */
-        /* A. LARAVEL API-READY WIDESCREEN HERO IMAGE SLIDER         */
-        /*    Endpoint: GET /api/v1/sliders                          */
+        /* 1. STICKY HORIZONTAL TAB CLICK + SCROLL-SPY SYNC          */
         /* --------------------------------------------------------- */
-        const heroSlidesData = [
-            {
-                id: 1,
-                numBn: '০১',
-                category: 'মূল আদর্শ ও অঙ্গীকার',
-                slogan: 'শিক্ষার আলোয় বিকশিত হোক নব প্রাণ',
-                subtitle: 'জালালপুর, পাবনা সদরের ঐতিহ্যবাহী বিদ্যাপীঠ ম্যাকস স্কুল এন্ড কলেজে আধুনিক পাঠদান, নৈতিক মূল্যবোধ ও সৃজনশীল চর্চার মাধ্যমে গড়ে উঠছে আগামীর আলোকিত প্রজন্ম।',
-                shortTitle: 'শিক্ষার আলোয় নব প্রাণ',
-                image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80',
-                fallbackBg: 'linear-gradient(135deg, #064E3B 0%, #047857 55%, #022C22 100%)'
-            },
-            {
-                id: 2,
-                numBn: '০২',
-                category: 'শৃঙ্খলা ও নেতৃত্ব গঠন',
-                slogan: 'জ্ঞান, শৃঙ্খলা ও নৈতিকতায় গড়ি আগামীর নেতৃত্ব',
-                subtitle: 'অভিজ্ঞ শিক্ষকমণ্ডলীর নিবিড় তত্ত্বাবধান, বিএনসিসি, বিতর্ক ক্লাব ও সহশিক্ষা কার্যক্রমের সমন্বয়ে প্রতিটি শিক্ষার্থীকে সুনাগরিক হিসেবে গড়ে তোলা হয়।',
-                shortTitle: 'জ্ঞান, শৃঙ্খলা ও নৈতিকতা',
-                image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80',
-                fallbackBg: 'linear-gradient(135deg, #022C22 0%, #065F46 60%, #0F172A 100%)'
-            },
-            {
-                id: 3,
-                numBn: '০৩',
-                category: 'স্মার্ট ডিজিটাল ক্যাম্পাস',
-                slogan: 'আধুনিক পাঠদান ও সৃজনশীলতায় প্রতিটি শিক্ষার্থীর স্বপ্নপূরণ',
-                subtitle: 'মাল্টিমিডিয়া ক্লাসরুম, সমৃদ্ধ বিজ্ঞানাগার, কম্পিউটার ল্যাব ও লাইব্রেরি সুবিধার মাধ্যমে শিক্ষার্থীরা পাচ্ছে যুগোপযোগী ও আনন্দময় শিক্ষার পরিবেশ।',
-                shortTitle: 'আধুনিক পাঠদান ও স্বপ্নপূরণ',
-                image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80',
-                fallbackBg: 'linear-gradient(135deg, #065F46 0%, #047857 50%, #064E3B 100%)'
-            }
-        ];
+        let isManualScrolling = false;
+        let scrollLockTimer;
 
-        let activeSlideIdx = 0;
-        let slideProgressPct = 0;
-        let isSliderPaused = false;
-        const SLIDE_INTERVAL_MS = 6000;
-        const SLIDE_TICK_MS = 50;
-
-        function initHeroSlider() {
-            const viewport = document.getElementById('heroSlidesViewport');
-            const dock = document.getElementById('heroFilmstripDock');
-            const section = document.getElementById('hero-slider-section');
-            if (!viewport || !dock) return;
-
-            // Render Full-Bleed Image Layers
-            viewport.innerHTML = heroSlidesData.map((slide, idx) => `
-        <div id="hero-bg-${idx}" class="hero-slide-bg absolute inset-0 w-full h-full ${idx === 0 ? 'opacity-100 hero-slide-active' : 'opacity-0 pointer-events-none'}" style="background: ${slide.fallbackBg};">
-          <img
-            src="${slide.image}"
-            alt="${slide.slogan}"
-            onerror="this.style.display='none'"
-            class="hero-slide-img w-full h-full object-cover object-center"
-          />
-        </div>
-      `).join('');
-
-            // Render Bottom-Right 3-Card Thumbnail Filmstrip Dock
-            dock.innerHTML = heroSlidesData.map((slide, idx) => `
-        <button
-          type="button"
-          onclick="goToHeroSlide(${idx})"
-          id="hero-thumb-${idx}"
-          class="group relative flex items-center gap-2.5 p-1.5 sm:p-2 rounded-xl backdrop-blur-md border transition-all text-left overflow-hidden shrink-0 cursor-pointer ${idx === 0
-                    ? 'bg-emerald-950/85 border-amber-400 shadow-lg shadow-black/30 w-40 sm:w-52'
-                    : 'bg-slate-950/55 hover:bg-emerald-950/70 border-white/20 w-28 sm:w-44 opacity-80 hover:opacity-100'
-                }"
-        >
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg overflow-hidden shrink-0 bg-emerald-900 border border-white/15 relative">
-            <img
-              src="${slide.image}"
-              alt="${slide.shortTitle}"
-              onerror="this.style.display='none'"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-            />
-            <span class="absolute bottom-0.5 right-0.5 bg-slate-950/80 text-amber-300 text-[9px] font-bold px-1 rounded">
-              ${slide.numBn}
-            </span>
-          </div>
-          <div class="min-w-0 flex-1 pr-1">
-            <div class="text-[10px] font-bold text-amber-300 leading-none mb-1">স্লাইড ${slide.numBn}</div>
-            <div class="text-[11px] sm:text-xs font-semibold text-white truncate leading-tight">
-              ${slide.shortTitle}
-            </div>
-          </div>
-          <!-- Animated Golden Progress Bar on Active Card -->
-          <div class="absolute inset-x-0 bottom-0 h-[3px] bg-white/15">
-            <div id="hero-thumb-bar-${idx}" class="h-full bg-amber-400 transition-none" style="width: ${idx === 0 ? '0%' : '0%'};"></div>
-          </div>
-        </button>
-      `).join('');
-
-            if (section) {
-                section.addEventListener('mouseenter', () => { isSliderPaused = true; });
-                section.addEventListener('mouseleave', () => { isSliderPaused = false; });
-            }
-        }
-
-        function goToHeroSlide(index) {
-            activeSlideIdx = (index + heroSlidesData.length) % heroSlidesData.length;
-            slideProgressPct = 0;
-            const current = heroSlidesData[activeSlideIdx];
-
-            // Update Background Layers & Restart Ken Burns Zoom
-            heroSlidesData.forEach((_, idx) => {
-                const bgEl = document.getElementById('hero-bg-' + idx);
-                const thumbEl = document.getElementById('hero-thumb-' + idx);
-                const barEl = document.getElementById('hero-thumb-bar-' + idx);
-
-                if (bgEl) {
-                    if (idx === activeSlideIdx) {
-                        bgEl.classList.remove('opacity-0', 'pointer-events-none', 'hero-slide-active');
-                        void bgEl.offsetWidth;
-                        bgEl.classList.add('opacity-100', 'hero-slide-active');
-                    } else {
-                        bgEl.classList.remove('opacity-100', 'hero-slide-active');
-                        bgEl.classList.add('opacity-0', 'pointer-events-none');
-                    }
-                }
-
-                if (thumbEl) {
-                    thumbEl.className = idx === activeSlideIdx
-                        ? 'group relative flex items-center gap-2.5 p-1.5 sm:p-2 rounded-xl backdrop-blur-md border transition-all text-left overflow-hidden shrink-0 cursor-pointer bg-emerald-950/85 border-amber-400 shadow-lg shadow-black/30 w-40 sm:w-52'
-                        : 'group relative flex items-center gap-2.5 p-1.5 sm:p-2 rounded-xl backdrop-blur-md border transition-all text-left overflow-hidden shrink-0 cursor-pointer bg-slate-950/55 hover:bg-emerald-950/70 border-white/20 w-28 sm:w-44 opacity-80 hover:opacity-100';
-                }
-
-                if (barEl) {
-                    barEl.style.width = '0%';
-                }
+        function setActiveSectionUI(sectionId) {
+            document.querySelectorAll('.htab-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-target') === sectionId;
+                btn.className = isMatch
+                    ? 'htab-btn inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#065F46] text-white shadow-sm transition shrink-0 cursor-pointer'
+                    : 'htab-btn inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-[#065F46] transition shrink-0 cursor-pointer';
             });
 
-            // Re-trigger Staggered Caption Reveal
-            const captionBox = document.getElementById('heroCaptionBox');
-            if (captionBox) {
-                const cloned = captionBox.cloneNode(true);
-                captionBox.parentNode.replaceChild(cloned, captionBox);
-                document.getElementById('heroSlideCategory').textContent = current.category;
-                document.getElementById('heroSlideHeadline').textContent = current.slogan;
-                document.getElementById('heroSlideSubtitle').textContent = current.subtitle;
-                lucide.createIcons();
-            }
+            document.querySelectorAll('.portal-section').forEach(sec => {
+                const isMatch = sec.id === sectionId;
+                const pill = sec.querySelector('.sec-active-pill');
+                if (isMatch) {
+                    sec.classList.add('is-active-section', 'border-2', 'border-emerald-600');
+                    sec.classList.remove('border', 'border-emerald-100');
+                    if (pill) {
+                        pill.classList.remove('hidden');
+                        pill.classList.add('inline-flex');
+                    }
+                } else {
+                    sec.classList.remove('is-active-section', 'border-2', 'border-emerald-600');
+                    sec.classList.add('border', 'border-emerald-100');
+                    if (pill) {
+                        pill.classList.add('hidden');
+                        pill.classList.remove('inline-flex');
+                    }
+                }
+            });
+        }
 
-            const numEl = document.getElementById('heroSlideNumeric');
-            if (numEl) {
-                numEl.textContent = `0${activeSlideIdx + 1} / 0${heroSlidesData.length}`;
+        function activatePortalSection(sectionId) {
+            setActiveSectionUI(sectionId);
+            const targetEl = document.getElementById(sectionId);
+            if (targetEl) {
+                isManualScrolling = true;
+                clearTimeout(scrollLockTimer);
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                scrollLockTimer = setTimeout(() => {
+                    isManualScrolling = false;
+                }, 850);
             }
         }
 
-        function changeHeroSlide(delta) {
-            goToHeroSlide(activeSlideIdx + delta);
+        window.addEventListener('scroll', () => {
+            if (isManualScrolling) return;
+            const profileView = document.getElementById('portalProfileView');
+            if (!profileView || profileView.classList.contains('hidden')) return;
+
+            const sectionIds = ['section-info', 'section-attendance', 'section-result', 'section-fee'];
+            const offset = 155;
+            let currentActive = sectionIds[0];
+
+            for (const id of sectionIds) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= offset) {
+                    currentActive = id;
+                }
+            }
+            setActiveSectionUI(currentActive);
+        }, { passive: true });
+
+        /* --------------------------------------------------------- */
+        /* 2. SECTION 1: STUDENT INFORMATION DATA & FILTERS          */
+        /* --------------------------------------------------------- */
+        let activeInfoCategory = 'all';
+
+        const studentInfoData = [
+            { sl: '01', category: 'ব্যক্তিগত ও একাডেমিক', field: 'শিক্ষার্থীর নাম (Student Name)', value: 'Atifa Tanzim (আতিফা তানজীম)' },
+            { sl: '02', category: 'ব্যক্তিগত ও একাডেমিক', field: 'ইউজার আইডি ও রোল (User ID & Roll)', value: 'User ID: 12345 • Class Roll: 01' },
+            { sl: '03', category: 'ব্যক্তিগত ও একাডেমিক', field: 'শ্রেণি, শাখা ও শিফট (Class & Shift)', value: 'Class Six • Section A • Morning Shift (Jalalpur Branch)' },
+            { sl: '04', category: 'ব্যক্তিগত ও একাডেমিক', field: 'জন্ম তারিখ ও লিঙ্গ (DOB & Gender)', value: '2015-03-01 • Gender: Female • Religion: Islam • Blood Group: B+' },
+            { sl: '05', category: 'পরিবার ও অভিভাবক', field: 'পিতার নাম ও মোবাইল (Father Info)', value: 'Md. Aslam Uddin (মোঃ আসলাম উদ্দিন) • Mobile: 01786344362' },
+            { sl: '06', category: 'পরিবার ও অভিভাবক', field: 'মাতার নাম ও মোবাইল (Mother Info)', value: 'Ayesha Khatun (আয়েশা খাতুন) • Mobile: 01786344362' },
+            { sl: '07', category: 'পরিবার ও অভিভাবক', field: 'স্থানীয় অভিভাবক (Local Guardian)', value: 'Md. Aslam Uddin • Contact: 01786344362' },
+            { sl: '08', category: 'ঠিকানা ও পরিচয়পত্র', field: 'বর্তমান ও স্থায়ী ঠিকানা (Address)', value: 'গ্রাম চকদক্ষিণপুর, ডাক পুষ্পপাড়া, উপজেলা পাবনা সদর, জেলা পাবনা, PO: Jalalpur, Code: 6600' },
+            { sl: '09', category: 'ঠিকানা ও পরিচয়পত্র', field: 'জন্ম নিবন্ধন ও RFID কার্ড নম্বর', value: 'Birth Cert No: 20157615509104825 • RFID Card: 0009544276' }
+        ];
+
+        function selectInfoCategory(cat) {
+            activeInfoCategory = cat;
+            document.querySelectorAll('.info-cat-pill').forEach(btn => {
+                const isMatch = btn.getAttribute('data-infocat') === cat;
+                btn.className = isMatch
+                    ? 'info-cat-pill bg-[#065F46] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer'
+                    : 'info-cat-pill bg-white hover:bg-emerald-50 text-slate-700 border border-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer';
+            });
+            filterStudentInfoTable();
         }
 
-        initHeroSlider();
+        function filterStudentInfoTable() {
+            const query = document.getElementById('infoSearchInput').value.trim().toLowerCase();
+            const filtered = studentInfoData.filter(item => {
+                const matchCat = activeInfoCategory === 'all' || item.category === activeInfoCategory;
+                const matchQuery = !query ||
+                    item.field.toLowerCase().includes(query) ||
+                    item.value.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
 
-        setInterval(() => {
-            if (isSliderPaused) return;
-            slideProgressPct += (SLIDE_TICK_MS / SLIDE_INTERVAL_MS) * 100;
-            const activeBar = document.getElementById('hero-thumb-bar-' + activeSlideIdx);
-            if (activeBar) {
-                activeBar.style.width = Math.min(100, slideProgressPct) + '%';
+            const tbody = document.getElementById('studentInfoTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="py-6 px-4 text-center text-slate-500">নির্বাচিত ফিল্টারে কোনো তথ্য পাওয়া যায়নি।</td></tr>';
+                return;
             }
-            if (slideProgressPct >= 100) {
-                goToHeroSlide(activeSlideIdx + 1);
-            }
-        }, SLIDE_TICK_MS);
+
+            tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-emerald-50/40 transition">
+          <td class="py-3 px-4 font-en font-bold text-slate-500">${item.sl}</td>
+          <td class="py-3 px-4">
+            <span class="inline-block bg-emerald-50 text-[#065F46] border border-emerald-200 font-bold text-[11px] px-2.5 py-0.5 rounded-full">
+              ${item.category}
+            </span>
+          </td>
+          <td class="py-3 px-4 font-semibold text-slate-800">${item.field}</td>
+          <td class="py-3 px-4 font-en font-bold text-slate-900">${item.value}</td>
+        </tr>
+      `).join('');
+        }
+        filterStudentInfoTable();
 
         /* --------------------------------------------------------- */
-        /* B. DEV MODE, NOTICES, TABLES, RESULT MARKSHEET & MODALS   */
+        /* 3. SECTION 2: ATTENDANCE & LEAVE (14 ROWS + FILTERS)      */
         /* --------------------------------------------------------- */
-        function toggleDevMode() {
-            document.body.classList.toggle('dev-mode-active');
-            const active = document.body.classList.contains('dev-mode-active');
-            document.getElementById('devModeLabel').textContent = active ? 'Dev Mode: ON (API Visible)' : 'Dev Mode: Laravel API Map';
-            showToast(active ? 'Laravel API ও Webhook এন্ডপয়েন্ট ব্যাজ চালু করা হয়েছে।' : 'Dev Mode বন্ধ করা হয়েছে।');
+        const attendanceData = [
+            { date: '2026-12-10', month: '2026-12', day: 'বৃহস্পতিবার', checkIn: '07:51 AM', checkOut: '01:30 PM', status: 'Present', remarks: 'On Time (RFID Verified)' },
+            { date: '2026-12-09', month: '2026-12', day: 'বুধবার', checkIn: '07:54 AM', checkOut: '01:30 PM', status: 'Present', remarks: 'On Time (RFID Verified)' },
+            { date: '2026-12-08', month: '2026-12', day: 'মঙ্গলবার', checkIn: '08:16 AM', checkOut: '01:30 PM', status: 'Late', remarks: '16 mins Late Arrival' },
+            { date: '2026-12-07', month: '2026-12', day: 'সোমবার', checkIn: '--', checkOut: '--', status: 'Leave', remarks: 'Approved Medical Leave (অসুস্থতাজনিত ছুটি)' },
+            { date: '2026-12-06', month: '2026-12', day: 'রবিবার', checkIn: '07:48 AM', checkOut: '01:30 PM', status: 'Present', remarks: 'On Time (RFID Verified)' },
+            { date: '2026-11-26', month: '2026-11', day: 'বৃহস্পতিবার', checkIn: '07:50 AM', checkOut: '01:30 PM', status: 'Present', remarks: 'On Time' },
+            { date: '2026-11-25', month: '2026-11', day: 'বুধবার', checkIn: '--', checkOut: '--', status: 'Absent', remarks: 'Unexcused Absence (Guardian Notified)' },
+            { date: '2026-11-24', month: '2026-11', day: 'মঙ্গলবার', checkIn: '08:12 AM', checkOut: '01:30 PM', status: 'Late', remarks: '12 mins Late Arrival' },
+            { date: '2026-11-23', month: '2026-11', day: 'সোমবার', checkIn: '07:53 AM', checkOut: '01:30 PM', status: 'Present', remarks: 'On Time' },
+            { date: '2026-11-22', month: '2026-11', day: 'রবিবার', checkIn: '--', checkOut: '--', status: 'Absent', remarks: 'Absent' },
+            { date: '2026-10-22', month: '2026-10', day: 'বৃহস্পতিবার', checkIn: '07:49 AM', checkOut: '01:30 PM', status: 'Present', remarks: 'On Time' },
+            { date: '2026-10-21', month: '2026-10', day: 'বুধবার', checkIn: '--', checkOut: '--', status: 'Absent', remarks: 'Absent' },
+            { date: '2026-10-20', month: '2026-10', day: 'মঙ্গলবার', checkIn: '07:55 AM', checkOut: '01:30 PM', status: 'Present', remarks: 'On Time' },
+            { date: '2026-10-19', month: '2026-10', day: 'সোমবার', checkIn: '--', checkOut: '--', status: 'Absent', remarks: 'Absent' }
+        ];
+
+        function filterAttendanceTable() {
+            const dateVal = document.getElementById('attDateFilter').value;
+            const monthVal = document.getElementById('attMonthFilter').value;
+            const statusVal = document.getElementById('attStatusFilter').value;
+            const isFiltered = Boolean(dateVal) || monthVal !== 'all' || statusVal !== 'all';
+
+            const filtered = attendanceData.filter(r => {
+                const matchDate = !dateVal || r.date === dateVal;
+                const matchMonth = monthVal === 'all' || r.month === monthVal;
+                const matchStatus = statusVal === 'all' || r.status === statusVal;
+                return matchDate && matchMonth && matchStatus;
+            });
+
+            document.getElementById('attVisibleCount').textContent = `Showing ${filtered.length} Records`;
+
+            if (isFiltered) {
+                document.getElementById('kpiAttTotal').textContent = filtered.length;
+                document.getElementById('kpiAttPresent').textContent = filtered.filter(r => r.status === 'Present').length;
+                document.getElementById('kpiAttAbsent').textContent = filtered.filter(r => r.status === 'Absent').length;
+                document.getElementById('kpiAttLate').textContent = filtered.filter(r => r.status === 'Late').length;
+                document.getElementById('kpiAttLeave').textContent = filtered.filter(r => r.status === 'Leave').length;
+            } else {
+                document.getElementById('kpiAttTotal').textContent = '41';
+                document.getElementById('kpiAttPresent').textContent = '32';
+                document.getElementById('kpiAttAbsent').textContent = '6';
+                document.getElementById('kpiAttLate').textContent = '2';
+                document.getElementById('kpiAttLeave').textContent = '1';
+            }
+
+            const badges = {
+                Present: '<span class="inline-flex items-center bg-emerald-100 text-emerald-800 font-bold text-[11px] px-2.5 py-0.5 rounded-full">Present (উপস্থিত)</span>',
+                Absent: '<span class="inline-flex items-center bg-rose-100 text-rose-700 font-bold text-[11px] px-2.5 py-0.5 rounded-full">Absent (অনুপস্থিত)</span>',
+                Late: '<span class="inline-flex items-center bg-amber-100 text-amber-800 font-bold text-[11px] px-2.5 py-0.5 rounded-full">Late (বিলম্ব)</span>',
+                Leave: '<span class="inline-flex items-center bg-sky-100 text-sky-800 font-bold text-[11px] px-2.5 py-0.5 rounded-full">Leave (ছুটি)</span>'
+            };
+
+            const tbody = document.getElementById('attendanceTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="py-6 px-4 text-center text-slate-500">নির্বাচিত ফিল্টারে কোনো উপস্থিতির তথ্য পাওয়া যায়নি।</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-emerald-50/40 transition">
+          <td class="py-3 px-4 font-en font-bold text-slate-900">${r.date}</td>
+          <td class="py-3 px-4 text-slate-700">${r.day}</td>
+          <td class="py-3 px-4 font-en text-slate-700">${r.checkIn}</td>
+          <td class="py-3 px-4 font-en text-slate-700">${r.checkOut}</td>
+          <td class="py-3 px-4 text-center">${badges[r.status]}</td>
+          <td class="py-3 px-4 font-en text-xs text-slate-600">${r.remarks}</td>
+        </tr>
+      `).join('');
+        }
+
+        function resetAttendanceFilters() {
+            document.getElementById('attDateFilter').value = '';
+            document.getElementById('attMonthFilter').value = 'all';
+            document.getElementById('attStatusFilter').value = 'all';
+            filterAttendanceTable();
+        }
+        filterAttendanceTable();
+
+        /* --------------------------------------------------------- */
+        /* 4. SECTION 3: EXAM RESULTS (21 ROWS + FILTERS)            */
+        /* --------------------------------------------------------- */
+        const examResultsData = [
+            // Annual Exam 2026 (7 subjects)
+            { exam: 'Annual Exam 2026', subject: 'বাংলা', full: 100, marks: 91.5, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: 'Annual Exam 2026', subject: 'ইংরেজী', full: 100, marks: 88.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: 'Annual Exam 2026', subject: 'গণিত', full: 100, marks: 94.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: 'Annual Exam 2026', subject: 'আরবী / ধর্মশিক্ষা', full: 100, marks: 99.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: 'Annual Exam 2026', subject: 'বিজ্ঞান', full: 100, marks: 84.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: 'Annual Exam 2026', subject: 'S.B.A', full: 100, marks: 95.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: 'Annual Exam 2026', subject: 'শারীরিক শিক্ষা', full: 50, marks: 42.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+
+            // 2nd Term Exam 2026 (7 subjects)
+            { exam: '2nd Term Exam 2026', subject: 'বাংলা', full: 100, marks: 94.5, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: '2nd Term Exam 2026', subject: 'ইংরেজী', full: 100, marks: 96.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: '2nd Term Exam 2026', subject: 'গণিত', full: 100, marks: 95.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: '2nd Term Exam 2026', subject: 'আরবী / ধর্মশিক্ষা', full: 100, marks: 95.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: '2nd Term Exam 2026', subject: 'বিজ্ঞান', full: 100, marks: 76.0, grade: 'A', gpa: '4.00', status: 'PASSED' },
+            { exam: '2nd Term Exam 2026', subject: 'ড্রইং', full: 50, marks: 49.5, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: '2nd Term Exam 2026', subject: 'S.B.A', full: 100, marks: 94.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+
+            // 1st Term Exam 2026 (7 subjects including failed subjects for realistic filtering)
+            { exam: '1st Term Exam 2026', subject: 'বাংলা', full: 100, marks: 91.0, grade: 'A+', gpa: '5.00', status: 'PASSED' },
+            { exam: '1st Term Exam 2026', subject: 'ইংরেজী', full: 100, marks: 24.0, grade: 'F', gpa: '0.00', status: 'FAILED' },
+            { exam: '1st Term Exam 2026', subject: 'গণিত', full: 100, marks: 21.0, grade: 'F', gpa: '0.00', status: 'FAILED' },
+            { exam: '1st Term Exam 2026', subject: 'আরবী / ধর্মশিক্ষা', full: 100, marks: 26.0, grade: 'F', gpa: '0.00', status: 'FAILED' },
+            { exam: '1st Term Exam 2026', subject: 'বিজ্ঞান', full: 100, marks: 18.0, grade: 'F', gpa: '0.00', status: 'FAILED' },
+            { exam: '1st Term Exam 2026', subject: 'ড্রইং', full: 50, marks: 11.0, grade: 'F', gpa: '0.00', status: 'FAILED' },
+            { exam: '1st Term Exam 2026', subject: 'শারীরিক শিক্ষা', full: 50, marks: 12.0, grade: 'F', gpa: '0.00', status: 'FAILED' }
+        ];
+
+        function filterResultTable() {
+            const examVal = document.getElementById('resExamFilter').value;
+            const statusVal = document.getElementById('resStatusFilter').value;
+            const query = document.getElementById('resSubjectSearch').value.trim().toLowerCase();
+
+            const filtered = examResultsData.filter(r => {
+                const matchExam = examVal === 'all' || r.exam === examVal;
+                const matchStatus = statusVal === 'all' || r.status === statusVal;
+                const matchQuery = !query || r.subject.toLowerCase().includes(query) || r.exam.toLowerCase().includes(query);
+                return matchExam && matchStatus && matchQuery;
+            });
+
+            const tbody = document.getElementById('resultTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="py-6 px-4 text-center text-slate-500">নির্বাচিত ফিল্টারে কোনো পরীক্ষার ফলাফল পাওয়া যায়নি।</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-emerald-50/40 transition">
+          <td class="py-3 px-4 font-en font-bold text-slate-800">${r.exam}</td>
+          <td class="py-3 px-4 font-semibold text-slate-900">${r.subject}</td>
+          <td class="py-3 px-4 text-center font-en text-slate-600">${r.full}</td>
+          <td class="py-3 px-4 text-center font-en font-extrabold text-slate-900">${r.marks.toFixed(1)}</td>
+          <td class="py-3 px-4 text-center font-en font-bold ${r.grade === 'F' ? 'text-rose-600' : 'text-[#065F46]'}">${r.grade}</td>
+          <td class="py-3 px-4 text-center font-en font-bold text-slate-800">${r.gpa}</td>
+          <td class="py-3 px-4 text-center">
+            ${r.status === 'PASSED'
+                    ? '<span class="font-en bg-emerald-100 text-emerald-800 font-bold text-[11px] px-2.5 py-0.5 rounded-full">PASSED</span>'
+                    : '<span class="font-en bg-rose-100 text-rose-700 font-bold text-[11px] px-2.5 py-0.5 rounded-full">FAILED</span>'
+                }
+          </td>
+        </tr>
+      `).join('');
+        }
+        filterResultTable();
+
+        /* --------------------------------------------------------- */
+        /* 5. SECTION 4: FEE & INVOICES (12 ROWS + FILTERS)          */
+        /* --------------------------------------------------------- */
+        const feeInvoicesData = [
+            { inv: 'INV-202612-0098', type: 'Monthly Fee', month: 'December 2026', net: 350, paid: 0, due: 350, status: 'Unpaid', date: 'অপরিশোধিত' },
+            { inv: 'INV-202612-0091', type: 'Term Exam Fee', month: 'December 2026', net: 750, paid: 200, due: 550, status: 'Partial / Due', date: '04 Dec 2026' },
+            { inv: 'INV-202611-0585', type: 'Term Exam Fee', month: 'November 2026', net: 270, paid: 270, due: 0, status: 'Paid', date: '18 Nov 2026' },
+            { inv: 'INV-202611-0099', type: 'Monthly Fee', month: 'November 2026', net: 350, paid: 350, due: 0, status: 'Paid', date: '07 Nov 2026' },
+            { inv: 'INV-202610-0598', type: 'Term Exam Fee', month: 'October 2026', net: 150, paid: 150, due: 0, status: 'Paid', date: '19 Oct 2026' },
+            { inv: 'INV-202610-0103', type: 'Monthly Fee', month: 'October 2026', net: 350, paid: 350, due: 0, status: 'Paid', date: '05 Oct 2026' },
+            { inv: 'INV-202609-0103', type: 'Monthly Fee', month: 'September 2026', net: 350, paid: 350, due: 0, status: 'Paid', date: '06 Sep 2026' },
+            { inv: 'INV-202608-0599', type: 'Term Exam Fee', month: 'August 2026', net: 270, paid: 270, due: 0, status: 'Paid', date: '21 Aug 2026' },
+            { inv: 'INV-202607-1141', type: 'Term Exam Fee', month: 'July 2026', net: 150, paid: 150, due: 0, status: 'Paid', date: '15 Jul 2026' },
+            { inv: 'INV-202604-0599', type: 'Term Exam Fee', month: 'April 2026', net: 270, paid: 270, due: 0, status: 'Paid', date: '14 Apr 2026' },
+            { inv: 'INV-202603-0658', type: 'Term Exam Fee', month: 'March 2026', net: 150, paid: 150, due: 0, status: 'Paid', date: '11 Mar 2026' },
+            { inv: 'INV-202601-0103', type: 'Session / Admission Fee', month: 'January 2026', net: 2440, paid: 2440, due: 0, status: 'Paid', date: '03 Jan 2026' }
+        ];
+
+        function filterFeeTable() {
+            const typeVal = document.getElementById('feeTypeFilter').value;
+            const monthVal = document.getElementById('feeMonthFilter').value;
+            const statusVal = document.getElementById('feeStatusFilter').value;
+            const query = document.getElementById('feeSearchInput').value.trim().toLowerCase();
+
+            const filtered = feeInvoicesData.filter(f => {
+                const matchType = typeVal === 'all' || f.type === typeVal;
+                const matchMonth = monthVal === 'all' || f.month === monthVal;
+                const matchStatus = statusVal === 'all' || f.status === statusVal;
+                const matchQuery = !query || f.inv.toLowerCase().includes(query) || f.type.toLowerCase().includes(query) || f.month.toLowerCase().includes(query);
+                return matchType && matchMonth && matchStatus && matchQuery;
+            });
+
+            const tbody = document.getElementById('feeTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="py-6 px-4 text-center text-slate-500">নির্বাচিত ফিল্টারে কোনো ফি ইনভয়েস পাওয়া যায়নি।</td></tr>';
+                return;
+            }
+
+            const statusPills = {
+                'Paid': '<span class="font-en bg-emerald-100 text-emerald-800 font-bold text-[11px] px-2.5 py-0.5 rounded-full">PAID</span>',
+                'Partial / Due': '<span class="font-en bg-amber-100 text-amber-800 font-bold text-[11px] px-2.5 py-0.5 rounded-full">PARTIAL / DUE</span>',
+                'Unpaid': '<span class="font-en bg-rose-100 text-rose-700 font-bold text-[11px] px-2.5 py-0.5 rounded-full">UNPAID</span>'
+            };
+
+            tbody.innerHTML = filtered.map(f => `
+        <tr class="hover:bg-emerald-50/40 transition">
+          <td class="py-3 px-3.5 font-en font-bold text-[#065F46]">${f.inv}</td>
+          <td class="py-3 px-3.5">
+            <span class="font-en font-bold text-slate-900">${f.type}</span>
+            <span class="ml-1.5 font-en text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded uppercase">
+              ${f.month}
+            </span>
+          </td>
+          <td class="py-3 px-3.5 text-right font-en font-bold text-slate-800">৳${f.net.toFixed(2)}</td>
+          <td class="py-3 px-3.5 text-right font-en font-bold text-emerald-700">৳${f.paid.toFixed(2)}</td>
+          <td class="py-3 px-3.5 text-right font-en font-bold ${f.due > 0 ? 'text-rose-600' : 'text-slate-400'}">৳${f.due.toFixed(2)}</td>
+          <td class="py-3 px-3.5 text-center">${statusPills[f.status]}</td>
+          <td class="py-3 px-3.5 text-center">
+            <button
+              type="button"
+              onclick="openFeeReceiptModal('${f.inv}')"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${f.status === 'Paid'
+                    ? 'bg-emerald-50 hover:bg-emerald-100 text-[#065F46] border border-emerald-200'
+                    : 'bg-amber-400 hover:bg-amber-500 text-slate-950'
+                }"
+            >
+              <i data-lucide="receipt" class="w-3 h-3"></i>
+              <span>রসিদ</span>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+            lucide.createIcons();
+        }
+        filterFeeTable();
+
+        /* --------------------------------------------------------- */
+        /* 6. LOGIN & PROFILE VIEW SWITCHING                         */
+        /* --------------------------------------------------------- */
+        function switchToLoginView() {
+            document.getElementById('portalProfileView').classList.add('hidden');
+            document.getElementById('portalLoginView').classList.remove('hidden');
+            document.getElementById('loginErrorAlert').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function switchToProfileView() {
+            document.getElementById('portalLoginView').classList.add('hidden');
+            document.getElementById('portalProfileView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('loginPassword');
+            const icon = document.getElementById('passwordEyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye-off');
+            }
+            lucide.createIcons();
+        }
+
+        function handleStudentPortalLogin(e) {
+            e.preventDefault();
+            const userId = document.getElementById('loginUserId').value.trim();
+            const pass = document.getElementById('loginPassword').value.trim();
+            const errBox = document.getElementById('loginErrorAlert');
+
+            if (userId === '12345' && pass === '12345678') {
+                errBox.classList.add('hidden');
+                switchToProfileView();
+                showToast('স্বাগতম আতিফা তানজীম! শিক্ষার্থী প্রোফাইল লোড হয়েছে।');
+            } else {
+                errBox.classList.remove('hidden');
+            }
+        }
+
+        /* --------------------------------------------------------- */
+        /* 7. PRINTABLE MODALS & TOAST                               */
+        /* --------------------------------------------------------- */
+        function openMarksheetModal() {
+            const annualRows = examResultsData.filter(r => r.exam === 'Annual Exam 2026');
+            document.getElementById('marksheetModalRows').innerHTML = annualRows.map(r => `
+        <tr>
+          <td class="py-2 px-3 font-semibold">${r.subject}</td>
+          <td class="py-2 px-3 text-center font-en">${r.full}</td>
+          <td class="py-2 px-3 text-center font-en font-bold">${r.marks.toFixed(1)}</td>
+          <td class="py-2 px-3 text-center font-en font-bold text-[#065F46]">${r.grade}</td>
+          <td class="py-2 px-3 text-center font-en">${r.gpa}</td>
+        </tr>
+      `).join('');
+            document.getElementById('marksheetModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function openFeeReceiptModal(invNo) {
+            const item = feeInvoicesData.find(f => f.inv === invNo);
+            if (!item) return;
+
+            document.getElementById('feeReceiptPrintableBox').innerHTML = `
+        <div class="text-center border-b border-slate-200 pb-3">
+          <div class="font-en text-base font-extrabold text-[#064E3B]">MACS School And College</div>
+          <div class="text-[11px] text-slate-500">জালালপুর, পাবনা সদর, পাবনা • মোবাইল: 01896-220299</div>
+          <span class="inline-block mt-1.5 font-en text-[11px] font-bold px-2.5 py-0.5 rounded-full ${item.status === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'
+                }">
+            ${item.status === 'Paid' ? 'PAYMENT RECEIPT (PAID)' : 'DUE FEE INVOICE'}
+          </span>
+        </div>
+
+        <div class="space-y-1.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div class="flex justify-between"><span class="text-slate-500">Invoice No:</span> <strong class="font-en">${item.inv}</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Student:</span> <strong>Atifa Tanzim (ID: 12345)</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Class & Roll:</span> <strong class="font-en">Class Six • Roll: 01</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Fee Type & Month:</span> <strong class="font-en">${item.type} (${item.month})</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Payment Date:</span> <strong class="font-en">${item.date}</strong></div>
+          <hr class="border-slate-200 my-1" />
+          <div class="flex justify-between text-sm"><span class="font-bold">নির্ধারিত ফি:</span> <strong class="font-en">৳${item.net.toFixed(2)}</strong></div>
+          <div class="flex justify-between text-sm text-emerald-700"><span class="font-bold">পরিশোধিত:</span> <strong class="font-en">৳${item.paid.toFixed(2)}</strong></div>
+          <div class="flex justify-between text-sm text-rose-600"><span class="font-bold">বকেয়া:</span> <strong class="font-en">৳${item.due.toFixed(2)}</strong></div>
+        </div>
+
+        ${item.due > 0
+                    ? '<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] leading-relaxed">এই ইনভয়েসটিতে <strong>৳' + item.due.toFixed(2) + '</strong> বকেয়া রয়েছে। বিদ্যালয় অফিসে ইনভয়েস নম্বর <strong>' + item.inv + '</strong> উল্লেখ করে ফি পরিশোধ করুন।</div>'
+                    : '<div class="text-center text-[11px] text-slate-500 pt-1">কম্পিউটার জেনারেটেড রসিদ — স্বাক্ষরের প্রয়োজন নেই।</div>'
+                }
+      `;
+            document.getElementById('feeReceiptModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function printElement(elementId) {
+            const target = document.getElementById(elementId);
+            if (!target) return;
+            target.id = 'printable-area';
+            window.print();
+            target.id = elementId;
         }
 
         let toastTimer;
@@ -1799,235 +1443,6 @@
             el.classList.remove('hidden');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
-        }
-
-        const noticesData = [
-            { id: 1, date: '02 Dec 2025', category: 'Important', title: '২০২৬–২৭ শিক্ষাবর্ষে প্লে থেকে নবম ও একাদশ শ্রেণিতে ভর্তি বিজ্ঞপ্তি', desc: 'ম্যাকস স্কুল এন্ড কলেজে ২০২৬–২৭ শিক্ষাবর্ষে ভর্তি কার্যক্রম শুরু হয়েছে। অনলাইনে আবেদন ফর্ম পূরণ করে প্রবেশপত্র সংগ্রহ করা যাবে।' },
-            { id: 2, date: '28 Nov 2025', category: 'Exam', title: 'বার্ষিক পরীক্ষা ২০২৫-এর সময়সূচি ও আসন বিন্যাস প্রকাশ', desc: 'সকল শ্রেণির বার্ষিক পরীক্ষার রুটিন ডাউনলোড কর্নারে প্রকাশ করা হয়েছে। পরীক্ষা শুরুর ৩০ মিনিট পূর্বে কেন্দ্রে উপস্থিত থাকতে হবে।' },
-            { id: 3, date: '15 Nov 2025', category: 'Holiday', title: 'বিজয় দিবস ও শীতকালীন অবকাশ সংক্রান্ত ছুটির নোটিশ', desc: 'সরকারি ছুটির তালিকা অনুযায়ী নির্ধারিত তারিখে শ্রেণি কার্যক্রম বন্ধ থাকবে এবং অফিসিয়াল কার্যক্রম যথারীতি চলবে।' },
-            { id: 4, date: '04 Nov 2025', category: 'Others', title: 'অভিভাবক সমাবেশ ও শিক্ষার্থীদের মাসিক অগ্রগতি মূল্যায়ন সভা', desc: 'সকল শ্রেণির অভিভাবকদের নির্ধারিত তারিখে ক্যাম্পাস অডিটোরিয়ামে উপস্থিত থাকার জন্য অনুরোধ করা হলো।' },
-            { id: 5, date: '20 Oct 2025', category: 'Exam', title: 'নির্বাচনী (Test) পরীক্ষার ফলাফল ও নম্বরপত্র বিতরণ প্রসঙ্গে', desc: 'এসএসসি পরীক্ষার্থীদের নির্বাচনী পরীক্ষার ফলাফল অনলাইন পোর্টালে প্রকাশ করা হয়েছে।' }
-        ];
-
-        function filterNotices(cat) {
-            document.querySelectorAll('.notice-filter-btn').forEach(btn => {
-                btn.className = 'notice-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition';
-            });
-            const activeBtn = document.getElementById('ntab-' + cat);
-            if (activeBtn) {
-                activeBtn.className = 'notice-filter-btn bg-[#065F46] text-white px-3 py-1.5 rounded-lg transition';
-            }
-
-            const list = cat === 'all' ? noticesData : noticesData.filter(n => n.category === cat);
-            const container = document.getElementById('noticeListContainer');
-            container.innerHTML = list.map(n => `
-        <div onclick="openNoticeModal('${n.title.replace(/'/g, "\\'")}', '${n.date}', '${n.category}', '${n.desc.replace(/'/g, "\\'")}')" class="py-3.5 flex items-start justify-between gap-4 hover:bg-emerald-50/50 px-2 rounded-xl transition cursor-pointer group">
-          <div class="flex items-start gap-3">
-            <span class="font-en text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg shrink-0 mt-0.5">${n.date}</span>
-            <div>
-              <h4 class="text-sm font-semibold text-slate-800 group-hover:text-[#065F46] transition">${n.title}</h4>
-              <span class="inline-block text-[11px] font-en text-slate-500 mt-0.5">Category: ${n.category}</span>
-            </div>
-          </div>
-          <span class="text-xs font-semibold text-emerald-700 shrink-0 inline-flex items-center gap-1">
-            বিস্তারিত <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-          </span>
-        </div>
-      `).join('');
-            lucide.createIcons();
-        }
-        filterNotices('all');
-
-        function switchMessageTab(tab) {
-            document.querySelectorAll('.msg-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById('msg-panel-' + tab).classList.remove('hidden');
-            document.querySelectorAll('.msg-tab-btn').forEach(b => {
-                b.className = 'msg-tab-btn text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg transition';
-            });
-            document.getElementById('msg-btn-' + tab).className = 'msg-tab-btn bg-[#065F46] text-white px-3 py-1.5 rounded-lg transition';
-        }
-
-        const infoTablesData = {
-            principals: {
-                head: '<tr><th class="py-3 px-4">ক্রমিক</th><th class="py-3 px-4">নাম ও যোগ্যতা</th><th class="py-3 px-4">পদবি</th><th class="py-3 px-4">যোগদানের তারিখ</th><th class="py-3 px-4">অবস্থা</th></tr>',
-                rows: [
-                    '<tr class="hover:bg-slate-50"><td class="py-3 px-4 font-en">01</td><td class="py-3 px-4 font-en font-bold text-slate-900">Nurul Islam, MBA</td><td class="py-3 px-4">Principal (অধ্যক্ষ)</td><td class="py-3 px-4 font-en">01/12/2007</td><td class="py-3 px-4"><span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">কর্মরত</span></td></tr>'
-                ]
-            },
-            chairmen: {
-                head: '<tr><th class="py-3 px-4">ক্রমিক</th><th class="py-3 px-4">সভাপতির নাম</th><th class="py-3 px-4">পদবি</th><th class="py-3 px-4">কার্যকাল</th></tr>',
-                rows: [
-                    '<tr class="hover:bg-slate-50"><td class="py-3 px-4 font-en">01</td><td class="py-3 px-4 font-bold text-slate-900">পরিচালনা পর্ষদ সভাপতি, ম্যাকস স্কুল এন্ড কলেজ</td><td class="py-3 px-4">Chairman, Governing Body</td><td class="py-3 px-4 font-en">2023 – Present</td></tr>'
-                ]
-            },
-            teachers: {
-                head: '<tr><th class="py-3 px-4">ক্রমিক</th><th class="py-3 px-4">শিক্ষকের নাম</th><th class="py-3 px-4">পদবি</th><th class="py-3 px-4">বিভাগ</th></tr>',
-                rows: [
-                    '<tr class="hover:bg-slate-50"><td class="py-3 px-4 font-en">01</td><td class="py-3 px-4 font-en font-bold">Nurul Islam, MBA</td><td class="py-3 px-4">অধ্যক্ষ</td><td class="py-3 px-4">প্রশাসন ও ব্যবসায় শিক্ষা</td></tr>',
-                    '<tr class="hover:bg-slate-50"><td class="py-3 px-4 font-en">02</td><td class="py-3 px-4 font-bold">মোঃ আব্দুল করিম</td><td class="py-3 px-4">সহকারী প্রধান শিক্ষক</td><td class="py-3 px-4">বিজ্ঞান বিভাগ</td></tr>',
-                    '<tr class="hover:bg-slate-50"><td class="py-3 px-4 font-en">03</td><td class="py-3 px-4 font-bold">ফারজানা ইয়াসমিন</td><td class="py-3 px-4">সিনিয়র প্রভাষক</td><td class="py-3 px-4">ইংরেজি ও আইসিটি</td></tr>'
-                ]
-            },
-            approval: {
-                head: '<tr><th class="py-3 px-4">তথ্যের বিবরণ</th><th class="py-3 px-4">কোড / স্মারক নম্বর</th><th class="py-3 px-4">বোর্ড / কর্তৃপক্ষ</th></tr>',
-                rows: [
-                    '<tr class="hover:bg-slate-50"><td class="py-3 px-4 font-bold">প্রতিষ্ঠানের ইনস্টিটিউট কোড</td><td class="py-3 px-4 font-en font-bold text-emerald-700">T374I1S1000</td><td class="py-3 px-4">মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড, রাজশাহী</td></tr>',
-                    '<tr class="hover:bg-slate-50"><td class="py-3 px-4 font-bold">প্রতিষ্ঠাকাল ও স্বীকৃতি</td><td class="py-3 px-4 font-en">Est. 2007</td><td class="py-3 px-4">শিক্ষা মন্ত্রণালয় অনুমোদিত</td></tr>'
-                ]
-            }
-        };
-
-        function switchInfoTab(key) {
-            document.querySelectorAll('.info-tab-btn').forEach(b => {
-                b.className = 'info-tab-btn text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-xl transition';
-            });
-            document.getElementById('itab-' + key).className = 'info-tab-btn bg-[#065F46] text-white px-3.5 py-2 rounded-xl transition';
-            document.getElementById('infoTableHead').innerHTML = infoTablesData[key].head;
-            document.getElementById('infoTableBody').innerHTML = infoTablesData[key].rows.join('');
-        }
-        switchInfoTab('principals');
-
-        let currentResultCategory = 'বোর্ড পরীক্ষা';
-        function selectResultTab(tabKey) {
-            const names = {
-                board: 'বোর্ড পরীক্ষা',
-                admission: 'ভর্তি পরীক্ষা',
-                internal: 'প্রতিষ্ঠানের পরীক্ষা',
-                online: 'অনলাইন পরীক্ষা'
-            };
-            currentResultCategory = names[tabKey] || 'বোর্ড পরীক্ষা';
-            document.querySelectorAll('.res-tab-btn').forEach(b => {
-                b.className = 'res-tab-btn text-slate-600 hover:text-slate-900 py-2 px-2 rounded-lg transition';
-            });
-            const active = document.getElementById('res-tab-' + tabKey);
-            if (active) active.className = 'res-tab-btn bg-white text-[#065F46] shadow-sm py-2 px-2 rounded-lg transition';
-        }
-
-        const demoResults = {
-            '101': {
-                name: 'Sadia Afrin Mim',
-                father: 'Md. Shafiqul Islam',
-                gpa: '5.00',
-                grade: 'A+',
-                subjects: [
-                    { code: '101', name: 'Bangla', mark: 92, grade: 'A+', gp: '5.00' },
-                    { code: '107', name: 'English', mark: 89, grade: 'A+', gp: '5.00' },
-                    { code: '109', name: 'Mathematics', mark: 96, grade: 'A+', gp: '5.00' },
-                    { code: '136', name: 'Physics', mark: 91, grade: 'A+', gp: '5.00' },
-                    { code: '137', name: 'Chemistry', mark: 88, grade: 'A+', gp: '5.00' },
-                    { code: '154', name: 'ICT', mark: 95, grade: 'A+', gp: '5.00' }
-                ]
-            },
-            '102': {
-                name: 'Mahmudul Hasan',
-                father: 'Md. Rezaul Karim',
-                gpa: '4.75',
-                grade: 'A',
-                subjects: [
-                    { code: '101', name: 'Bangla', mark: 82, grade: 'A+', gp: '5.00' },
-                    { code: '107', name: 'English', mark: 76, grade: 'A', gp: '4.00' },
-                    { code: '109', name: 'Mathematics', mark: 85, grade: 'A+', gp: '5.00' },
-                    { code: '136', name: 'Physics', mark: 78, grade: 'A', gp: '4.00' },
-                    { code: '137', name: 'Chemistry', mark: 81, grade: 'A+', gp: '5.00' },
-                    { code: '154', name: 'ICT', mark: 90, grade: 'A+', gp: '5.00' }
-                ]
-            }
-        };
-
-        function handleResultSearch(e) {
-            e.preventDefault();
-            const roll = document.getElementById('resultRollInput').value.trim();
-            const cls = document.getElementById('resultClass').value;
-            const year = document.getElementById('resultYear').value;
-
-            const record = demoResults[roll] || {
-                name: 'Student Roll #' + roll,
-                father: 'Guardian Name',
-                gpa: '4.50',
-                grade: 'A',
-                subjects: [
-                    { code: '101', name: 'Bangla', mark: 78, grade: 'A', gp: '4.00' },
-                    { code: '107', name: 'English', mark: 80, grade: 'A+', gp: '5.00' },
-                    { code: '109', name: 'Mathematics', mark: 82, grade: 'A+', gp: '5.00' },
-                    { code: '154', name: 'ICT', mark: 75, grade: 'A', gp: '4.00' }
-                ]
-            };
-
-            document.getElementById('marksheetBody').innerHTML = `
-        <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 font-en text-xs sm:text-sm">
-          <div><span class="text-slate-500">Student Name:</span> <strong class="text-slate-900">${record.name}</strong></div>
-          <div><span class="text-slate-500">Roll No:</span> <strong class="text-emerald-700">${roll}</strong></div>
-          <div><span class="text-slate-500">Father's Name:</span> <strong>${record.father}</strong></div>
-          <div><span class="text-slate-500">Class & Year:</span> <strong>${cls} (${year})</strong></div>
-          <div><span class="text-slate-500">Exam Type:</span> <strong>${currentResultCategory}</strong></div>
-          <div><span class="text-slate-500">Result GPA:</span> <strong class="text-amber-600 text-base">${record.gpa} (${record.grade})</strong></div>
-        </div>
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-left text-xs sm:text-sm font-en">
-            <thead class="bg-emerald-900 text-white">
-              <tr><th class="py-2 px-3">Code</th><th class="py-2 px-3">Subject</th><th class="py-2 px-3 text-center">Marks</th><th class="py-2 px-3 text-center">Grade</th><th class="py-2 px-3 text-center">GP</th></tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              ${record.subjects.map(s => `
-                <tr>
-                  <td class="py-2 px-3">${s.code}</td>
-                  <td class="py-2 px-3 font-semibold">${s.name}</td>
-                  <td class="py-2 px-3 text-center">${s.mark}</td>
-                  <td class="py-2 px-3 text-center font-bold text-emerald-700">${s.grade}</td>
-                  <td class="py-2 px-3 text-center">${s.gp}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-            document.getElementById('marksheetModal').classList.remove('hidden');
-        }
-
-        function openAdmissionModal() {
-            goAdmissionStep(1);
-            document.getElementById('adm-step-success').classList.add('hidden');
-            document.getElementById('admissionModal').classList.remove('hidden');
-        }
-
-        function goAdmissionStep(step) {
-            [1, 2, 3].forEach(s => {
-                document.getElementById('adm-step-' + s).classList.toggle('hidden', s !== step);
-                const ind = document.getElementById('adm-step-ind-' + s);
-                ind.className = s === step ? 'py-2.5 bg-amber-400 text-slate-950' : 'py-2.5 text-slate-600';
-            });
-        }
-
-        function submitAdmissionForm(e) {
-            e.preventDefault();
-            [1, 2, 3].forEach(s => document.getElementById('adm-step-' + s).classList.add('hidden'));
-            const randomNum = Math.floor(1000 + Math.random() * 9000);
-            document.getElementById('admTrackingCode').textContent = 'MACS-2026-' + randomNum;
-            document.getElementById('adm-step-success').classList.remove('hidden');
-            showToast('Laravel API-তে ভর্তি আবেদন সফলভাবে সংরক্ষিত হয়েছে!');
-        }
-
-        function openNoticeModal(title, date, cat, desc) {
-            document.getElementById('noticeModalTitle').textContent = title;
-            document.getElementById('noticeModalDate').textContent = 'Published: ' + date;
-            document.getElementById('noticeModalBadge').textContent = cat;
-            document.getElementById('noticeModalDesc').textContent = desc;
-            document.getElementById('noticeModal').classList.remove('hidden');
-        }
-
-        function openLightbox(title, desc, gradClass) {
-            document.getElementById('lightboxTitle').textContent = title;
-            document.getElementById('lightboxDesc').textContent = desc;
-            document.getElementById('lightboxBanner').className = `h-64 bg-gradient-to-br ${gradClass} flex items-center justify-center text-white relative`;
-            document.getElementById('lightboxModal').classList.remove('hidden');
-        }
-
-        function openLoginModal() {
-            document.getElementById('loginModal').classList.remove('hidden');
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
         }
     </script>
 </body>

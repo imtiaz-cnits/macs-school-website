@@ -17,6 +17,7 @@ interface SearchableSelectProps {
   searchThreshold?: number;
   className?: string;
   isEnglish?: boolean;
+  compact?: boolean;
 }
 
 interface PopoverCoords {
@@ -37,6 +38,7 @@ export function SearchableSelect({
   searchThreshold = 5,
   className = "",
   isEnglish = false,
+  compact = false,
 }: SearchableSelectProps) {
   const generatedId = useId();
   const controlId = id ?? generatedId;
@@ -224,7 +226,11 @@ export function SearchableSelect({
         aria-haspopup="listbox"
         onClick={handleToggle}
         onKeyDown={handleKeyNavigation}
-        className={`w-full rounded-xl border bg-slate-50 px-3.5 py-2.5 text-sm text-left flex items-center justify-between gap-2 transition cursor-pointer focus:outline-none ${
+        className={`w-full rounded-xl border text-left flex items-center justify-between gap-1.5 transition cursor-pointer focus:outline-none ${
+          compact
+            ? "bg-white px-2.5 py-1.5 text-xs"
+            : "bg-slate-50 px-3.5 py-2.5 text-sm"
+        } ${
           isOpen
             ? "border-emerald-brand-700 ring-2 ring-emerald-brand-500/20 bg-white"
             : "border-slate-300 hover:border-emerald-brand-500"

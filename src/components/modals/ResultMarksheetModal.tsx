@@ -90,8 +90,8 @@ export function ResultMarksheetModal() {
         </div>
       }
     >
-      <div className="p-4 sm:p-6 print:p-4 max-h-[72vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] print:max-h-none print:overflow-visible">
-        <div className="border-2 border-emerald-brand-800 rounded-2xl p-4 sm:p-5 space-y-4 bg-white">
+      <div className="p-4 sm:p-6 print:p-0 max-h-[72vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] print:max-h-none print:overflow-visible [-webkit-print-color-adjust:exact] [print-color-adjust:exact]">
+        <div className="border-2 border-emerald-brand-800 rounded-2xl p-4 sm:p-5 print:border-0 print:rounded-none print:p-0 space-y-4 bg-white">
           <div className="text-center border-b border-slate-200 pb-3">
             <h4 className="font-english font-extrabold text-lg sm:text-xl text-emerald-brand-900">
               MACS SCHOOL &amp; COLLEGE

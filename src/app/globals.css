@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@page {
+  size: A4;
+  margin: 16px;
+}
+
 @theme inline {
   --font-heading: var(--macs-font-primary, var(--font-hind-siliguri), var(--font-geologica), sans-serif);
   --font-sans: var(--macs-font-secondary, var(--font-noto-bengali), var(--font-google-sans), sans-serif);
