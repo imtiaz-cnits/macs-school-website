@@ -10,9 +10,9 @@ import {
   GraduationCap,
   Users,
 } from "lucide-react";
-import heroImg1 from "@/assets/hero/hero-1.jpg";
-import heroImg2 from "@/assets/hero/hero-2.jpg";
-import heroImg3 from "@/assets/hero/hero-3.jpg";
+import heroImg1 from "@/assets/hero/hero-slider-1.jpeg";
+import heroImg2 from "@/assets/hero/hero-slider-2.jpeg";
+import heroImg3 from "@/assets/hero/hero-slider-3.jpeg";
 import { Container } from "@/components/ui/Container";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { useSiteUI } from "@/context/SiteUIContext";
@@ -29,6 +29,12 @@ const HERO_IMAGE_MAP: Record<HeroSlide["imageKey"], StaticImageData> = {
   "hero-1": heroImg1,
   "hero-2": heroImg2,
   "hero-3": heroImg3,
+};
+
+const HERO_IMAGE_POSITION_MAP: Record<HeroSlide["imageKey"], string> = {
+  "hero-1": "object-[50%_22%]",
+  "hero-2": "object-[50%_45%]",
+  "hero-3": "object-[50%_45%]",
 };
 
 const LIQUID_CTA_SHIMMER =
@@ -160,7 +166,7 @@ export function HeroSection() {
                     priority={idx === 0}
                     placeholder={slide.imageUrl ? undefined : "blur"}
                     sizes="100vw"
-                    className="object-cover object-center"
+                    className={`object-cover ${HERO_IMAGE_POSITION_MAP[slide.imageKey]}`}
                   />
                 </div>
               </div>
