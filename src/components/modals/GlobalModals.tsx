@@ -1,7 +1,6 @@
 "use client";
 
 import { AdmissionModal } from "./AdmissionModal";
-import { LoginModal } from "./LoginModal";
 import { ResultMarksheetModal } from "./ResultMarksheetModal";
 import { InfoModal } from "./InfoModal";
 import { GalleryLightboxModal } from "./GalleryLightboxModal";
@@ -12,7 +11,6 @@ export function GlobalModals() {
     <>
       <ResultMarksheetModal />
       <AdmissionModal />
-      <LoginModal />
       <InfoModal />
       <GalleryLightboxModal />
       <DownloadCategoryModal />

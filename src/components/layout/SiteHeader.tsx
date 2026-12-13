@@ -9,12 +9,13 @@ import { MobileNavDrawer } from "./MobileNavDrawer";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const isLoginPage = pathname === "/login";
+  const isPortalShellHidden =
+    pathname === "/login" || pathname.startsWith("/portal");
   const topBarRef = useRef<HTMLDivElement>(null);
   const [topBarHeight, setTopBarHeight] = useState<number>(37);
 
   useEffect(() => {
-    if (isLoginPage) return;
+    if (isPortalShellHidden) return;
     const el = topBarRef.current;
     if (!el) return;
 
@@ -35,9 +36,9 @@ export function SiteHeader() {
 
     window.addEventListener("resize", updateHeight);
     return () => window.removeEventListener("resize", updateHeight);
-  }, [isLoginPage]);
+  }, [isPortalShellHidden]);
 
-  if (isLoginPage) return null;
+  if (isPortalShellHidden) return null;
 
   return (
     <>

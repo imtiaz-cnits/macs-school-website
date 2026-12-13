@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   ArrowLeft,
@@ -12,6 +13,7 @@ import {
   EyeOff,
   GraduationCap,
   KeyRound,
+  Loader2,
   Lock,
   LogIn,
   ShieldCheck,
@@ -20,60 +22,146 @@ import {
 import { Container } from "@/components/ui/Container";
 import { BrandEmblem } from "@/components/layout/BrandEmblem";
 import { LoginSceneBg } from "./LoginSceneBg";
-import { StudentPortalDashboard } from "./StudentPortalDashboard";
 import { useSiteUI } from "@/context/SiteUIContext";
 import { SITE_INFO, tText } from "@/data/siteData";
-import { DEMO_STUDENT_CREDENTIALS } from "@/data/studentPortalData";
 
-export function StudentLoginPageClient() {
-  const { language } = useSiteUI();
+interface StudentLoginPageClientProps {
+  staleSession?: boolean;
+}
+
+interface LoginApiResponse {
+  authenticated?: boolean;
+  redirectTo?: string;
+  code?: string;
+  error?: string;
+  retryAfterSeconds?: number;
+}
+
+export function StudentLoginPageClient({
+  staleSession = false,
+}: StudentLoginPageClientProps) {
+  const router = useRouter();
+  const { language, setIsStudentLoggedIn } = useSiteUI();
   const isBn = language === "bn";
 
-  // Always pre-filled with 12345 / 12345678 for instant demo login into the Student Profile
-  const [username, setUsername] = useState<string>(
-    DEMO_STUDENT_CREDENTIALS.userId,
-  );
-  const [password, setPassword] = useState<string>(
-    DEMO_STUDENT_CREDENTIALS.password,
-  );
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    if (!staleSession) return;
+    document.cookie = "macs_student_logged_in=; Max-Age=0; path=/; SameSite=Lax";
+    setIsStudentLoggedIn(false);
+  }, [staleSession, setIsStudentLoggedIn]);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isSubmitting) return;
+
     const cleanedUser = username.trim();
     const cleanedPass = password.trim();
 
-    if (
-      cleanedUser !== DEMO_STUDENT_CREDENTIALS.userId ||
-      cleanedPass !== DEMO_STUDENT_CREDENTIALS.password
-    ) {
+    if (cleanedUser.length < 4 || cleanedPass.length < 6) {
       setErrorMessage(
         isBn
-          ? `সঠিক ইউজার আইডি (${DEMO_STUDENT_CREDENTIALS.userId}) এবং পাসওয়ার্ড (${DEMO_STUDENT_CREDENTIALS.password}) প্রদান করুন।`
-          : `Please enter valid User ID (${DEMO_STUDENT_CREDENTIALS.userId}) and Password (${DEMO_STUDENT_CREDENTIALS.password}).`,
+          ? "অনুগ্রহ করে সঠিক শিক্ষার্থী আইডি এবং নিবন্ধিত মোবাইল নম্বর প্রদান করুন।"
+          : "Please enter a valid Student ID and registered mobile number.",
       );
       return;
     }
 
     setErrorMessage("");
-    setIsLoggedIn(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+    setIsSubmitting(true);
 
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setUsername(DEMO_STUDENT_CREDENTIALS.userId);
-    setPassword(DEMO_STUDENT_CREDENTIALS.password);
-    setShowPassword(false);
-    setErrorMessage("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+    try {
+      const response = await fetch("/api/student/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          studentId: cleanedUser,
+          password: cleanedPass,
+        }),
+      });
 
-  if (isLoggedIn) {
-    return <StudentPortalDashboard onLogout={handleLogout} />;
-  }
+      let payload: LoginApiResponse = {};
+      try {
+        payload = (await response.json()) as LoginApiResponse;
+      } catch {
+        payload = {};
+      }
+
+      if (response.ok && payload.authenticated) {
+        setIsStudentLoggedIn(true);
+        const destination =
+          typeof payload.redirectTo === "string" &&
+          payload.redirectTo.startsWith("/")
+            ? payload.redirectTo
+            : "/portal";
+        router.replace(destination);
+        router.refresh();
+        return;
+      }
+
+      if (response.status === 401) {
+        setErrorMessage(
+          isBn
+            ? "শিক্ষার্থী আইডি বা পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে আবার চেষ্টা করুন।"
+            : "Invalid Student ID or password. Please try again.",
+        );
+        return;
+      }
+
+      if (response.status === 422) {
+        setErrorMessage(
+          isBn
+            ? "অনুগ্রহ করে সঠিক শিক্ষার্থী আইডি এবং নিবন্ধিত মোবাইল নম্বর প্রদান করুন।"
+            : "Please enter a valid Student ID and registered mobile number.",
+        );
+        return;
+      }
+
+      if (response.status === 429) {
+        const waitMins = Math.max(
+          1,
+          Math.ceil((payload.retryAfterSeconds ?? 60) / 60),
+        );
+        if (payload.code === "STUDENT_AUTH_LOCKED") {
+          setErrorMessage(
+            isBn
+              ? `একাধিকবার ভুল চেষ্টা করার কারণে লগইন সাময়িকভাবে বন্ধ রাখা হয়েছে। অনুগ্রহ করে প্রায় ${waitMins} মিনিট পর পুনরায় চেষ্টা করুন।`
+              : `Too many failed attempts. Login is temporarily locked — please try again in about ${waitMins} minute(s).`,
+          );
+        } else {
+          setErrorMessage(
+            isBn
+              ? `অতিরিক্ত লগইন অনুরোধ পাঠানো হয়েছে। অনুগ্রহ করে প্রায় ${waitMins} মিনিট পর পুনরায় চেষ্টা করুন।`
+              : `Too many login requests. Please wait about ${waitMins} minute(s) and try again.`,
+          );
+        }
+        return;
+      }
+
+      setErrorMessage(
+        isBn
+          ? "শিক্ষার্থী পোর্টাল সার্ভার সাময়িকভাবে অনুপলব্ধ। কিছুক্ষণ পর আবার চেষ্টা করুন।"
+          : "Student portal service is temporarily unavailable. Please try again shortly.",
+      );
+    } catch {
+      setErrorMessage(
+        isBn
+          ? "সার্ভারের সাথে সংযোগ স্থাপন করা যায়নি। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।"
+          : "Unable to connect to the server. Please check your connection and try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <section className="relative min-h-screen lg:h-screen lg:overflow-hidden bg-slate-50 flex items-center justify-center pt-16 pb-8 sm:py-16 lg:py-8">
@@ -132,8 +220,8 @@ export function StudentLoginPageClient() {
                   </h1>
                   <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
                     {isBn
-                      ? "প্রতিষ্ঠান কর্তৃক প্রদত্ত আপনার নির্ধারিত ইউজার আইডি এবং পাসওয়ার্ড ব্যবহার করে শিক্ষার্থী পোর্টালে লগইন করুন।"
-                      : "Sign in to your student portal using the official User ID and Password provided by MACS School & College."}
+                      ? "প্রতিষ্ঠান কর্তৃক প্রদত্ত আপনার নির্ধারিত শিক্ষার্থী আইডি এবং নিবন্ধিত অভিভাবক / SMS মোবাইল নম্বর ব্যবহার করে শিক্ষার্থী পোর্টালে লগইন করুন।"
+                      : "Sign in to your student portal using your official School Student ID and registered Guardian / SMS mobile number."}
                   </p>
                 </div>
               </div>
@@ -191,13 +279,13 @@ export function StudentLoginPageClient() {
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500">
                   {isBn
-                    ? "বিদ্যালয় থেকে দেওয়া ইউজার আইডি ও পাসওয়ার্ড নিচে লিখুন।"
-                    : "Enter the User ID and Password provided by the school office."}
+                    ? "বিদ্যালয় থেকে দেওয়া শিক্ষার্থী আইডি এবং অভিভাবকের SMS মোবাইল নম্বর (পাসওয়ার্ড) নিচে লিখুন।"
+                    : "Enter your school-assigned Student ID and registered guardian SMS mobile number below."}
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Username / Student ID Field (Always pre-filled with 12345) */}
+                {/* Username / Student ID Field */}
                 <div>
                   <label
                     htmlFor="student-username"
@@ -213,27 +301,33 @@ export function StudentLoginPageClient() {
                       id="student-username"
                       type="text"
                       autoComplete="username"
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      maxLength={32}
                       required
+                      disabled={isSubmitting}
                       value={username}
                       onChange={(e) => {
                         setUsername(e.target.value);
                         if (errorMessage) setErrorMessage("");
                       }}
                       placeholder={
-                        isBn ? "ইউজার আইডি লিখুন" : "Enter User ID"
+                        isBn ? "যেমন: 24120P00057" : "e.g. 24120P00057"
                       }
-                      className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-10 pr-4 py-3 text-sm font-semibold text-slate-900 font-english focus:outline-none focus:border-emerald-brand-700 focus:ring-2 focus:ring-emerald-brand-500/20 transition"
+                      className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-10 pr-4 py-3 text-sm font-semibold text-slate-900 font-english focus:outline-none focus:border-emerald-brand-700 focus:ring-2 focus:ring-emerald-brand-500/20 disabled:opacity-60 transition"
                     />
                   </div>
                 </div>
 
-                {/* Password Field with Eye Toggle (Always pre-filled with 12345678) */}
+                {/* Password Field (Registered Guardian / SMS Mobile Number) */}
                 <div>
                   <label
                     htmlFor="student-password"
                     className="block text-xs font-bold text-slate-700 mb-1.5"
                   >
-                    {isBn ? "পাসওয়ার্ড" : "Password"}
+                    {isBn
+                      ? "পাসওয়ার্ড (অভিভাবকের SMS মোবাইল নম্বর)"
+                      : "Password (Registered SMS Mobile Number)"}
                   </label>
                   <div className="relative">
                     <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -241,19 +335,24 @@ export function StudentLoginPageClient() {
                       id="student-password"
                       type={showPassword ? "text" : "password"}
                       autoComplete="current-password"
+                      maxLength={32}
                       required
+                      disabled={isSubmitting}
                       value={password}
                       onChange={(e) => {
                         setPassword(e.target.value);
                         if (errorMessage) setErrorMessage("");
                       }}
                       placeholder={
-                        isBn ? "আপনার পাসওয়ার্ড লিখুন" : "Enter your password"
+                        isBn
+                          ? "অভিভাবকের মোবাইল নম্বর লিখুন (যেমন: 017XXXXXXXX)"
+                          : "Enter guardian mobile number (e.g. 017XXXXXXXX)"
                       }
-                      className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-10 pr-11 py-3 text-sm font-semibold text-slate-900 font-english focus:outline-none focus:border-emerald-brand-700 focus:ring-2 focus:ring-emerald-brand-500/20 transition"
+                      className="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-10 pr-11 py-3 text-sm font-semibold text-slate-900 font-english focus:outline-none focus:border-emerald-brand-700 focus:ring-2 focus:ring-emerald-brand-500/20 disabled:opacity-60 transition"
                     />
                     <button
                       type="button"
+                      disabled={isSubmitting}
                       onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={
                         showPassword
@@ -264,7 +363,7 @@ export function StudentLoginPageClient() {
                             ? "পাসওয়ার্ড দেখুন"
                             : "Show password"
                       }
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-500 hover:text-emerald-brand-800 hover:bg-emerald-brand-50 transition-colors cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-500 hover:text-emerald-brand-800 hover:bg-emerald-brand-50 transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {showPassword ? (
                         <EyeOff className="w-4 h-4" />
@@ -276,7 +375,10 @@ export function StudentLoginPageClient() {
                 </div>
 
                 {errorMessage && (
-                  <div className="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
+                  <div
+                    role="alert"
+                    className="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 flex items-center gap-2"
+                  >
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMessage}</span>
                   </div>
@@ -285,13 +387,25 @@ export function StudentLoginPageClient() {
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-brand-800 via-emerald-brand-700 to-emerald-brand-800 hover:from-emerald-brand-900 hover:to-emerald-brand-800 text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-emerald-brand-900/20 hover:-translate-y-0.5 transition-all cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-brand-800 via-emerald-brand-700 to-emerald-brand-800 hover:from-emerald-brand-900 hover:to-emerald-brand-800 disabled:opacity-70 disabled:hover:translate-y-0 text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-emerald-brand-900/20 hover:-translate-y-0.5 transition-all cursor-pointer"
                 >
-                  <LogIn className="w-4 h-4 text-amber-brand-300" />
-                  <span>
-                    {isBn ? "শিক্ষার্থী লগইন করুন" : "Sign In as Student"}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 text-amber-brand-300 animate-spin" />
+                      <span>
+                        {isBn ? "যাচাই করা হচ্ছে..." : "Signing In..."}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <LogIn className="w-4 h-4 text-amber-brand-300" />
+                      <span>
+                        {isBn ? "শিক্ষার্থী লগইন করুন" : "Sign In as Student"}
+                      </span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
                 </button>
               </form>
 

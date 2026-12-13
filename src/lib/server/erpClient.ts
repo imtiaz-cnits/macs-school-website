@@ -119,3 +119,195 @@ export async function fetchErpMedia(
     return null;
   }
 }
+
+export interface ErpJsonRequestOptions {
+  method: "GET" | "POST";
+  path: string;
+  body?: unknown;
+  studentToken?: string;
+  clientIp?: string;
+  timeoutMs?: number;
+}
+
+export interface ErpJsonResponse<T> {
+  ok: boolean;
+  status: number;
+  data: T | null;
+  errorCode: string | null;
+  errorMessage: string | null;
+  retryAfterSeconds: number | null;
+  networkError: boolean;
+}
+
+/**
+ * Perform an uncached (`cache: "no-store"`), HMAC-signed Server-to-Server
+ * JSON request to Laravel `/api/v1/website/*` (used by Student Portal BFF).
+ * Never logs tokens, passwords, or secrets.
+ */
+export async function requestErpJson<T>(
+  options: ErpJsonRequestOptions,
+): Promise<ErpJsonResponse<T>> {
+  const cfg = getErpConfig();
+  if (!cfg) {
+    return {
+      ok: false,
+      status: 503,
+      data: null,
+      errorCode: "ERP_UNCONFIGURED",
+      errorMessage: null,
+      retryAfterSeconds: null,
+      networkError: true,
+    };
+  }
+
+  const normalizedPath = "/" + options.path.replace(/^\/+/, "");
+  const rawBody =
+    options.method === "POST" ? JSON.stringify(options.body ?? {}) : "";
+  const signedHeaders = signErpRequest(options.method, normalizedPath, rawBody, {
+    token: cfg.apiToken,
+    hmacSecret: cfg.hmacSecret,
+  });
+
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    ...signedHeaders,
+  };
+
+  if (options.method === "POST") {
+    headers["Content-Type"] = "application/json";
+  }
+
+  if (options.studentToken) {
+    headers["X-MACS-Student-Token"] = options.studentToken;
+  }
+
+  if (options.clientIp) {
+    headers["X-Forwarded-Client-IP"] = options.clientIp;
+  }
+
+  try {
+    const response = await fetch(`${cfg.baseUrl}${normalizedPath}`, {
+      method: options.method,
+      headers,
+      body: options.method === "POST" ? rawBody : undefined,
+      cache: "no-store",
+      signal: AbortSignal.timeout(options.timeoutMs ?? 6000),
+    });
+
+    let parsed: unknown = null;
+    try {
+      parsed = await response.json();
+    } catch {
+      parsed = null;
+    }
+
+    const parsedObj =
+      parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? (parsed as Record<string, unknown>)
+        : null;
+
+    const retryFromBody =
+      typeof parsedObj?.retryAfterSeconds === "number" &&
+      Number.isFinite(parsedObj.retryAfterSeconds) &&
+      parsedObj.retryAfterSeconds > 0
+        ? Math.ceil(parsedObj.retryAfterSeconds)
+        : null;
+
+    const retryHeaderRaw = response.headers.get("retry-after");
+    const retryFromHeader =
+      retryHeaderRaw && /^\d+$/.test(retryHeaderRaw.trim())
+        ? Number.parseInt(retryHeaderRaw.trim(), 10)
+        : null;
+
+    const retryAfterSeconds = retryFromBody ?? retryFromHeader;
+
+    if (!response.ok) {
+      if (response.status >= 500) {
+        console.warn(
+          `[website-erp] Student portal upstream failed (${response.status}) for ${normalizedPath.split("?")[0]}`,
+        );
+      }
+
+      return {
+        ok: false,
+        status: response.status,
+        data: null,
+        errorCode:
+          typeof parsedObj?.code === "string" ? parsedObj.code : null,
+        errorMessage:
+          typeof parsedObj?.error === "string" ? parsedObj.error : null,
+        retryAfterSeconds,
+        networkError: false,
+      };
+    }
+
+    return {
+      ok: true,
+      status: response.status,
+      data: parsed as T,
+      errorCode: null,
+      errorMessage: null,
+      retryAfterSeconds: null,
+      networkError: false,
+    };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "unknown_error";
+    console.warn(
+      `[website-erp] Student portal upstream unavailable for ${normalizedPath.split("?")[0]}: ${message}`,
+    );
+
+    return {
+      ok: false,
+      status: 503,
+      data: null,
+      errorCode: "ERP_UNAVAILABLE",
+      errorMessage: null,
+      retryAfterSeconds: null,
+      networkError: true,
+    };
+  }
+}
+
+/**
+ * Fetch the authenticated student's own photo binary from Laravel
+ * `/api/v1/website/student/photo` (`cache: "no-store"`).
+ */
+export async function fetchErpStudentPhoto(
+  studentToken: string,
+  clientIp?: string,
+): Promise<Response | null> {
+  const cfg = getErpConfig();
+  if (!cfg) {
+    return null;
+  }
+
+  const normalizedPath = "/api/v1/website/student/photo";
+  const signedHeaders = signErpRequest("GET", normalizedPath, "", {
+    token: cfg.apiToken,
+    hmacSecret: cfg.hmacSecret,
+  });
+
+  const headers: Record<string, string> = {
+    ...signedHeaders,
+    "X-MACS-Student-Token": studentToken,
+  };
+
+  if (clientIp) {
+    headers["X-Forwarded-Client-IP"] = clientIp;
+  }
+
+  try {
+    return await fetch(`${cfg.baseUrl}${normalizedPath}`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "unknown_error";
+    console.warn(
+      `[website-erp] Student photo upstream unavailable: ${message}`,
+    );
+    return null;
+  }
+}

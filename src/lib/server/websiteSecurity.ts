@@ -1,4 +1,5 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { isIP } from "node:net";
 
 export const ALLOWED_MEDIA_BUCKETS = ["notices", "events"] as const;
 export type AllowedMediaBucket = (typeof ALLOWED_MEDIA_BUCKETS)[number];
@@ -294,4 +295,156 @@ export function filterRevalidatePayload(
   );
 
   return { mode, tags, paths };
+}
+
+export const ALLOWED_STUDENT_PHOTO_MIMES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+] as const;
+
+const OPAQUE_STUDENT_TOKEN_PATTERN = /^[a-f0-9]{64}$/;
+const ATTENDANCE_MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+/**
+ * Validate 64-character lowercase hex opaque student portal session token.
+ */
+export function isValidOpaqueStudentToken(value: unknown): value is string {
+  return typeof value === "string" && OPAQUE_STUDENT_TOKEN_PATTERN.test(value);
+}
+
+/**
+ * Validate optional attendance month filter strictly as `YYYY-MM` (`01`..`12`).
+ */
+export function isValidAttendanceMonth(value: unknown): value is string {
+  return typeof value === "string" && ATTENDANCE_MONTH_PATTERN.test(value);
+}
+
+/**
+ * Strictly allow JPEG, PNG, or WebP for authenticated student photos.
+ * Strips optional `; charset=...` parameters and rejects SVG completely.
+ */
+export function normalizeAllowedStudentPhotoMime(
+  rawContentType: string | null,
+): string | null {
+  if (!rawContentType) {
+    return null;
+  }
+
+  const normalized = rawContentType.split(";")[0]?.trim().toLowerCase() ?? "";
+  if (normalized === "" || normalized.includes("svg")) {
+    return null;
+  }
+
+  return (ALLOWED_STUDENT_PHOTO_MIMES as readonly string[]).includes(normalized)
+    ? normalized
+    : null;
+}
+
+/**
+ * Safely extract and validate a client IPv4/IPv6 address from incoming headers.
+ */
+export function extractClientIpFromHeaders(
+  headers: Pick<Headers, "get">,
+): string | undefined {
+  const forwardedFor = headers.get("x-forwarded-for");
+  if (forwardedFor) {
+    const firstHop = forwardedFor.split(",")[0]?.trim() ?? "";
+    if (firstHop !== "" && isIP(firstHop) !== 0) {
+      return firstHop;
+    }
+  }
+
+  const realIp = (headers.get("x-real-ip") ?? "").trim();
+  if (realIp !== "" && isIP(realIp) !== 0) {
+    return realIp;
+  }
+
+  return undefined;
+}
+
+/**
+ * Strict same-origin CSRF check for state-changing BFF routes (login/logout).
+ * Requires a matching Origin (preferred) or Referer host & protocol, and rejects
+ * cross-site fetch metadata or sandboxed `Origin: null`.
+ */
+export function isSameOriginHeaders(
+  headers: Pick<Headers, "get">,
+  requestUrl?: string,
+): boolean {
+  const secFetchSite = (headers.get("sec-fetch-site") ?? "")
+    .trim()
+    .toLowerCase();
+  if (secFetchSite === "cross-site") {
+    return false;
+  }
+
+  const forwardedHost = (headers.get("x-forwarded-host") ?? "")
+    .split(",")[0]
+    ?.trim();
+  const hostHeader = (headers.get("host") ?? "").trim();
+
+  let fallbackHost = "";
+  let fallbackProto = "";
+  if (requestUrl) {
+    try {
+      const parsedRequest = new URL(requestUrl);
+      fallbackHost = parsedRequest.host;
+      fallbackProto = parsedRequest.protocol;
+    } catch {
+      // Ignore unparseable requestUrl
+    }
+  }
+
+  const expectedHost = (forwardedHost || hostHeader || fallbackHost).toLowerCase();
+  if (expectedHost === "") {
+    return false;
+  }
+
+  const forwardedProtoRaw = (headers.get("x-forwarded-proto") ?? "")
+    .split(",")[0]
+    ?.trim()
+    .toLowerCase();
+  const expectedProto =
+    forwardedProtoRaw === "http" || forwardedProtoRaw === "https"
+      ? `${forwardedProtoRaw}:`
+      : fallbackProto;
+
+  const originHeader = (headers.get("origin") ?? "").trim();
+  if (originHeader !== "") {
+    if (originHeader.toLowerCase() === "null") {
+      return false;
+    }
+
+    try {
+      const parsedOrigin = new URL(originHeader);
+      if (parsedOrigin.host.toLowerCase() !== expectedHost) {
+        return false;
+      }
+      if (expectedProto && parsedOrigin.protocol !== expectedProto) {
+        return false;
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  const refererHeader = (headers.get("referer") ?? "").trim();
+  if (refererHeader !== "") {
+    try {
+      const parsedReferer = new URL(refererHeader);
+      if (parsedReferer.host.toLowerCase() !== expectedHost) {
+        return false;
+      }
+      if (expectedProto && parsedReferer.protocol !== expectedProto) {
+        return false;
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  return false;
 }

@@ -32,6 +32,7 @@ export function MainNavbar() {
     openMobileMenu,
     openAdmissionModal,
     openInfoModal,
+    isStudentLoggedIn,
     setActiveMessageTab,
     setActiveRecordTab,
     setActiveGalleryCat,
@@ -88,7 +89,7 @@ export function MainNavbar() {
               </span>
             </Link>
             <Link
-              href="/login"
+              href={isStudentLoggedIn ? "/portal" : "/login"}
               onClick={() => selectNavKey("login")}
               className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border font-heading font-semibold text-[11px] sm:text-xs transition-colors ${
                 activeNavKey === "login"
@@ -96,8 +97,18 @@ export function MainNavbar() {
                   : "bg-emerald-brand-950/70 hover:bg-emerald-brand-950 border-white/20 text-emerald-100"
               }`}
             >
-              <LogIn className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-brand-300" />
-              <span>{tText(UI_LABELS.nav.login, language)}</span>
+              {isStudentLoggedIn ? (
+                <UserCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-brand-300" />
+              ) : (
+                <LogIn className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-brand-300" />
+              )}
+              <span>
+                {isStudentLoggedIn
+                  ? isBn
+                    ? "পোর্টাল"
+                    : "Portal"
+                  : tText(UI_LABELS.nav.login, language)}
+              </span>
             </Link>
           </div>
         </div>
@@ -538,14 +549,20 @@ export function MainNavbar() {
             </Link>
           </li>
 
-          {/* 8. লগইন / Login */}
+          {/* 8. লগইন / শিক্ষার্থী পোর্টাল */}
           <li className="border-r border-white/15">
             <Link
-              href="/login"
+              href={isStudentLoggedIn ? "/portal" : "/login"}
               onClick={() => selectNavKey("login")}
               className={navLinkClass("login")}
             >
-              <span>{tText(UI_LABELS.nav.login, language)}</span>
+              <span>
+                {isStudentLoggedIn
+                  ? isBn
+                    ? "পোর্টাল"
+                    : "Portal"
+                  : tText(UI_LABELS.nav.login, language)}
+              </span>
               <span className={navBarClass("login")} />
             </Link>
           </li>

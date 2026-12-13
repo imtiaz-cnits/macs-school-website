@@ -8,13 +8,14 @@ import { SITE_INFO, UI_LABELS, tText } from "@/data/siteData";
 
 export function FloatingActionButtons() {
   const pathname = usePathname();
-  const isLoginPage = pathname === "/login";
+  const isPortalShellHidden =
+    pathname === "/login" || pathname.startsWith("/portal");
   const { language } = useSiteUI();
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    if (isLoginPage) return;
+    if (isPortalShellHidden) return;
 
     const handleScroll = () => {
       const scrollTop = window.scrollY;
@@ -32,9 +33,9 @@ export function FloatingActionButtons() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isLoginPage]);
+  }, [isPortalShellHidden]);
 
-  if (isLoginPage) return null;
+  if (isPortalShellHidden) return null;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });

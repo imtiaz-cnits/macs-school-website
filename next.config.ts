@@ -11,6 +11,21 @@ const nextConfig: NextConfig = {
     imageSizes: [32, 48, 64, 96, 128, 256, 384],
   },
   async headers() {
+    const privateNoStoreHeaders = [
+      {
+        key: "Cache-Control",
+        value: "private, no-store, no-cache, must-revalidate",
+      },
+      {
+        key: "Pragma",
+        value: "no-cache",
+      },
+      {
+        key: "Vary",
+        value: "Cookie",
+      },
+    ];
+
     return [
       {
         source: "/(.*)",
@@ -32,6 +47,22 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=()",
           },
         ],
+      },
+      {
+        source: "/portal",
+        headers: privateNoStoreHeaders,
+      },
+      {
+        source: "/portal/:path*",
+        headers: privateNoStoreHeaders,
+      },
+      {
+        source: "/login",
+        headers: privateNoStoreHeaders,
+      },
+      {
+        source: "/api/student/:path*",
+        headers: privateNoStoreHeaders,
       },
     ];
   },

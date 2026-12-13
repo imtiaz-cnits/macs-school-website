@@ -11,6 +11,7 @@ import {
   LogIn,
   Megaphone,
   PhoneCall,
+  UserCheck,
   X,
 } from "lucide-react";
 import { BrandEmblem } from "./BrandEmblem";
@@ -41,6 +42,7 @@ export function MobileNavDrawer() {
     closeMobileMenu,
     openAdmissionModal,
     openInfoModal,
+    isStudentLoggedIn,
     setActiveMessageTab,
     setActiveRecordTab,
     setActiveGalleryCat,
@@ -568,9 +570,9 @@ export function MobileNavDrawer() {
             <span>{tText(UI_LABELS.nav.contact, language)}</span>
           </Link>
 
-          {/* 9. লগইন / Student Login */}
+          {/* 9. লগইন / Student Portal */}
           <Link
-            href="/login"
+            href={isStudentLoggedIn ? "/portal" : "/login"}
             onClick={() => {
               selectNavKey("login");
               closeMobileMenu();
@@ -581,8 +583,18 @@ export function MobileNavDrawer() {
                 : "bg-white hover:bg-emerald-brand-50 text-slate-800 font-semibold border-slate-200/80"
             }`}
           >
-            <LogIn className="w-4 h-4 text-emerald-brand-700" />
-            <span>{tText(UI_LABELS.nav.portalLogin, language)}</span>
+            {isStudentLoggedIn ? (
+              <UserCheck className="w-4 h-4 text-emerald-brand-700" />
+            ) : (
+              <LogIn className="w-4 h-4 text-emerald-brand-700" />
+            )}
+            <span>
+              {isStudentLoggedIn
+                ? language === "bn"
+                  ? "শিক্ষার্থী পোর্টাল"
+                  : "Student Portal"
+                : tText(UI_LABELS.nav.portalLogin, language)}
+            </span>
           </Link>
         </nav>
 

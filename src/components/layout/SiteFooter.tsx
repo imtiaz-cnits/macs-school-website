@@ -14,7 +14,7 @@ export function SiteFooter() {
   const { openInfoModal, language } = useSiteUI();
   const [torch, setTorch] = useState({ x: 700, y: 85, active: false });
 
-  if (pathname === "/login") return null;
+  if (pathname === "/login" || pathname.startsWith("/portal")) return null;
 
   const currentYear = getCurrentYear();
   const isBn = language === "bn";

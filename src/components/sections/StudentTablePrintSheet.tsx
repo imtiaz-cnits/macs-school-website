@@ -3,32 +3,42 @@
 import schoolLogo from "@/assets/logo.png";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { SITE_INFO, tText } from "@/data/siteData";
-import {
-  STUDENT_PROFILE_SUMMARY,
-  type StudentAttendanceRow,
-  type StudentExamResultRow,
-  type StudentFeeInvoiceRow,
-} from "@/data/studentPortalData";
+import type { StudentInfoRow } from "@/data/studentPortalData";
 import { getCurrentYear, toBengaliDigits } from "@/lib/dateUtils";
 import type { Language } from "@/types";
+import type {
+  StudentPortalAttendanceData,
+  StudentPortalAttendanceRecord,
+  StudentPortalFeeInvoice,
+  StudentPortalFeesData,
+  StudentPortalProfile,
+  StudentPortalResultsData,
+  StudentPortalSubjectMark,
+} from "@/types/studentPortal";
 
-export type PortalPrintReportType = "attendance" | "result" | "fee";
+export type PortalPrintReportType =
+  | "profile"
+  | "attendance"
+  | "results"
+  | "fees";
 
-interface AttendanceKpis {
-  total: number;
-  present: number;
-  absent: number;
-  late: number;
-  leave: number;
+export interface FlattenedPrintResultRow {
+  key: string;
+  examName: string;
+  subject: StudentPortalSubjectMark;
 }
 
 interface StudentTablePrintSheetProps {
   reportType: PortalPrintReportType | null;
   language: Language;
-  attendanceRows: StudentAttendanceRow[];
-  attendanceKpis: AttendanceKpis;
-  resultRows: StudentExamResultRow[];
-  feeRows: StudentFeeInvoiceRow[];
+  profile: StudentPortalProfile;
+  infoRows: StudentInfoRow[];
+  attendance?: StudentPortalAttendanceData | null;
+  attendanceRecords?: StudentPortalAttendanceRecord[];
+  results?: StudentPortalResultsData | null;
+  resultRows?: FlattenedPrintResultRow[];
+  fees?: StudentPortalFeesData | null;
+  feeInvoices?: StudentPortalFeeInvoice[];
 }
 
 const FIRST_PAGE_ROWS = 12;
@@ -44,18 +54,32 @@ function paginateForPrint<T>(rows: T[]): T[][] {
   return pages;
 }
 
+function formatMoney(amount: number): string {
+  return `৳${amount.toFixed(2)}`;
+}
+
 export function StudentTablePrintSheet({
   reportType,
   language,
-  attendanceRows,
-  attendanceKpis,
+  profile,
+  infoRows,
+  attendance = null,
+  attendanceRecords,
+  results = null,
   resultRows,
-  feeRows,
+  fees = null,
+  feeInvoices,
 }: StudentTablePrintSheetProps) {
   if (!reportType) return null;
 
   const isBn = language === "bn";
   const currentYear = getCurrentYear();
+  const displaySession = profile.sessionYear || String(currentYear);
+  const displayRoll = profile.roll || "—";
+  const displayClass = profile.className || "—";
+  const displaySection = profile.section || "—";
+  const displayBranch = profile.branch || "—";
+  const displayShift = profile.shift || "—";
   const fmtNum = (n: number) => (isBn ? toBengaliDigits(n) : String(n));
   const printDate = new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
@@ -63,49 +87,76 @@ export function StudentTablePrintSheet({
     year: "numeric",
   }).format(new Date());
 
+  const effectiveAttendanceRecords =
+    attendanceRecords ?? attendance?.records ?? [];
+
+  const effectiveResultRows: FlattenedPrintResultRow[] =
+    resultRows ??
+    (results?.exams ?? []).flatMap((exam) =>
+      exam.subjects.map((subject, idx) => ({
+        key: `${exam.examKey}-${subject.code ?? idx}-${subject.nameEn}`,
+        examName: exam.examName,
+        subject,
+      })),
+    );
+
+  const effectiveFeeInvoices = feeInvoices ?? fees?.invoices ?? [];
+
   const reportMeta: Record<
     PortalPrintReportType,
     { titleBn: string; titleEn: string; count: number }
   > = {
-    attendance: {
-      titleBn: "উপস্থিতি ও ছুটির পূর্ণাঙ্গ বিবরণী (Attendance Report)",
-      titleEn: "Complete Attendance & Leave Report",
-      count: attendanceRows.length,
+    profile: {
+      titleBn: "শিক্ষার্থীর পূর্ণাঙ্গ ডিজিটাল প্রোফাইল (Student Profile)",
+      titleEn: "Official Student Digital Profile Statement",
+      count: infoRows.length,
     },
-    result: {
+    attendance: {
+      titleBn: `উপস্থিতি ও ছুটির বিবরণী (${attendance?.selectedMonth ?? ""})`,
+      titleEn: `Attendance & Leave Report (${attendance?.selectedMonth ?? ""})`,
+      count: effectiveAttendanceRecords.length,
+    },
+    results: {
       titleBn: "পরীক্ষার ফলাফল ও নম্বরপত্র বিবরণী (Exam Result Report)",
       titleEn: "Complete Examination Result Statement",
-      count: resultRows.length,
+      count: effectiveResultRows.length,
     },
-    fee: {
+    fees: {
       titleBn: "বেতন, পরীক্ষার ফি ও বকেয়া বিবরণী (Fee Statement)",
       titleEn: "Complete Fee & Payment Statement",
-      count: feeRows.length,
+      count: effectiveFeeInvoices.length,
     },
   };
 
   const activeMeta = reportMeta[reportType];
 
+  const profilePages =
+    reportType === "profile" ? paginateForPrint(infoRows) : [];
   const attendancePages =
-    reportType === "attendance" ? paginateForPrint(attendanceRows) : [];
+    reportType === "attendance"
+      ? paginateForPrint(effectiveAttendanceRecords)
+      : [];
   const resultPages =
-    reportType === "result" ? paginateForPrint(resultRows) : [];
-  const feePages = reportType === "fee" ? paginateForPrint(feeRows) : [];
+    reportType === "results" ? paginateForPrint(effectiveResultRows) : [];
+  const feePages =
+    reportType === "fees" ? paginateForPrint(effectiveFeeInvoices) : [];
 
   const totalPages =
-    reportType === "attendance"
-      ? attendancePages.length
-      : reportType === "result"
-        ? resultPages.length
-        : feePages.length;
+    reportType === "profile"
+      ? profilePages.length
+      : reportType === "attendance"
+        ? attendancePages.length
+        : reportType === "results"
+          ? resultPages.length
+          : feePages.length;
 
   const pageIndices = Array.from({ length: totalPages }, (_, idx) => idx);
 
-  const feeTotals = feeRows.reduce(
+  const feeTotals = effectiveFeeInvoices.reduce(
     (acc, item) => ({
-      net: acc.net + item.net,
-      paid: acc.paid + item.paid,
-      due: acc.due + item.due,
+      net: acc.net + item.netPayable,
+      paid: acc.paid + item.paidAmount,
+      due: acc.due + item.dueAmount,
     }),
     { net: 0, paid: 0, due: 0 },
   );
@@ -144,7 +195,7 @@ export function StudentTablePrintSheet({
               </div>
             </div>
 
-            {/* Inner Full-Width Page Content (Zero Outer Border, Zero Extra Padding — Exact 16px via parent p-[16px]) */}
+            {/* Inner Full-Width Page Content */}
             <div className="relative z-10 flex-1 flex flex-col justify-between">
               <div className="space-y-3.5">
                 {/* TOP SCHOOL DETAILS HEADER */}
@@ -197,7 +248,7 @@ export function StudentTablePrintSheet({
                         {isBn ? activeMeta.titleBn : activeMeta.titleEn}
                       </span>
                       <span className="font-english text-[10.5px] text-amber-brand-300 font-bold">
-                        Session {currentYear}
+                        Session {displaySession}
                       </span>
                     </div>
 
@@ -208,16 +259,15 @@ export function StudentTablePrintSheet({
                           {isBn ? "শিক্ষার্থীর নাম" : "Student Name"}
                         </span>
                         <strong className="font-english text-slate-900">
-                          {STUDENT_PROFILE_SUMMARY.nameEn}
+                          {profile.nameEn}
                         </strong>
                       </div>
                       <div>
                         <span className="text-slate-500 block text-[10px]">
-                          User ID &amp; Roll
+                          Student ID &amp; Roll
                         </span>
                         <strong className="font-english text-emerald-brand-800">
-                          {STUDENT_PROFILE_SUMMARY.userId} • Roll:{" "}
-                          {STUDENT_PROFILE_SUMMARY.roll}
+                          {profile.studentIdentity} • Roll: {displayRoll}
                         </strong>
                       </div>
                       <div>
@@ -225,28 +275,61 @@ export function StudentTablePrintSheet({
                           {isBn ? "শ্রেণি ও শাখা" : "Class & Section"}
                         </span>
                         <strong className="font-english text-slate-900">
-                          {STUDENT_PROFILE_SUMMARY.className} •{" "}
-                          {STUDENT_PROFILE_SUMMARY.section}
+                          {displayClass} • {displaySection}
                         </strong>
                       </div>
                       <div>
                         <span className="text-slate-500 block text-[10px]">
-                          {isBn ? "শাখা ও শিফট" : "Branch & Shift"}
+                          {isBn ? "ক্যাম্পাস ও শিফট" : "Branch & Shift"}
                         </span>
                         <strong className="font-english text-slate-900">
-                          {STUDENT_PROFILE_SUMMARY.branch} •{" "}
-                          {STUDENT_PROFILE_SUMMARY.shift}
+                          {displayBranch} • {displayShift}
                         </strong>
                       </div>
                     </div>
 
                     {/* Report-Specific KPI Summary Row */}
-                    {reportType === "attendance" && (
+                    {reportType === "profile" && (
+                      <div className="grid grid-cols-4 gap-2 text-center text-[10.5px]">
+                        <div className="bg-emerald-brand-50 border border-emerald-brand-200 rounded-lg py-1 px-2">
+                          <span className="text-emerald-brand-700 block">
+                            Status
+                          </span>
+                          <strong className="font-english text-xs text-emerald-brand-900">
+                            {profile.status.toUpperCase()}
+                          </strong>
+                        </div>
+                        <div className="bg-slate-50 border border-slate-200 rounded-lg py-1 px-2">
+                          <span className="text-slate-500 block">Session</span>
+                          <strong className="font-english text-xs text-slate-900">
+                            {displaySession}
+                          </strong>
+                        </div>
+                        <div className="bg-rose-50 border border-rose-200 rounded-lg py-1 px-2">
+                          <span className="text-rose-700 block">
+                            Blood Group
+                          </span>
+                          <strong className="font-english text-xs text-rose-700">
+                            {profile.bloodGroup || "—"}
+                          </strong>
+                        </div>
+                        <div className="bg-amber-brand-50 border border-amber-brand-300 rounded-lg py-1 px-2">
+                          <span className="text-amber-brand-800 block">
+                            RFID Card
+                          </span>
+                          <strong className="font-english text-xs text-amber-brand-800">
+                            {profile.identitySummary.rfidCardMasked || "—"}
+                          </strong>
+                        </div>
+                      </div>
+                    )}
+
+                    {reportType === "attendance" && attendance && (
                       <div className="grid grid-cols-5 gap-2 text-center text-[10.5px]">
                         <div className="bg-slate-50 border border-slate-200 rounded-lg py-1 px-2">
                           <span className="text-slate-500 block">Total</span>
                           <strong className="font-english text-xs text-slate-900">
-                            {attendanceKpis.total}
+                            {attendance.summary.totalDays}
                           </strong>
                         </div>
                         <div className="bg-emerald-brand-50 border border-emerald-brand-200 rounded-lg py-1 px-2">
@@ -254,13 +337,7 @@ export function StudentTablePrintSheet({
                             Present
                           </span>
                           <strong className="font-english text-xs text-emerald-brand-900">
-                            {attendanceKpis.present}
-                          </strong>
-                        </div>
-                        <div className="bg-rose-50 border border-rose-200 rounded-lg py-1 px-2">
-                          <span className="text-rose-700 block">Absent</span>
-                          <strong className="font-english text-xs text-rose-700">
-                            {attendanceKpis.absent}
+                            {attendance.summary.presentCount}
                           </strong>
                         </div>
                         <div className="bg-amber-brand-50 border border-amber-brand-300 rounded-lg py-1 px-2">
@@ -268,66 +345,79 @@ export function StudentTablePrintSheet({
                             Late
                           </span>
                           <strong className="font-english text-xs text-amber-brand-700">
-                            {attendanceKpis.late}
+                            {attendance.summary.lateCount}
+                          </strong>
+                        </div>
+                        <div className="bg-rose-50 border border-rose-200 rounded-lg py-1 px-2">
+                          <span className="text-rose-700 block">Absent</span>
+                          <strong className="font-english text-xs text-rose-700">
+                            {attendance.summary.absentCount}
                           </strong>
                         </div>
                         <div className="bg-sky-50 border border-sky-200 rounded-lg py-1 px-2">
-                          <span className="text-sky-700 block">Leave</span>
+                          <span className="text-sky-700 block">
+                            Leave / Rate
+                          </span>
                           <strong className="font-english text-xs text-sky-800">
-                            {attendanceKpis.leave}
+                            {attendance.summary.leaveCount} •{" "}
+                            {attendance.summary.attendanceRate !== null
+                              ? `${attendance.summary.attendanceRate.toFixed(1)}%`
+                              : "—"}
                           </strong>
                         </div>
                       </div>
                     )}
 
-                    {reportType === "result" && (
+                    {reportType === "results" && results && (
                       <div className="grid grid-cols-4 gap-2 text-center text-[10.5px]">
                         <div className="bg-emerald-brand-50 border border-emerald-brand-200 rounded-lg py-1 px-2">
                           <span className="text-emerald-brand-700 block">
                             Avg GPA
                           </span>
                           <strong className="font-english text-xs text-emerald-brand-900">
-                            {STUDENT_PROFILE_SUMMARY.resultSummary.avgGpa}
+                            {results.summary.avgGpa !== null
+                              ? results.summary.avgGpa.toFixed(2)
+                              : "—"}
                           </strong>
                         </div>
                         <div className="bg-amber-brand-50 border border-amber-brand-300 rounded-lg py-1 px-2">
                           <span className="text-amber-brand-800 block">
-                            Highest Marks
+                            Highest Mark
                           </span>
                           <strong className="font-english text-xs text-amber-brand-700">
-                            {STUDENT_PROFILE_SUMMARY.resultSummary.highestMarks}
+                            {results.summary.highestMark !== null
+                              ? results.summary.highestMark.toFixed(1)
+                              : "—"}
                           </strong>
                         </div>
                         <div className="bg-slate-50 border border-slate-200 rounded-lg py-1 px-2">
                           <span className="text-slate-500 block">
-                            Passed Subjects
+                            Passed Exams
                           </span>
                           <strong className="font-english text-xs text-slate-900">
-                            {
-                              resultRows.filter((r) => r.status === "PASSED")
-                                .length
-                            }
+                            {results.summary.passedExams} /{" "}
+                            {results.summary.totalExams}
                           </strong>
                         </div>
                         <div className="bg-slate-50 border border-slate-200 rounded-lg py-1 px-2">
                           <span className="text-slate-500 block">
-                            Total Rows
+                            Subject Rows
                           </span>
                           <strong className="font-english text-xs text-slate-900">
-                            {resultRows.length}
+                            {effectiveResultRows.length}
                           </strong>
                         </div>
                       </div>
                     )}
 
-                    {reportType === "fee" && (
+                    {reportType === "fees" && (
                       <div className="grid grid-cols-3 gap-2 text-center text-[10.5px]">
                         <div className="bg-slate-50 border border-slate-200 rounded-lg py-1 px-2">
                           <span className="text-slate-500 block">
                             Total Billed (Net)
                           </span>
                           <strong className="font-english text-xs text-slate-900">
-                            ৳{feeTotals.net.toFixed(2)}
+                            {formatMoney(feeTotals.net)}
                           </strong>
                         </div>
                         <div className="bg-emerald-brand-50 border border-emerald-brand-200 rounded-lg py-1 px-2">
@@ -335,13 +425,13 @@ export function StudentTablePrintSheet({
                             Total Paid
                           </span>
                           <strong className="font-english text-xs text-emerald-brand-900">
-                            ৳{feeTotals.paid.toFixed(2)}
+                            {formatMoney(feeTotals.paid)}
                           </strong>
                         </div>
                         <div className="bg-rose-50 border border-rose-200 rounded-lg py-1 px-2">
                           <span className="text-rose-700 block">Total Due</span>
                           <strong className="font-english text-xs text-rose-700">
-                            ৳{feeTotals.due.toFixed(2)}
+                            {formatMoney(feeTotals.due)}
                           </strong>
                         </div>
                       </div>
@@ -367,10 +457,8 @@ export function StudentTablePrintSheet({
                           {isBn ? activeMeta.titleBn : activeMeta.titleEn}
                         </p>
                         <p className="font-english text-[10px] text-slate-500">
-                          {STUDENT_PROFILE_SUMMARY.nameEn} (ID:{" "}
-                          {STUDENT_PROFILE_SUMMARY.userId}) •{" "}
-                          {STUDENT_PROFILE_SUMMARY.className} • Roll:{" "}
-                          {STUDENT_PROFILE_SUMMARY.roll}
+                          {profile.nameEn} (ID: {profile.studentIdentity}) •{" "}
+                          {displayClass} • Roll: {displayRoll}
                         </p>
                       </div>
                     </div>
@@ -380,8 +468,129 @@ export function StudentTablePrintSheet({
                   </header>
                 )}
 
-                {/* REPEATING FULL TABLE (Zero Outer Border/Padding, <thead> repeats on EVERY page) */}
-                <div className="w-full bg-white/85">
+                {/* REPEATING FULL TABLE */}
+                <div className="w-full bg-white/85 space-y-3">
+                  {reportType === "profile" && (
+                    <>
+                      <table className="w-full text-left border-collapse text-[11px]">
+                        <thead className="bg-emerald-brand-900 text-white table-header-group">
+                          <tr>
+                            <th className="py-2 px-2.5 font-bold w-12 text-center">
+                              {isBn ? "ক্রমিক" : "SL"}
+                            </th>
+                            <th className="py-2 px-2.5 font-bold w-40">
+                              {isBn ? "ক্যাটাগরি" : "Category"}
+                            </th>
+                            <th className="py-2 px-2.5 font-bold w-56">
+                              {isBn ? "তথ্যের শিরোনাম" : "Field"}
+                            </th>
+                            <th className="py-2 px-2.5 font-bold">
+                              {isBn ? "বিস্তারিত বিবরণ" : "Value"}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200">
+                          {(profilePages[pageIdx] ?? []).length === 0 ? (
+                            <tr>
+                              <td
+                                colSpan={4}
+                                className="py-6 text-center text-slate-500"
+                              >
+                                {isBn
+                                  ? "কোনো তথ্য পাওয়া যায়নি।"
+                                  : "No profile information found."}
+                              </td>
+                            </tr>
+                          ) : (
+                            (profilePages[pageIdx] ?? []).map((row, idx) => {
+                              const serial =
+                                (isFirstPage
+                                  ? 0
+                                  : FIRST_PAGE_ROWS +
+                                    (pageIdx - 1) * CONTINUATION_PAGE_ROWS) +
+                                idx +
+                                1;
+                              return (
+                                <tr
+                                  key={row.sl}
+                                  className="break-inside-avoid even:bg-slate-50/70"
+                                >
+                                  <td className="py-1.5 px-2.5 text-center font-english text-slate-500 font-semibold">
+                                    {String(serial).padStart(2, "0")}
+                                  </td>
+                                  <td className="py-1.5 px-2.5 font-semibold text-emerald-brand-800 whitespace-nowrap">
+                                    {isBn ? row.category : row.categoryEn}
+                                  </td>
+                                  <td className="py-1.5 px-2.5 font-semibold text-slate-800">
+                                    {tText(row.field, language)}
+                                  </td>
+                                  <td className="py-1.5 px-2.5 font-bold text-slate-900">
+                                    {tText(row.value, language)}
+                                  </td>
+                                </tr>
+                              );
+                            })
+                          )}
+                        </tbody>
+                      </table>
+
+                      {isLastPage && profile.academicHistory.length > 0 && (
+                        <div className="pt-2 space-y-1.5">
+                          <h3 className="font-heading text-xs font-extrabold text-emerald-brand-900">
+                            {isBn
+                              ? "একাডেমিক ইতিহাস (Academic History)"
+                              : "Academic History"}
+                          </h3>
+                          <table className="w-full text-left border-collapse text-[10.5px]">
+                            <thead className="bg-slate-800 text-white">
+                              <tr>
+                                <th className="py-1.5 px-2.5 font-bold">
+                                  {isBn ? "সেশন" : "Session"}
+                                </th>
+                                <th className="py-1.5 px-2.5 font-bold">
+                                  {isBn ? "শ্রেণি" : "Class"}
+                                </th>
+                                <th className="py-1.5 px-2.5 font-bold">
+                                  {isBn ? "শাখা" : "Section"}
+                                </th>
+                                <th className="py-1.5 px-2.5 font-bold">
+                                  {isBn ? "রোল" : "Roll"}
+                                </th>
+                                <th className="py-1.5 px-2.5 font-bold">
+                                  {isBn ? "স্ট্যাটাস" : "Status"}
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-200">
+                              {profile.academicHistory.map((item, idx) => (
+                                <tr
+                                  key={`${item.sessionYear ?? "s"}-${item.className ?? "c"}-${idx}`}
+                                  className="even:bg-slate-50/70"
+                                >
+                                  <td className="py-1.5 px-2.5 font-english font-bold text-slate-900">
+                                    {item.sessionYear || "—"}
+                                  </td>
+                                  <td className="py-1.5 px-2.5 font-english text-slate-800">
+                                    {item.className || "—"}
+                                  </td>
+                                  <td className="py-1.5 px-2.5 font-english text-slate-700">
+                                    {item.section || "—"}
+                                  </td>
+                                  <td className="py-1.5 px-2.5 font-english text-slate-700">
+                                    {item.roll || "—"}
+                                  </td>
+                                  <td className="py-1.5 px-2.5 font-english font-bold text-emerald-brand-800">
+                                    {item.status || "—"}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </>
+                  )}
+
                   {reportType === "attendance" && (
                     <table className="w-full text-left border-collapse text-[11px]">
                       <thead className="bg-emerald-brand-900 text-white table-header-group">
@@ -405,7 +614,7 @@ export function StudentTablePrintSheet({
                             {isBn ? "স্ট্যাটাস" : "Status"}
                           </th>
                           <th className="py-2 px-2.5 font-bold">
-                            {isBn ? "মন্তব্য" : "Remarks"}
+                            {isBn ? "স্লট / নোট" : "Slot / Note"}
                           </th>
                         </tr>
                       </thead>
@@ -430,9 +639,14 @@ export function StudentTablePrintSheet({
                                   (pageIdx - 1) * CONTINUATION_PAGE_ROWS) +
                               idx +
                               1;
+                            const noteParts = [
+                              row.scheduleSlotName,
+                              row.scheduleMode === "exam" ? "Exam Mode" : null,
+                              row.isMissingOut ? "Missing Out" : null,
+                            ].filter(Boolean);
                             return (
                               <tr
-                                key={row.id}
+                                key={`${row.date}-${idx}`}
                                 className="break-inside-avoid even:bg-slate-50/70"
                               >
                                 <td className="py-1.5 px-2.5 text-center font-english text-slate-500 font-semibold">
@@ -442,13 +656,13 @@ export function StudentTablePrintSheet({
                                   {row.date}
                                 </td>
                                 <td className="py-1.5 px-2.5 text-slate-700">
-                                  {tText(row.day, language)}
+                                  {row.dayName || "—"}
                                 </td>
                                 <td className="py-1.5 px-2.5 font-english text-slate-700 whitespace-nowrap">
-                                  {row.checkIn}
+                                  {row.inTime || "—"}
                                 </td>
                                 <td className="py-1.5 px-2.5 font-english text-slate-700 whitespace-nowrap">
-                                  {row.checkOut}
+                                  {row.outTime || "—"}
                                 </td>
                                 <td className="py-1.5 px-2.5 text-center">
                                   <span
@@ -459,14 +673,18 @@ export function StudentTablePrintSheet({
                                           ? "bg-rose-100 text-rose-700"
                                           : row.status === "Late"
                                             ? "bg-amber-brand-100 text-amber-brand-800"
-                                            : "bg-sky-100 text-sky-800"
+                                            : row.status === "Leave"
+                                              ? "bg-sky-100 text-sky-800"
+                                              : "bg-slate-100 text-slate-700"
                                     }`}
                                   >
                                     {row.status}
                                   </span>
                                 </td>
                                 <td className="py-1.5 px-2.5 text-slate-600">
-                                  {tText(row.remarks, language)}
+                                  {noteParts.length > 0
+                                    ? noteParts.join(" • ")
+                                    : "—"}
                                 </td>
                               </tr>
                             );
@@ -476,7 +694,7 @@ export function StudentTablePrintSheet({
                     </table>
                   )}
 
-                  {reportType === "result" && (
+                  {reportType === "results" && (
                     <table className="w-full text-left border-collapse text-[11px]">
                       <thead className="bg-emerald-brand-900 text-white table-header-group">
                         <tr>
@@ -484,10 +702,10 @@ export function StudentTablePrintSheet({
                             {isBn ? "ক্রমিক" : "SL"}
                           </th>
                           <th className="py-2 px-2.5 font-bold">
-                            {isBn ? "পরীক্ষার নাম (Exam)" : "Exam Name"}
+                            {isBn ? "পরীক্ষার নাম" : "Exam"}
                           </th>
                           <th className="py-2 px-2.5 font-bold">
-                            {isBn ? "বিষয় (Subject)" : "Subject"}
+                            {isBn ? "বিষয়" : "Subject"}
                           </th>
                           <th className="py-2 px-2 font-bold text-center">
                             {isBn ? "পূর্ণমান" : "Full"}
@@ -499,7 +717,7 @@ export function StudentTablePrintSheet({
                             {isBn ? "গ্রেড" : "Grade"}
                           </th>
                           <th className="py-2 px-2 font-bold text-center">
-                            GPA
+                            GP
                           </th>
                           <th className="py-2 px-2.5 font-bold text-center">
                             {isBn ? "স্ট্যাটাস" : "Status"}
@@ -527,47 +745,54 @@ export function StudentTablePrintSheet({
                                   (pageIdx - 1) * CONTINUATION_PAGE_ROWS) +
                               idx +
                               1;
+                            const sub = row.subject;
                             return (
                               <tr
-                                key={row.id}
+                                key={row.key}
                                 className="break-inside-avoid even:bg-slate-50/70"
                               >
                                 <td className="py-1.5 px-2.5 text-center font-english text-slate-500 font-semibold">
                                   {String(serial).padStart(2, "0")}
                                 </td>
                                 <td className="py-1.5 px-2.5 font-english font-bold text-slate-800 whitespace-nowrap">
-                                  {row.exam}
+                                  {row.examName}
                                 </td>
                                 <td className="py-1.5 px-2.5 font-semibold text-slate-900">
-                                  {tText(row.subject, language)}
+                                  {isBn ? sub.nameBn : sub.nameEn}
                                 </td>
                                 <td className="py-1.5 px-2 text-center font-english text-slate-600">
-                                  {row.full}
+                                  {sub.fullMarks}
                                 </td>
                                 <td className="py-1.5 px-2 text-center font-english font-extrabold text-slate-900">
-                                  {row.marks.toFixed(1)}
+                                  {sub.isAbsent
+                                    ? "ABS"
+                                    : sub.totalMark.toFixed(1)}
                                 </td>
                                 <td
                                   className={`py-1.5 px-2 text-center font-english font-bold ${
-                                    row.grade === "F"
+                                    sub.grade === "F"
                                       ? "text-rose-600"
                                       : "text-emerald-brand-800"
                                   }`}
                                 >
-                                  {row.grade}
+                                  {sub.grade}
                                 </td>
                                 <td className="py-1.5 px-2 text-center font-english font-semibold text-slate-800">
-                                  {row.gpa}
+                                  {sub.gradePoint.toFixed(2)}
                                 </td>
                                 <td className="py-1.5 px-2.5 text-center">
                                   <span
                                     className={`font-english text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                                      row.status === "PASSED"
+                                      sub.passed
                                         ? "bg-emerald-brand-100 text-emerald-brand-800"
                                         : "bg-rose-100 text-rose-700"
                                     }`}
                                   >
-                                    {row.status}
+                                    {sub.isAbsent
+                                      ? "ABSENT"
+                                      : sub.passed
+                                        ? "PASSED"
+                                        : "FAILED"}
                                   </span>
                                 </td>
                               </tr>
@@ -578,7 +803,7 @@ export function StudentTablePrintSheet({
                     </table>
                   )}
 
-                  {reportType === "fee" && (
+                  {reportType === "fees" && (
                     <table className="w-full text-left border-collapse text-[11px]">
                       <thead className="bg-emerald-brand-900 text-white table-header-group">
                         <tr>
@@ -589,7 +814,7 @@ export function StudentTablePrintSheet({
                             {isBn ? "ইনভয়েস নং" : "Invoice No"}
                           </th>
                           <th className="py-2 px-2.5 font-bold">
-                            {isBn ? "ফির ধরন ও মাস" : "Fee Type & Month"}
+                            {isBn ? "ফির ধরন ও মাস" : "Fee & Month"}
                           </th>
                           <th className="py-2 px-2 font-bold text-right">
                             {isBn ? "নির্ধারিত" : "Net"}
@@ -604,7 +829,7 @@ export function StudentTablePrintSheet({
                             {isBn ? "স্ট্যাটাস" : "Status"}
                           </th>
                           <th className="py-2 px-2 font-bold">
-                            {isBn ? "তারিখ" : "Date"}
+                            {isBn ? "শেষ তারিখ" : "Due Date"}
                           </th>
                         </tr>
                       </thead>
@@ -631,42 +856,42 @@ export function StudentTablePrintSheet({
                               1;
                             return (
                               <tr
-                                key={row.inv}
+                                key={row.invoiceNo}
                                 className="break-inside-avoid even:bg-slate-50/70"
                               >
                                 <td className="py-1.5 px-2 text-center font-english text-slate-500 font-semibold">
                                   {String(serial).padStart(2, "0")}
                                 </td>
                                 <td className="py-1.5 px-2.5 font-english font-bold text-emerald-brand-800 whitespace-nowrap">
-                                  {row.inv}
+                                  {row.invoiceNo}
                                 </td>
                                 <td className="py-1.5 px-2.5 font-english font-semibold text-slate-900">
-                                  {row.type}{" "}
+                                  {row.title}{" "}
                                   <span className="text-[10px] text-slate-500">
-                                    ({row.month})
+                                    ({row.billingMonthLabel})
                                   </span>
                                 </td>
                                 <td className="py-1.5 px-2 text-right font-english font-bold text-slate-800 whitespace-nowrap">
-                                  ৳{row.net.toFixed(2)}
+                                  {formatMoney(row.netPayable)}
                                 </td>
                                 <td className="py-1.5 px-2 text-right font-english font-bold text-emerald-brand-700 whitespace-nowrap">
-                                  ৳{row.paid.toFixed(2)}
+                                  {formatMoney(row.paidAmount)}
                                 </td>
                                 <td
                                   className={`py-1.5 px-2 text-right font-english font-bold whitespace-nowrap ${
-                                    row.due > 0
+                                    row.dueAmount > 0
                                       ? "text-rose-600"
                                       : "text-slate-400"
                                   }`}
                                 >
-                                  ৳{row.due.toFixed(2)}
+                                  {formatMoney(row.dueAmount)}
                                 </td>
                                 <td className="py-1.5 px-2 text-center">
                                   <span
                                     className={`font-english text-[9.5px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
                                       row.status === "Paid"
                                         ? "bg-emerald-brand-100 text-emerald-brand-800"
-                                        : row.status === "Partial / Due"
+                                        : row.status === "Partial"
                                           ? "bg-amber-brand-100 text-amber-brand-800"
                                           : "bg-rose-100 text-rose-700"
                                     }`}
@@ -675,7 +900,7 @@ export function StudentTablePrintSheet({
                                   </span>
                                 </td>
                                 <td className="py-1.5 px-2 font-english text-[10.5px] text-slate-600 whitespace-nowrap">
-                                  {tText(row.date, language)}
+                                  {row.dueDate || "—"}
                                 </td>
                               </tr>
                             );
@@ -692,7 +917,9 @@ export function StudentTablePrintSheet({
                 {isLastPage && (
                   <div className="pt-6 flex items-center justify-between text-[11px] text-slate-600 px-2">
                     <div className="border-t border-slate-400 pt-1 px-4 text-center">
-                      {isBn ? "শ্রেণি শিক্ষকের স্বাক্ষর" : "Class Teacher's Signature"}
+                      {isBn
+                        ? "শ্রেণি শিক্ষকের স্বাক্ষর"
+                        : "Class Teacher's Signature"}
                     </div>
                     <div className="border-t border-slate-400 pt-1 px-4 text-center">
                       {isBn ? "হিসাব/অফিস কর্মকর্তা" : "Office / Accounts"}

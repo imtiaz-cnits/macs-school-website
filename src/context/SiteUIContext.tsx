@@ -43,9 +43,8 @@ interface SiteUIContextValue {
   openAdmissionModal: () => void;
   closeAdmissionModal: () => void;
 
-  isLoginOpen: boolean;
-  openLoginModal: () => void;
-  closeLoginModal: () => void;
+  isStudentLoggedIn: boolean;
+  setIsStudentLoggedIn: (loggedIn: boolean) => void;
 
   infoModal: InfoModalContent | null;
   openInfoModal: (content: InfoModalContent) => void;
@@ -126,7 +125,7 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAdmissionOpen, setIsAdmissionOpen] = useState(false);
-  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isStudentLoggedIn, setIsStudentLoggedIn] = useState(false);
   const [infoModal, setInfoModal] = useState<InfoModalContent | null>(null);
   const [marksheetData, setMarksheetData] = useState<MarksheetViewData | null>(
     null,
@@ -170,6 +169,16 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     syncDocumentLanguageFonts(language);
   }, [language]);
+
+  useEffect(() => {
+    const hasHint = document.cookie
+      .split(";")
+      .some((entry) => entry.trim() === "macs_student_logged_in=1");
+    const rafId = requestAnimationFrame(() => {
+      setIsStudentLoggedIn(hasHint);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [pathname]);
 
   const registerNavSection = useCallback(
     (sectionId: string, navKey: NavMenuKey, el: HTMLElement | null) => {
@@ -244,14 +253,13 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
-  const activeNavKey: NavMenuKey = pathname.startsWith("/login")
-    ? "login"
-    : pathname.startsWith("/contact")
-      ? "contact"
-      : pathname.startsWith("/notices")
-        ? "notices"
-        : isLoginOpen
-          ? "login"
+  const activeNavKey: NavMenuKey =
+    pathname.startsWith("/login") || pathname.startsWith("/portal")
+      ? "login"
+      : pathname.startsWith("/contact")
+        ? "contact"
+        : pathname.startsWith("/notices")
+          ? "notices"
           : homeActiveNav;
 
   const setLanguage = useCallback((nextLang: Language) => {
@@ -282,12 +290,6 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
     setIsAdmissionOpen(true);
   }, []);
   const closeAdmissionModal = useCallback(() => setIsAdmissionOpen(false), []);
-
-  const openLoginModal = useCallback(() => {
-    setIsMobileMenuOpen(false);
-    setIsLoginOpen(true);
-  }, []);
-  const closeLoginModal = useCallback(() => setIsLoginOpen(false), []);
 
   const openInfoModal = useCallback((content: InfoModalContent) => {
     setIsMobileMenuOpen(false);
@@ -331,9 +333,8 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
         isAdmissionOpen,
         openAdmissionModal,
         closeAdmissionModal,
-        isLoginOpen,
-        openLoginModal,
-        closeLoginModal,
+        isStudentLoggedIn,
+        setIsStudentLoggedIn,
         infoModal,
         openInfoModal,
         closeInfoModal,
