@@ -1,88 +1,105 @@
 "use client";
 
-import { FileSpreadsheet, Printer } from "lucide-react";
+import { useRef } from "react";
+import {
+  Download,
+  ExternalLink,
+  FileCheck2,
+  FileText,
+  Printer,
+} from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
-import { ResponsiveTable, type TableColumn } from "@/components/ui/ResponsiveTable";
 import { useSiteUI } from "@/context/SiteUIContext";
-import { RESULT_CATEGORY_ITEMS, SITE_INFO, tText } from "@/data/siteData";
-import type { SubjectMark } from "@/types";
+import { SITE_INFO, tText } from "@/data/siteData";
+import type { PublicResultPdfPreview } from "@/types/publicResults";
 
-export function ResultMarksheetModal() {
-  const { marksheetData, closeMarksheetModal, language } = useSiteUI();
+interface ResultMarksheetModalProps {
+  preview: PublicResultPdfPreview | null;
+  onClose: () => void;
+}
+
+export function ResultMarksheetModal({
+  preview,
+  onClose,
+}: ResultMarksheetModalProps) {
+  const { language } = useSiteUI();
   const isBn = language === "bn";
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  if (!marksheetData) return null;
+  if (!preview) return null;
 
-  const { categoryKey, className, year, student } = marksheetData;
-  const categoryObj = RESULT_CATEGORY_ITEMS.find((c) => c.key === categoryKey);
-  const categoryLabel = categoryObj ? tText(categoryObj.label, language) : "";
+  const subtitleParts = [
+    preview.examName,
+    preview.sectionName
+      ? `${preview.className} (${preview.sectionName})`
+      : preview.className,
+    preview.identifier,
+  ].filter(Boolean);
 
-  const subjectColumns: TableColumn<SubjectMark>[] = [
-    {
-      key: "code",
-      header: isBn ? "কোড" : "Code",
-      cellClassName: "font-english text-slate-500",
-      render: (row) => row.code,
-    },
-    {
-      key: "name",
-      header: isBn ? "বিষয়ের নাম" : "Subject Name",
-      cellClassName: "font-medium text-slate-800",
-      render: (row) => tText(row.name, language),
-    },
-    {
-      key: "marks",
-      header: isBn ? "নম্বর" : "Marks",
-      align: "center",
-      cellClassName: "font-english font-semibold",
-      render: (row) => row.marks,
-    },
-    {
-      key: "grade",
-      header: isBn ? "গ্রেড" : "Grade",
-      align: "center",
-      cellClassName: "font-english font-bold text-emerald-brand-700",
-      render: (row) => row.grade,
-    },
-    {
-      key: "gp",
-      header: isBn ? "পয়েন্ট" : "GPA",
-      align: "right",
-      cellClassName: "font-english",
-      render: (row) => row.gp,
-    },
-  ];
+  const handleOpenNewTab = () => {
+    window.open(preview.blobUrl, "_blank", "noopener,noreferrer");
+  };
+
+  const handlePrint = () => {
+    try {
+      const frameWindow = iframeRef.current?.contentWindow;
+      if (frameWindow) {
+        frameWindow.focus();
+        frameWindow.print();
+        return;
+      }
+    } catch {
+      // Fallback to new tab when browser blocks cross-plugin iframe printing
+    }
+    handleOpenNewTab();
+  };
 
   return (
     <Modal
-      isOpen={Boolean(marksheetData)}
-      onClose={closeMarksheetModal}
+      isOpen={Boolean(preview)}
+      onClose={onClose}
       title={
         isBn
-          ? "একাডেমিক মার্কশিট ও ফলাফল বিবরণী"
-          : "Academic Marksheet & Result Transcript"
+          ? "একাডেমিক প্রগ্রেস রিপোর্ট (অফিশিয়াল পিডিএফ)"
+          : "Academic Progress Report (Official PDF)"
       }
-      icon={<FileSpreadsheet className="w-5 h-5 text-amber-brand-400" />}
-      maxWidth="2xl"
-      printable
+      subtitle={subtitleParts.join(" · ")}
+      icon={<FileText className="w-5 h-5 text-amber-brand-400" />}
+      maxWidth="5xl"
       footer={
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <span className="text-xs text-slate-500 hidden sm:inline">
             {tText(SITE_INFO.name, language)}
           </span>
-          <div className="flex items-center gap-2.5 ml-auto">
+          <div className="flex flex-wrap items-center gap-2 ml-auto w-full sm:w-auto justify-end">
+            <a
+              href={preview.blobUrl}
+              download={preview.filename}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-brand-800 hover:bg-emerald-brand-900 text-white font-bold text-xs sm:text-sm transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              <span>{isBn ? "PDF ডাউনলোড করুন" : "Download PDF"}</span>
+            </a>
             <button
               type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-brand-500 hover:bg-amber-brand-600 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
+              onClick={handleOpenNewTab}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
             >
-              <Printer className="w-4 h-4" />
-              <span>{isBn ? "মার্কশিট প্রিন্ট / পিডিএফ" : "Print / PDF"}</span>
+              <ExternalLink className="w-4 h-4 text-emerald-brand-700" />
+              <span>{isBn ? "নতুন ট্যাবে খুলুন" : "Open in New Tab"}</span>
             </button>
             <button
               type="button"
-              onClick={closeMarksheetModal}
-              className="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm transition-colors cursor-pointer"
+              onClick={handlePrint}
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-brand-500 hover:bg-amber-brand-600 text-slate-950 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+            >
+              <Printer className="w-4 h-4" />
+              <span>{isBn ? "প্রিন্ট করুন" : "Print"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
             >
               {isBn ? "বন্ধ করুন" : "Close"}
             </button>
@@ -90,64 +107,85 @@ export function ResultMarksheetModal() {
         </div>
       }
     >
-      <div className="p-4 sm:p-6 print:p-0 max-h-[72vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] print:max-h-none print:overflow-visible [-webkit-print-color-adjust:exact] [print-color-adjust:exact]">
-        <div className="border-2 border-emerald-brand-800 rounded-2xl p-4 sm:p-5 print:border-0 print:rounded-none print:p-0 space-y-4 bg-white">
-          <div className="text-center border-b border-slate-200 pb-3">
-            <h4 className="font-english font-extrabold text-lg sm:text-xl text-emerald-brand-900">
-              MACS SCHOOL &amp; COLLEGE
-            </h4>
-            <p className="font-english text-xs text-slate-600">
-              {SITE_INFO.location.en} | Institute Code: {SITE_INFO.instituteCode}
-            </p>
-            <span className="inline-block mt-2 px-3 py-1 rounded-full bg-emerald-brand-100 text-emerald-brand-900 text-xs font-bold">
-              {categoryLabel} ({className}) — {year}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3 rounded-xl text-xs">
-            <div>
-              <span className="text-slate-500 block">
-                {isBn ? "শিক্ষার্থীর নাম" : "Student Name"}
-              </span>
-              <strong className="text-slate-900 text-sm">
-                {tText(student.name, language)}
-              </strong>
-            </div>
-            <div>
-              <span className="text-slate-500 block">
-                {isBn ? "রোল নম্বর" : "Roll No"}
-              </span>
-              <strong className="font-english text-slate-900 text-sm">
-                {student.roll}
-              </strong>
-            </div>
-            <div>
-              <span className="text-slate-500 block">
-                {isBn ? "প্রাপ্ত জিপিএ" : "Obtained GPA"}
-              </span>
-              <strong className="font-english text-emerald-brand-700 text-base">
-                {student.gpa} ({student.grade})
-              </strong>
-            </div>
-            <div>
-              <span className="text-slate-500 block">
-                {isBn ? "ফলাফল" : "Status"}
-              </span>
-              <strong className="text-emerald-brand-700 text-sm">
-                {tText(student.status, language)}
-              </strong>
-            </div>
-          </div>
-
-          <ResponsiveTable
-            columns={subjectColumns}
-            data={student.subjects}
-            keyExtractor={(row) => row.code}
-            desktopBreakpoint="sm"
-            headerVariant="emerald"
-            tableClassName="text-xs sm:text-sm"
-            forcePrintTable
+      <div className="p-3 sm:p-4 bg-slate-50/70">
+        {/* Desktop Embedded Same-Origin Blob PDF Preview */}
+        <div className="hidden sm:block">
+          <iframe
+            ref={iframeRef}
+            src={preview.blobUrl}
+            title={
+              isBn
+                ? "অফিশিয়াল একাডেমিক প্রগ্রেস রিপোর্ট পিডিএফ"
+                : "Official Academic Progress Report PDF"
+            }
+            className="w-full h-[74vh] rounded-xl border border-slate-200 bg-slate-100"
           />
+        </div>
+
+        {/* Mobile Friendly Official PDF Ready Card (avoids mobile blank iframe issues) */}
+        <div className="sm:hidden bg-white rounded-2xl border border-emerald-brand-200/80 p-5 text-center space-y-4 shadow-sm">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-brand-50 border border-emerald-brand-200 flex items-center justify-center text-emerald-brand-700">
+            <FileCheck2 className="w-7 h-7" />
+          </div>
+
+          <div className="space-y-1.5">
+            <h4 className="font-heading text-base font-bold text-slate-900">
+              {isBn
+                ? "অফিশিয়াল প্রগ্রেস রিপোর্ট প্রস্তুত"
+                : "Official Progress Report Ready"}
+            </h4>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              {isBn
+                ? "আপনার অফিশিয়াল A4 একাডেমিক প্রগ্রেস রিপোর্ট PDF তৈরি হয়েছে। নিচের বাটন থেকে সরাসরি ডাউনলোড বা সম্পূর্ণ স্ক্রিনে খুলুন।"
+                : "Your official A4 Academic Progress Report PDF is ready. Download or open it full-screen using the buttons below."}
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-left text-xs space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate-500">{isBn ? "পরীক্ষা:" : "Exam:"}</span>
+              <span className="font-english font-bold text-slate-800 truncate">
+                {preview.examName}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate-500">
+                {isBn ? "শ্রেণি:" : "Class:"}
+              </span>
+              <span className="font-semibold text-slate-800 truncate">
+                {preview.sectionName
+                  ? `${preview.className} (${preview.sectionName})`
+                  : preview.className}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate-500">
+                {isBn ? "রোল / আইডি:" : "Roll / ID:"}
+              </span>
+              <span className="font-english font-bold text-emerald-brand-800">
+                {preview.identifier}
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-2.5 pt-1">
+            <a
+              href={preview.blobUrl}
+              download={preview.filename}
+              className="w-full py-2.5 px-4 rounded-xl bg-emerald-brand-800 hover:bg-emerald-brand-900 text-white font-heading font-bold text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              <span>{isBn ? "PDF ডাউনলোড করুন" : "Download Official PDF"}</span>
+            </a>
+            <button
+              type="button"
+              onClick={handleOpenNewTab}
+              className="w-full py-2.5 px-4 rounded-xl bg-amber-brand-500 hover:bg-amber-brand-400 text-slate-950 font-heading font-bold text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>{isBn ? "অফিশিয়াল PDF খুলুন" : "Open Official PDF"}</span>
+            </button>
+          </div>
         </div>
       </div>
     </Modal>

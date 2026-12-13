@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import {
-  Award,
   ChevronDown,
   FileSpreadsheet,
   Image as ImageIcon,
-  Laptop,
   LogIn,
   Menu,
   PhoneCall,
@@ -34,9 +32,7 @@ export function MainNavbar() {
     openInfoModal,
     isStudentLoggedIn,
     setActiveMessageTab,
-    setActiveRecordTab,
     setActiveGalleryCat,
-    setActiveResultCat,
   } = useSiteUI();
 
   const session = getAcademicSession();
@@ -152,20 +148,14 @@ export function MainNavbar() {
                           ? `ভর্তির তথ্য (${session.bn} শিক্ষাবর্ষ)`
                           : `Admission Info (${session.en} Session)`,
                         description: isBn
-                          ? "প্রথম থেকে পঞ্চম শ্রেণি পর্যন্ত ভর্তি সংক্রান্ত যোগ্যতা, আসন সংখ্যা, প্রয়োজনীয় কাগজপত্র ও ভর্তি পরীক্ষার সময়সূচি।"
-                          : "Eligibility, available seats, required documents, and admission test schedule for Class 1 to Class 5.",
+                          ? "প্লে থেকে দশম শ্রেণি পর্যন্ত ভর্তি সংক্রান্ত যোগ্যতা, আসন সংখ্যা, প্রয়োজনীয় কাগজপত্র ও ভর্তি পরীক্ষার সময়সূচি।"
+                          : "Eligibility, available seats, required documents, and admission test schedule for Play to Class 10.",
                       })
                     }
                     className="block w-full text-left px-2.5 py-1.5 rounded-lg text-sm hover:bg-white hover:text-emerald-brand-800 transition-colors cursor-pointer"
                   >
                     • {isBn ? "ভর্তির তথ্য" : "Admission Info"}
                   </button>
-                  <Link
-                    href="/#downloads-links-hub"
-                    className="block px-2.5 py-1.5 rounded-lg text-sm hover:bg-white hover:text-emerald-brand-800 transition-colors"
-                  >
-                    • {isBn ? "ভর্তির আবেদন ফর্ম" : "Admission Form"}
-                  </Link>
                   <button
                     type="button"
                     onClick={openAdmissionModal}
@@ -308,37 +298,12 @@ export function MainNavbar() {
                     href="/#institutional-records"
                     onClick={() => {
                       selectNavKey("info");
-                      setActiveRecordTab("codes");
-                    }}
-                    className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
-                  >
-                    • {isBn ? "কমিটি ও অনুমতিপত্রসমূহ" : "Committee & Approvals"}
-                  </Link>
-                  <Link
-                    href="/#institutional-records"
-                    onClick={() => {
-                      selectNavKey("info");
-                      setActiveMessageTab("president");
-                    }}
-                    className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
-                  >
-                    • {isBn ? "সভাপতির বাণী" : "President's Message"}
-                  </Link>
-                  <Link
-                    href="/#institutional-records"
-                    onClick={() => {
-                      selectNavKey("info");
                       setActiveMessageTab("principal");
                     }}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
                     • {isBn ? "প্রতিষ্ঠান প্রধানের বাণী" : "Principal's Message"}
                   </Link>
-                </div>
-                <div className="space-y-1">
-                  <p className="font-bold uppercase tracking-wider text-emerald-brand-800 pb-1 border-b border-slate-200">
-                    {isBn ? "তথ্য ও অর্জন" : "Info & Achievements"}
-                  </p>
                   <Link
                     href="/#institutional-records"
                     onClick={() => {
@@ -349,15 +314,13 @@ export function MainNavbar() {
                   >
                     • {isBn ? "আই সি টি এর বাণী" : "ICT Cell Message"}
                   </Link>
+                </div>
+                <div className="space-y-1">
+                  <p className="font-bold uppercase tracking-wider text-emerald-brand-800 pb-1 border-b border-slate-200">
+                    {isBn ? "তথ্য ও অর্জন" : "Info & Achievements"}
+                  </p>
                   <Link
-                    href="/#institutional-records"
-                    onClick={() => selectNavKey("info")}
-                    className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
-                  >
-                    • {isBn ? "এক নজরে সব তথ্য" : "At a Glance"}
-                  </Link>
-                  <Link
-                    href="/#ssc-success"
+                    href="/#result-search-section"
                     onClick={() => selectNavKey("results")}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
@@ -373,20 +336,10 @@ export function MainNavbar() {
                 </div>
                 <div className="space-y-1">
                   <p className="font-bold uppercase tracking-wider text-emerald-brand-800 pb-1 border-b border-slate-200">
-                    {isBn ? "পরিচিতি ও বিজ্ঞপ্তি" : "Directory & Notices"}
+                    {isBn ? "বিজ্ঞপ্তি ও ফলাফল" : "Notices & Results"}
                   </p>
                   <Link
-                    href="/#institutional-records"
-                    onClick={() => {
-                      selectNavKey("info");
-                      setActiveRecordTab("staff");
-                    }}
-                    className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
-                  >
-                    • {isBn ? "শিক্ষক-কর্মচারী পরিচিতি" : "Teachers & Staff"}
-                  </Link>
-                  <Link
-                    href="/#ssc-success"
+                    href="/#result-search-section"
                     onClick={() => selectNavKey("results")}
                     className="block px-2 py-1.5 rounded-lg hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                   >
@@ -458,49 +411,19 @@ export function MainNavbar() {
               <div className="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1 whitespace-normal text-sm">
                 <Link
                   href="/#result-search-section"
-                  onClick={() => {
-                    selectNavKey("results");
-                    setActiveResultCat("board");
-                  }}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
-                >
-                  <Award className="w-4 h-4 text-emerald-brand-600 shrink-0" />
-                  <span>{isBn ? "বোর্ড পরীক্ষা ফলাফল" : "Board Exam Results"}</span>
-                </Link>
-                <Link
-                  href="/#result-search-section"
-                  onClick={() => {
-                    selectNavKey("results");
-                    setActiveResultCat("admission");
-                  }}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
-                >
-                  <UserCheck className="w-4 h-4 text-amber-brand-600 shrink-0" />
-                  <span>{isBn ? "ভর্তি পরীক্ষা ফলাফল" : "Admission Results"}</span>
-                </Link>
-                <Link
-                  href="/#result-search-section"
-                  onClick={() => {
-                    selectNavKey("results");
-                    setActiveResultCat("institute");
-                  }}
+                  onClick={() => selectNavKey("results")}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-emerald-brand-600 shrink-0" />
-                  <span>
-                    {isBn ? "প্রতিষ্ঠানের পরীক্ষা ফলাফল" : "Institute Exam Results"}
-                  </span>
+                  <span>{isBn ? "ফলাফল অনুসন্ধান" : "Result Search"}</span>
                 </Link>
                 <Link
-                  href="/#result-search-section"
-                  onClick={() => {
-                    selectNavKey("results");
-                    setActiveResultCat("online");
-                  }}
+                  href={isStudentLoggedIn ? "/portal" : "/login"}
+                  onClick={() => selectNavKey("login")}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-emerald-brand-50 hover:text-emerald-brand-800 transition-colors"
                 >
-                  <Laptop className="w-4 h-4 text-blue-600 shrink-0" />
-                  <span>{isBn ? "অনলাইন পরীক্ষা ফলাফল" : "Online Exam Results"}</span>
+                  <UserCheck className="w-4 h-4 text-emerald-brand-600 shrink-0" />
+                  <span>{isBn ? "শিক্ষার্থী পোর্টাল" : "Student Portal"}</span>
                 </Link>
               </div>
             </div>

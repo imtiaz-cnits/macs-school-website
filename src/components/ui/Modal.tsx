@@ -9,7 +9,7 @@ interface ModalProps {
   title: string;
   subtitle?: string;
   icon?: ReactNode;
-  maxWidth?: "md" | "lg" | "xl" | "2xl" | "3xl";
+  maxWidth?: "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
   children: ReactNode;
   footer?: ReactNode;
   printable?: boolean;
@@ -21,6 +21,8 @@ const MAX_WIDTH_CLASSES: Record<NonNullable<ModalProps["maxWidth"]>, string> = {
   xl: "max-w-xl",
   "2xl": "max-w-2xl",
   "3xl": "max-w-3xl",
+  "4xl": "max-w-4xl",
+  "5xl": "max-w-5xl",
 };
 
 export function Modal({

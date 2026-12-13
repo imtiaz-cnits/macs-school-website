@@ -311,3 +311,160 @@ export async function fetchErpStudentPhoto(
     return null;
   }
 }
+
+export interface ErpBinaryRequestOptions {
+  method: "POST";
+  path: string;
+  body: unknown;
+  clientIp?: string;
+  timeoutMs?: number;
+}
+
+export interface ErpBinaryResponse {
+  ok: boolean;
+  status: number;
+  response: Response | null;
+  errorCode: string | null;
+  errorMessage: string | null;
+  retryAfterSeconds: number | null;
+  networkError: boolean;
+}
+
+/**
+ * Perform an uncached (`cache: "no-store"`), HMAC-signed Server-to-Server POST
+ * expecting an `application/pdf` binary stream on `200 OK` or sanitized JSON on error.
+ */
+export async function requestErpBinary(
+  options: ErpBinaryRequestOptions,
+): Promise<ErpBinaryResponse> {
+  const cfg = getErpConfig();
+  if (!cfg) {
+    return {
+      ok: false,
+      status: 503,
+      response: null,
+      errorCode: "ERP_UNCONFIGURED",
+      errorMessage: null,
+      retryAfterSeconds: null,
+      networkError: true,
+    };
+  }
+
+  const normalizedPath = "/" + options.path.replace(/^\/+/, "");
+  const rawBody = JSON.stringify(options.body ?? {});
+  const signedHeaders = signErpRequest(options.method, normalizedPath, rawBody, {
+    token: cfg.apiToken,
+    hmacSecret: cfg.hmacSecret,
+  });
+
+  const headers: Record<string, string> = {
+    Accept: "application/pdf, application/json",
+    "Content-Type": "application/json",
+    ...signedHeaders,
+  };
+
+  if (options.clientIp) {
+    headers["X-Forwarded-Client-IP"] = options.clientIp;
+  }
+
+  try {
+    const response = await fetch(`${cfg.baseUrl}${normalizedPath}`, {
+      method: options.method,
+      headers,
+      body: rawBody,
+      cache: "no-store",
+      signal: AbortSignal.timeout(options.timeoutMs ?? 20000),
+    });
+
+    if (response.ok) {
+      const contentType = (response.headers.get("content-type") ?? "")
+        .split(";")[0]
+        ?.trim()
+        .toLowerCase();
+
+      if (contentType !== "application/pdf") {
+        try {
+          await response.body?.cancel();
+        } catch {
+          // Ignore stream cancellation error
+        }
+        return {
+          ok: false,
+          status: 502,
+          response: null,
+          errorCode: "UPSTREAM_INVALID_MEDIA",
+          errorMessage: null,
+          retryAfterSeconds: null,
+          networkError: false,
+        };
+      }
+
+      return {
+        ok: true,
+        status: response.status,
+        response,
+        errorCode: null,
+        errorMessage: null,
+        retryAfterSeconds: null,
+        networkError: false,
+      };
+    }
+
+    let parsed: unknown = null;
+    try {
+      parsed = await response.json();
+    } catch {
+      parsed = null;
+    }
+
+    const parsedObj =
+      parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? (parsed as Record<string, unknown>)
+        : null;
+
+    const retryFromBody =
+      typeof parsedObj?.retryAfterSeconds === "number" &&
+      Number.isFinite(parsedObj.retryAfterSeconds) &&
+      parsedObj.retryAfterSeconds > 0
+        ? Math.ceil(parsedObj.retryAfterSeconds)
+        : null;
+
+    const retryHeaderRaw = response.headers.get("retry-after");
+    const retryFromHeader =
+      retryHeaderRaw && /^\d+$/.test(retryHeaderRaw.trim())
+        ? Number.parseInt(retryHeaderRaw.trim(), 10)
+        : null;
+
+    if (response.status >= 500) {
+      console.warn(
+        `[website-erp] Binary upstream failed (${response.status}) for ${normalizedPath.split("?")[0]}`,
+      );
+    }
+
+    return {
+      ok: false,
+      status: response.status,
+      response: null,
+      errorCode: typeof parsedObj?.code === "string" ? parsedObj.code : null,
+      errorMessage:
+        typeof parsedObj?.error === "string" ? parsedObj.error : null,
+      retryAfterSeconds: retryFromBody ?? retryFromHeader,
+      networkError: false,
+    };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "unknown_error";
+    console.warn(
+      `[website-erp] Binary upstream unavailable for ${normalizedPath.split("?")[0]}: ${message}`,
+    );
+
+    return {
+      ok: false,
+      status: 503,
+      response: null,
+      errorCode: "ERP_UNAVAILABLE",
+      errorMessage: null,
+      retryAfterSeconds: null,
+      networkError: true,
+    };
+  }
+}

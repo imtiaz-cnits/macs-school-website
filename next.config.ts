@@ -64,6 +64,23 @@ const nextConfig: NextConfig = {
         source: "/api/student/:path*",
         headers: privateNoStoreHeaders,
       },
+      {
+        source: "/api/results/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "private, no-store, no-cache, must-revalidate",
+          },
+          {
+            key: "Pragma",
+            value: "no-cache",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+        ],
+      },
     ];
   },
 };

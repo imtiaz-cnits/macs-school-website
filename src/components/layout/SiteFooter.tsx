@@ -135,8 +135,8 @@ export function SiteFooter() {
                   openInfoModal({
                     title: isBn ? "অভিযোগ নিষ্পত্তি ডেস্ক" : "Grievance Redress Desk",
                     description: isBn
-                      ? "শিক্ষার্থী, অভিভাবক ও দর্শনার্থীদের যেকোনো পরামর্শ বা অভিযোগ জানাতে সরাসরি ০১৮৯৬-২২০২৯৯ নম্বরে যোগাযোগ করুন অথবা macsinfo17@gmail.com ঠিকানায় ইমেইল করুন।"
-                      : "For any suggestion or grievance, please contact 01896-220299 directly or email macsinfo17@gmail.com.",
+                      ? "শিক্ষার্থী, অভিভাবক ও দর্শনার্থীদের যেকোনো পরামর্শ বা অভিযোগ জানাতে সরাসরি ০১৮৯৬-২২০২৯৯ নম্বরে যোগাযোগ করুন অথবা macsschoolandcollege@gmail.com ঠিকানায় ইমেইল করুন।"
+                      : "For any suggestion or grievance, please contact 01896-220299 directly or email macsschoolandcollege@gmail.com.",
                   })
                 }
                 className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-amber-brand-400 hover:bg-slate-800 transition-colors cursor-pointer"

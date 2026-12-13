@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Download, FilePenLine } from "lucide-react";
+import { FilePenLine } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { BrandEmblem } from "./BrandEmblem";
 import { RuralHeaderScene } from "./RuralHeaderScene";
@@ -38,24 +38,16 @@ export function BrandHeader() {
           </div>
         </Link>
 
-        {/* Right: Compact Top-Aligned Action Buttons (Hidden on Mobile; visible in Sidebar Drawer) */}
+        {/* Right: Compact Top-Aligned Action Button (Hidden on Mobile; visible in Sidebar Drawer) */}
         <div className="hidden md:flex items-center justify-end gap-2 shrink-0">
           <button
             type="button"
             onClick={openAdmissionModal}
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-brand-500 hover:bg-amber-brand-400 text-slate-950 font-heading font-bold text-xs lg:text-sm shadow-sm shadow-amber-brand-500/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-brand-500 hover:bg-amber-brand-400 text-slate-950 font-heading font-bold text-xs lg:text-sm shadow-sm shadow-amber-brand-500/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer whitespace-nowrap"
           >
             <FilePenLine className="w-3.5 h-3.5 shrink-0" />
             <span>{tText(UI_LABELS.nav.onlineForm, language)}</span>
           </button>
-
-          <Link
-            href="/#downloads-links-hub"
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-emerald-brand-50 border border-emerald-brand-700 text-emerald-brand-800 font-heading font-bold text-xs lg:text-sm shadow-sm hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
-          >
-            <Download className="w-3.5 h-3.5 shrink-0" />
-            <span>{tText(UI_LABELS.nav.formDownload, language)}</span>
-          </Link>
         </div>
       </Container>
     </div>

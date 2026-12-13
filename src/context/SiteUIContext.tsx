@@ -15,11 +15,8 @@ import type {
   GalleryCategory,
   InfoModalContent,
   Language,
-  MarksheetViewData,
   MessageTabKey,
   NavMenuKey,
-  RecordTabKey,
-  ResultCategoryKey,
 } from "@/types";
 
 interface SiteUIContextValue {
@@ -50,10 +47,6 @@ interface SiteUIContextValue {
   openInfoModal: (content: InfoModalContent) => void;
   closeInfoModal: () => void;
 
-  marksheetData: MarksheetViewData | null;
-  openMarksheetModal: (data: MarksheetViewData) => void;
-  closeMarksheetModal: () => void;
-
   galleryModalIndex: number | null;
   openGalleryModal: (index: number) => void;
   closeGalleryModal: () => void;
@@ -65,14 +58,8 @@ interface SiteUIContextValue {
   activeMessageTab: MessageTabKey;
   setActiveMessageTab: (tab: MessageTabKey) => void;
 
-  activeRecordTab: RecordTabKey;
-  setActiveRecordTab: (tab: RecordTabKey) => void;
-
   activeGalleryCat: GalleryCategory;
   setActiveGalleryCat: (cat: GalleryCategory) => void;
-
-  activeResultCat: ResultCategoryKey;
-  setActiveResultCat: (cat: ResultCategoryKey) => void;
 }
 
 const SiteUIContext = createContext<SiteUIContextValue | null>(null);
@@ -127,9 +114,6 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
   const [isAdmissionOpen, setIsAdmissionOpen] = useState(false);
   const [isStudentLoggedIn, setIsStudentLoggedIn] = useState(false);
   const [infoModal, setInfoModal] = useState<InfoModalContent | null>(null);
-  const [marksheetData, setMarksheetData] = useState<MarksheetViewData | null>(
-    null,
-  );
   const [galleryModalIndex, setGalleryModalIndex] = useState<number | null>(
     null,
   );
@@ -138,12 +122,8 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
 
   const [activeMessageTab, setActiveMessageTab] =
     useState<MessageTabKey>("principal");
-  const [activeRecordTab, setActiveRecordTab] =
-    useState<RecordTabKey>("principals");
   const [activeGalleryCat, setActiveGalleryCat] =
     useState<GalleryCategory>("all");
-  const [activeResultCat, setActiveResultCat] =
-    useState<ResultCategoryKey>("institute");
 
   useEffect(() => {
     let saved: string | null = null;
@@ -297,11 +277,6 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
   }, []);
   const closeInfoModal = useCallback(() => setInfoModal(null), []);
 
-  const openMarksheetModal = useCallback((data: MarksheetViewData) => {
-    setMarksheetData(data);
-  }, []);
-  const closeMarksheetModal = useCallback(() => setMarksheetData(null), []);
-
   const openGalleryModal = useCallback((index: number) => {
     setGalleryModalIndex(index);
   }, []);
@@ -338,9 +313,6 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
         infoModal,
         openInfoModal,
         closeInfoModal,
-        marksheetData,
-        openMarksheetModal,
-        closeMarksheetModal,
         galleryModalIndex,
         openGalleryModal,
         closeGalleryModal,
@@ -349,12 +321,8 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
         closeDownloadCategoryModal,
         activeMessageTab,
         setActiveMessageTab,
-        activeRecordTab,
-        setActiveRecordTab,
         activeGalleryCat,
         setActiveGalleryCat,
-        activeResultCat,
-        setActiveResultCat,
       }}
     >
       <div className={!isPreloaderDone ? "h-screen overflow-hidden" : undefined}>

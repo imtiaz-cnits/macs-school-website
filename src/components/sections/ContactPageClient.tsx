@@ -118,8 +118,8 @@ export function ContactPageClient() {
           ? "নতুন শিক্ষাবর্ষে ভর্তির জন্য কীভাবে আবেদন করতে হবে?"
           : "How can I apply for admission in the new academic session?",
         a: isBn
-          ? "ওয়েবসাইটের উপরের \"অনলাইন ফর্মফিলাপ\" বাটনে ক্লিক করে প্রথম থেকে পঞ্চম শ্রেণির ভর্তি ফর্ম অনলাইনে পূরণ করা যায়। এছাড়া অফিস চলাকালীন সরাসরি ক্যাম্পাস থেকেও ফর্ম সংগ্রহ করা যাবে।"
-          : "Click the \"Online Form Fill-up\" button in the header to apply online for Class 1 to Class 5, or collect an offline form directly from the campus office during office hours.",
+          ? "ওয়েবসাইটের উপরের \"অনলাইন ফর্মফিলাপ\" বাটনে ক্লিক করে প্লে থেকে দশম শ্রেণির ভর্তি ফর্ম অনলাইনে পূরণ করা যায়। এছাড়া অফিস চলাকালীন সরাসরি ক্যাম্পাস থেকেও ফর্ম সংগ্রহ করা যাবে।"
+          : "Click the \"Online Form Fill-up\" button in the header to apply online for Play to Class 10, or collect an offline form directly from the campus office during office hours.",
       },
       {
         q: isBn
@@ -134,8 +134,8 @@ export function ContactPageClient() {
           ? "শিক্ষার্থীদের পরীক্ষার ফলাফল ও মার্কশিট কীভাবে দেখবো?"
           : "How can students and guardians check exam results and marksheets?",
         a: isBn
-          ? "হোমপেজের \"ডায়নামিক ফলাফল অনুসন্ধান\" সেকশনে গিয়ে পরীক্ষার ধরন, শ্রেণি, সাল এবং রোল নম্বর দিয়ে তাৎক্ষণিকভাবে ডিজিটাল মার্কশিট দেখা ও প্রিন্ট করা যাবে।"
-          : "Visit the \"Dynamic Result Search\" section on the homepage, select the exam category, class, and year, and enter the student's roll number to view and print the marksheet.",
+          ? "হোমপেজের \"ডায়নামিক ফলাফল অনুসন্ধান\" সেকশনে গিয়ে প্রকাশিত পরীক্ষা, শ্রেণি, শাখা (প্রযোজ্য হলে) এবং রোল নম্বর অথবা শিক্ষার্থী আইডি দিয়ে তাৎক্ষণিকভাবে অফিশিয়াল একাডেমিক প্রগ্রেস রিপোর্ট PDF দেখা ও ডাউনলোড করা যাবে।"
+          : "Visit the \"Dynamic Result Search\" section on the homepage, select the published term exam, class, section (if applicable), and enter your Roll Number or Student ID to view and download the official Academic Progress Report PDF.",
       },
       {
         q: isBn

@@ -4,7 +4,12 @@ import { isIP } from "node:net";
 export const ALLOWED_MEDIA_BUCKETS = ["notices", "events"] as const;
 export type AllowedMediaBucket = (typeof ALLOWED_MEDIA_BUCKETS)[number];
 
-export const ALLOWED_REVALIDATE_TAGS = ["notices", "ticker", "events"] as const;
+export const ALLOWED_REVALIDATE_TAGS = [
+  "notices",
+  "ticker",
+  "events",
+  "results-filters",
+] as const;
 export type AllowedRevalidateTag = (typeof ALLOWED_REVALIDATE_TAGS)[number];
 
 export const ALLOWED_REVALIDATE_PATHS = ["/", "/notices"] as const;
@@ -546,4 +551,96 @@ export function isSameOriginHeaders(
   }
 
   return false;
+}
+
+const BANGLA_DIGIT_MAP: Record<string, string> = {
+  "০": "0",
+  "১": "1",
+  "২": "2",
+  "৩": "3",
+  "৪": "4",
+  "৫": "5",
+  "৬": "6",
+  "৭": "7",
+  "৮": "8",
+  "৯": "9",
+};
+
+const SAFE_RESULT_IDENTIFIER_PATTERN = /^[A-Z0-9-]{1,32}$/;
+
+/**
+ * Normalize a public result lookup identifier (Roll Number or Student ID):
+ * converts Bangla digits (০–৯ -> 0–9), trims, uppercases, and strictly validates
+ * length 1..32 with `[A-Z0-9-]` only. Returns `""` when invalid.
+ */
+export function normalizeResultIdentifier(raw: unknown): string {
+  if (typeof raw !== "string") {
+    return "";
+  }
+
+  const converted = raw.replace(/[০-৯]/g, (digit) => BANGLA_DIGIT_MAP[digit] ?? digit);
+  const normalized = converted.trim().toUpperCase();
+
+  if (!SAFE_RESULT_IDENTIFIER_PATTERN.test(normalized)) {
+    return "";
+  }
+
+  return normalized;
+}
+
+/**
+ * Extract and sanitize a safe ASCII `.pdf` filename from an upstream
+ * `Content-Disposition` header, blocking path separators, traversal (`..`),
+ * quotes, semicolons, and control characters (header injection).
+ */
+export function sanitizePdfFilename(
+  contentDisposition: string | null,
+  fallback = "MACS_Academic_Progress_Report.pdf",
+): string {
+  const safeFallback = /^[A-Za-z0-9._-]+\.pdf$/i.test(fallback)
+    ? fallback
+    : "MACS_Academic_Progress_Report.pdf";
+
+  if (!contentDisposition || typeof contentDisposition !== "string") {
+    return safeFallback;
+  }
+
+  // Reject header-splitting control characters anywhere in the raw header
+  if (/[\r\n\0]/.test(contentDisposition)) {
+    return safeFallback;
+  }
+
+  const match =
+    /filename\s*=\s*"([^"]+)"/i.exec(contentDisposition) ??
+    /filename\s*=\s*([^;\s]+)/i.exec(contentDisposition);
+
+  const rawCandidate = (match?.[1] ?? "").trim();
+  if (rawCandidate === "") {
+    return safeFallback;
+  }
+
+  // Reject path traversal or directory separators outright
+  if (
+    rawCandidate.includes("..") ||
+    rawCandidate.includes("/") ||
+    rawCandidate.includes("\\") ||
+    /[\x00-\x1f\x7f"';]/.test(rawCandidate)
+  ) {
+    return safeFallback;
+  }
+
+  const cleaned = rawCandidate
+    .replace(/[^A-Za-z0-9._-]/g, "_")
+    .replace(/^\.+/, "")
+    .slice(0, 120);
+
+  if (cleaned === "" || cleaned === ".pdf") {
+    return safeFallback;
+  }
+
+  const withExt = cleaned.toLowerCase().endsWith(".pdf")
+    ? cleaned
+    : `${cleaned}.pdf`;
+
+  return /^[A-Za-z0-9._-]{1,124}\.pdf$/i.test(withExt) ? withExt : safeFallback;
 }

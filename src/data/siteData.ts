@@ -1,6 +1,5 @@
 import type {
   AboutFeature,
-  ApprovalCodeCard,
   DownloadCategory,
   ExternalPortalLink,
   GalleryItem,
@@ -11,12 +10,7 @@ import type {
   LocalizedText,
   NewsEventItem,
   NoticeItem,
-  PrincipalRecord,
-  PresidentRecord,
-  ResultCategoryKey,
   SscStatRow,
-  StaffMember,
-  StudentResult,
   TickerItem,
 } from "@/types";
 
@@ -51,8 +45,8 @@ export const SITE_INFO = {
     en: "01896-220299, 01896-220300",
   },
   primaryPhoneHref: "tel:01896220299",
-  email: "macsinfo17@gmail.com",
-  emailHref: "mailto:macsinfo17@gmail.com",
+  email: "macsschoolandcollege@gmail.com",
+  emailHref: "mailto:macsschoolandcollege@gmail.com",
   mapEmbedUrl:
     "https://maps.google.com/maps?q=MACS+School+and+College,+Jalalpur,+Pabna+Sadar,+Pabna&t=&z=16&ie=UTF8&iwloc=&output=embed",
   mapDirectUrl:
@@ -79,7 +73,6 @@ export const UI_LABELS = {
     download: { bn: "ডাউনলোড", en: "Download" },
     menu: { bn: "মেনু", en: "Menu" },
     onlineForm: { bn: "অনলাইন ফর্মফিলাপ", en: "Online Form Fill-up" },
-    formDownload: { bn: "ফর্ম ডাউনলোড", en: "Download Form" },
     admissionGoingOn: { bn: "ভর্তি চলছে", en: "Admission Going On" },
     latestUpdate: { bn: "সর্বশেষ আপডেট", en: "Latest Updates" },
   },
@@ -127,10 +120,13 @@ export const UI_LABELS = {
     classSearchPlaceholder: { bn: "শ্রেণি খুঁজুন...", en: "Search class..." },
     yearLabel: { bn: "শিক্ষাবর্ষ / সাল", en: "Academic Year" },
     rollLabel: {
-      bn: "রোল নম্বর (ডেমো: 101 বা 102)",
-      en: "Roll Number (Demo: 101 or 102)",
+      bn: "রোল নম্বর / শিক্ষার্থী আইডি",
+      en: "Roll Number / Student ID",
     },
-    rollPlaceholder: { bn: "রোল লিখুন (101)", en: "Enter Roll (101)" },
+    rollPlaceholder: {
+      bn: "রোল (যেমন: 1) বা আইডি (24120P00057)",
+      en: "Roll (e.g. 1) or Student ID",
+    },
     submitBtn: { bn: "ফলাফল দেখুন", en: "View Result" },
   },
   ssc: {
@@ -140,26 +136,6 @@ export const UI_LABELS = {
       en: "Our History of Success (SSC)",
     },
     actionBtn: { bn: "ব্যক্তিগত মার্কশিট দেখুন", en: "View Personal Marksheet" },
-  },
-  records: {
-    heading: { bn: "প্রতিষ্ঠানের তথ্যাবলি", en: "Institutional Information" },
-    tabPrincipals: {
-      bn: "প্রধান শিক্ষকবৃন্দের তালিকা",
-      en: "List of Principals",
-    },
-    tabPresidents: { bn: "সভাপতিবৃন্দের তালিকা", en: "List of Presidents" },
-    tabStaff: {
-      bn: "শিক্ষক-কর্মচারী সংক্রান্ত তথ্য",
-      en: "Teachers & Staff Directory",
-    },
-    tabCodes: { bn: "অনুমোদন সংক্রান্ত তথ্য", en: "Approval & Codes" },
-    totalTeachers: { bn: "মোট শিক্ষক", en: "Total Teachers" },
-    totalStaff: { bn: "মোট কর্মচারী", en: "Total Staff" },
-    totalWorkforce: { bn: "সর্বমোট জনবল", en: "Total Workforce" },
-    filterAll: { bn: "সকল জনবল", en: "All Members" },
-    filterTeachers: { bn: "শিক্ষকমণ্ডলী", en: "Teachers" },
-    filterStaff: { bn: "কর্মচারীবৃন্দ", en: "Office & Support Staff" },
-    personUnit: { bn: "জন", en: "Members" },
   },
   gallery: {
     badge: { bn: "দৃশ্যাবলী", en: "Gallery" },
@@ -252,8 +228,8 @@ export const HERO_STATS: HeroStat[] = [
   },
   {
     id: "stat-students",
-    value: { bn: "১,২০০+ শিক্ষার্থী", en: "1,200+ Students" },
-    label: { bn: "প্লে থেকে দ্বাদশ শ্রেণি পর্যন্ত", en: "Play to Class XII" },
+    value: { bn: "৭০০+ শিক্ষার্থী", en: "700+ Students" },
+    label: { bn: "প্লে থেকে দশম শ্রেণি পর্যন্ত", en: "Play to Class 10" },
     accent: "emerald",
   },
   {
@@ -451,8 +427,8 @@ export const NOTICES_DATA: NoticeItem[] = [
     issuedBy: { bn: "অধ্যক্ষ, ম্যাকস স্কুল এন্ড কলেজ", en: "Principal, MACS School & College" },
     targetAudience: { bn: "ভর্তিচ্ছু শিক্ষার্থী ও অভিভাবক", en: "Prospective Students & Guardians" },
     summary: {
-      bn: 'ম্যাকস স্কুল এন্ড কলেজে নতুন শিক্ষাবর্ষে প্রথম থেকে পঞ্চম শ্রেণিতে ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকগণ ওয়েবসাইটের "অনলাইন ফর্মফিলাপ" বাটন থেকে আবেদন সম্পন্ন করতে পারবেন।',
-      en: 'Admission for the new academic session (Class 1 to Class 5) has commenced at MACS School & College. Guardians may complete applications via the "Online Form Fill-up" portal.',
+      bn: 'ম্যাকস স্কুল এন্ড কলেজে নতুন শিক্ষাবর্ষে প্লে থেকে দশম শ্রেণিতে ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকগণ ওয়েবসাইটের "অনলাইন ফর্মফিলাপ" বাটন থেকে আবেদন সম্পন্ন করতে পারবেন।',
+      en: 'Admission for the new academic session (Play to Class 10) has commenced at MACS School & College. Guardians may complete applications via the "Online Form Fill-up" portal.',
     },
     details: [
       {
@@ -655,8 +631,8 @@ export const NOTICES_DATA: NoticeItem[] = [
     },
     details: [
       {
-        bn: "আগ্রহী প্রার্থীদের পূর্ণাঙ্গ জীবনবৃত্তান্ত ও শিক্ষাগত সনদের কপি macsinfo17@gmail.com ঠিকানায় অথবা সরাসরি অফিসে জমা দিতে হবে।",
-        en: "Send full CV and academic certificates to macsinfo17@gmail.com or submit directly to the Principal's office.",
+        bn: "আগ্রহী প্রার্থীদের পূর্ণাঙ্গ জীবনবৃত্তান্ত ও শিক্ষাগত সনদের কপি macsschoolandcollege@gmail.com ঠিকানায় অথবা সরাসরি অফিসে জমা দিতে হবে।",
+        en: "Send full CV and academic certificates to macsschoolandcollege@gmail.com or submit directly to the Principal's office.",
       },
     ],
     fileSize: "385 KB",
@@ -673,7 +649,7 @@ export const NOTICES_DATA: NoticeItem[] = [
     date: { bn: "১৮ জুলাই ২০২৫", en: "18 Jul 2025" },
     isoDate: "2025-07-18",
     issuedBy: { bn: "পরীক্ষা নিয়ন্ত্রক কমিটি", en: "Examination Control Committee" },
-    targetAudience: { bn: "প্রথম থেকে দ্বাদশ শ্রেণির শিক্ষার্থী", en: "Students of Class 1–12" },
+    targetAudience: { bn: "প্লে থেকে দশম শ্রেণির শিক্ষার্থী", en: "Students of Play – Class 10" },
     summary: {
       bn: "আগামী মাসের প্রথম সপ্তাহ থেকে অর্ধ-বার্ষিক পরীক্ষা শুরু হবে। সকল শিক্ষার্থীকে নির্ধারিত তারিখের মধ্যে প্রবেশপত্র সংগ্রহ করার নির্দেশ দেওয়া হলো।",
       en: "Half-yearly examinations commence in the first week of next month. All students must collect admit cards before the deadline.",
@@ -749,7 +725,7 @@ export const NOTICES_DATA: NoticeItem[] = [
     date: { bn: "২৪ এপ্রিল ২০২৫", en: "24 Apr 2025" },
     isoDate: "2025-04-24",
     issuedBy: { bn: "বিজ্ঞান ও আইসিটি ক্লাব", en: "Science & ICT Club" },
-    targetAudience: { bn: "ষষ্ঠ থেকে দ্বাদশ শ্রেণির শিক্ষার্থী", en: "Students of Class 6–12" },
+    targetAudience: { bn: "ষষ্ঠ থেকে দশম শ্রেণির শিক্ষার্থী", en: "Students of Class 6–10" },
     summary: {
       bn: "শিক্ষার্থীদের উদ্ভাবনী চিন্তা ও বিজ্ঞানমনস্কতা বিকাশে ক্যাম্পাস প্রাঙ্গণে বার্ষিক বিজ্ঞান ও আইসিটি প্রজেক্ট প্রদর্শনী অনুষ্ঠিত হবে।",
       en: "Annual Science & ICT Project Exhibition will be hosted on campus to foster student innovation.",
@@ -824,7 +800,7 @@ export const NOTICES_DATA: NoticeItem[] = [
     date: { bn: "০৯ মার্চ ২০২৫", en: "09 Mar 2025" },
     isoDate: "2025-03-09",
     issuedBy: { bn: "একাডেমিক শাখা, ম্যাকস স্কুল এন্ড কলেজ", en: "Academic Wing, MACS School & College" },
-    targetAudience: { bn: "প্রথম থেকে দশম শ্রেণির শিক্ষার্থী", en: "Students of Class 1–10" },
+    targetAudience: { bn: "প্লে থেকে দশম শ্রেণির শিক্ষার্থী", en: "Students of Play – Class 10" },
     summary: {
       bn: "প্রথম সাময়িক শ্রেণি অভীক্ষার সিলেবাস ও নম্বর বণ্টন ওয়েবসাইটের ডাউনলোড কর্নারে প্রকাশ করা হয়েছে।",
       en: "First term class test syllabus and marks distribution have been published in the Download Corner.",
@@ -914,47 +890,21 @@ export const NOTICES_DATA: NoticeItem[] = [
   },
 ];
 
-export const RESULT_CATEGORY_ITEMS: Array<{
-  key: ResultCategoryKey;
-  label: LocalizedText;
-}> = [
-  { key: "board", label: { bn: "বোর্ড পরীক্ষা", en: "Board Exam" } },
-  { key: "admission", label: { bn: "ভর্তি পরীক্ষা", en: "Admission Exam" } },
-  {
-    key: "institute",
-    label: { bn: "প্রতিষ্ঠানের পরীক্ষা", en: "Institute Exam" },
-  },
-  { key: "online", label: { bn: "অনলাইন পরীক্ষা", en: "Online Exam" } },
-];
-
-// 6 options -> automatically enables search filter inside SearchableSelect (> 5 rule)
-export const RESULT_CLASSES: Array<{ value: string; label: LocalizedText }> = [
-  {
-    value: "class-10",
-    label: { bn: "দশম শ্রেণি (এসএসসি)", en: "Class 10 (SSC)" },
-  },
-  { value: "class-9", label: { bn: "নবম শ্রেণি", en: "Class 9" } },
-  { value: "class-8", label: { bn: "অষ্টম শ্রেণি", en: "Class 8" } },
-  { value: "class-7", label: { bn: "সপ্তম শ্রেণি", en: "Class 7" } },
-  { value: "class-6", label: { bn: "ষষ্ঠ শ্রেণি", en: "Class 6" } },
-  { value: "class-11", label: { bn: "একাদশ শ্রেণি", en: "Class 11" } },
-];
-
-// 3 options -> clean dropdown without search bar (<= 5 rule)
-export const RESULT_YEARS: Array<{ value: string; label: LocalizedText }> = [
-  { value: "2025", label: { bn: "২০২৫", en: "2025" } },
-  { value: "2024", label: { bn: "২০২৪", en: "2024" } },
-  { value: "2023", label: { bn: "২০২৩", en: "2023" } },
-];
-
-// Class 1 to Class 5 for Online Admission (requirement #14)
+// Play to Class 10 for Online Admission
 export const ADMISSION_CLASSES: Array<{ value: string; label: LocalizedText }> =
   [
+    { value: "play", label: { bn: "প্লে", en: "Play" } },
+    { value: "nursery", label: { bn: "নার্সারি", en: "Nursery" } },
     { value: "class-1", label: { bn: "প্রথম শ্রেণি (১ম)", en: "Class 1" } },
     { value: "class-2", label: { bn: "দ্বিতীয় শ্রেণি (২য়)", en: "Class 2" } },
     { value: "class-3", label: { bn: "তৃতীয় শ্রেণি (৩য়)", en: "Class 3" } },
     { value: "class-4", label: { bn: "চতুর্থ শ্রেণি (৪র্থ)", en: "Class 4" } },
     { value: "class-5", label: { bn: "পঞ্চম শ্রেণি (৫ম)", en: "Class 5" } },
+    { value: "class-6", label: { bn: "ষষ্ঠ শ্রেণি (৬ষ্ঠ)", en: "Class 6" } },
+    { value: "class-7", label: { bn: "সপ্তম শ্রেণি (৭ম)", en: "Class 7" } },
+    { value: "class-8", label: { bn: "অষ্টম শ্রেণি (৮ম)", en: "Class 8" } },
+    { value: "class-9", label: { bn: "নবম শ্রেণি (৯ম)", en: "Class 9" } },
+    { value: "class-10", label: { bn: "দশম শ্রেণি (১০ম)", en: "Class 10" } },
   ];
 
 export const PORTAL_LOGINS: Array<{ value: string; label: LocalizedText }> = [
@@ -965,111 +915,6 @@ export const PORTAL_LOGINS: Array<{ value: string; label: LocalizedText }> = [
   { value: "teacher", label: { bn: "টিচার পোর্টাল", en: "Teacher Portal" } },
   { value: "student", label: { bn: "স্টুডেন্ট পোর্টাল", en: "Student Portal" } },
 ];
-
-export const RESULTS_DB: Record<string, StudentResult> = {
-  "101": {
-    name: { bn: "তানভীর আহমেদ", en: "Tanvir Ahmed" },
-    roll: "101",
-    gpa: "5.00",
-    grade: "A+",
-    status: { bn: "পাসড", en: "PASSED" },
-    subjects: [
-      {
-        code: "101",
-        name: { bn: "বাংলা", en: "Bangla" },
-        marks: 92,
-        grade: "A+",
-        gp: "5.00",
-      },
-      {
-        code: "107",
-        name: { bn: "ইংরেজি", en: "English" },
-        marks: 88,
-        grade: "A+",
-        gp: "5.00",
-      },
-      {
-        code: "109",
-        name: { bn: "গণিত", en: "Mathematics" },
-        marks: 96,
-        grade: "A+",
-        gp: "5.00",
-      },
-      {
-        code: "136",
-        name: { bn: "পদার্থবিজ্ঞান", en: "Physics" },
-        marks: 91,
-        grade: "A+",
-        gp: "5.00",
-      },
-      {
-        code: "137",
-        name: { bn: "রসায়ন", en: "Chemistry" },
-        marks: 89,
-        grade: "A+",
-        gp: "5.00",
-      },
-      {
-        code: "154",
-        name: { bn: "তথ্য ও যোগাযোগ প্রযুক্তি (আইসিটি)", en: "ICT" },
-        marks: 95,
-        grade: "A+",
-        gp: "5.00",
-      },
-    ],
-  },
-  "102": {
-    name: { bn: "নুসরাত জাহান মীম", en: "Nusrat Jahan Mim" },
-    roll: "102",
-    gpa: "4.88",
-    grade: "A",
-    status: { bn: "পাসড", en: "PASSED" },
-    subjects: [
-      {
-        code: "101",
-        name: { bn: "বাংলা", en: "Bangla" },
-        marks: 85,
-        grade: "A+",
-        gp: "5.00",
-      },
-      {
-        code: "107",
-        name: { bn: "ইংরেজি", en: "English" },
-        marks: 78,
-        grade: "A",
-        gp: "4.00",
-      },
-      {
-        code: "109",
-        name: { bn: "গণিত", en: "Mathematics" },
-        marks: 88,
-        grade: "A+",
-        gp: "5.00",
-      },
-      {
-        code: "136",
-        name: { bn: "পদার্থবিজ্ঞান", en: "Physics" },
-        marks: 83,
-        grade: "A+",
-        gp: "5.00",
-      },
-      {
-        code: "137",
-        name: { bn: "রসায়ন", en: "Chemistry" },
-        marks: 84,
-        grade: "A+",
-        gp: "5.00",
-      },
-      {
-        code: "154",
-        name: { bn: "তথ্য ও যোগাযোগ প্রযুক্তি (আইসিটি)", en: "ICT" },
-        marks: 92,
-        grade: "A+",
-        gp: "5.00",
-      },
-    ],
-  },
-};
 
 export const SSC_STATS_DATA: SscStatRow[] = [
   {
@@ -1118,7 +963,7 @@ export const SSC_STATS_DATA: SscStatRow[] = [
   },
 ];
 
-// All 3 Leadership Tabs with complete Profile Box & Name (requirement #17)
+// Leadership Message Tabs (Principal & ICT Cell)
 export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
   {
     key: "principal",
@@ -1136,44 +981,49 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     },
     heading: { bn: "প্রতিষ্ঠান প্রধানের বাণী", en: "Message from the Principal" },
     quote: {
-      bn: "“শ্রদ্ধেয় শিক্ষকবৃন্দ, প্রিয় শিক্ষার্থীবৃন্দ, সম্মানিত অভিভাবক ও সুধীজন—ম্যাকস স্কুল এন্ড কলেজে আপনাদের সবাইকে আন্তরিক স্বাগতম। ২০০৭ সালে প্রতিষ্ঠার পর থেকে আমরা এমন একটি শিক্ষাবান্ধব পরিবেশ গড়ে তুলতে কাজ করছি যেখানে প্রতিটি শিক্ষার্থী জ্ঞান, চরিত্র ও মেধার পূর্ণ বিকাশ ঘটাতে পারে।”",
-      en: "“Dear respected teachers, beloved students, honorable guardians, and distinguished guests—it gives me immense pleasure to welcome you all to MACS School & College. Since our inception in 2007, we have been dedicated to fostering an environment where curiosity thrives, character is built, and every learner achieves their highest potential.”",
+      bn: "আসসালামু আলাইকুম। সম্মানিত অভিভাবকবৃন্দ, প্রিয় শিক্ষক-শিক্ষিকামণ্ডলী এবং আমার স্নেহের শিক্ষার্থীরা, ম্যাকস স্কুল এন্ড কলেজের পক্ষ থেকে আপনাদের সবাইকে জানাই আন্তরিক শুভেচ্ছা ও স্বাগতম। একজন সচেতন অভিভাবক যখন তাঁর সন্তানের জন্য একটি শিক্ষাপ্রতিষ্ঠান নির্বাচন করেন, তখন তিনি শুধু পাঠ্যবইয়ের পড়াশোনার কথা ভাবেন না; তিনি খোঁজেন এমন একটি নিরাপদ ও অনুপ্রেরণাদায়ক পরিবেশ, যেখানে তাঁর সন্তান পরিপূর্ণ মানুষ হিসেবে গড়ে উঠবে। ম্যাকস স্কুল এন্ড কলেজ প্রতিষ্ঠালগ্ন থেকেই সেই লক্ষ্যকে সামনে রেখে কাজ করে যাচ্ছে।",
+      en: "Assalamu Alaikum. Respected guardians, dear teachers, and my beloved students—on behalf of MACS School & College, I extend my heartfelt greetings and welcome to you all. When a conscious guardian chooses an educational institution for their child, they do not think only of textbook studies; they seek a safe and inspiring environment where their child can grow into a complete human being. Since its inception, MACS School & College has been working steadily toward that vision.",
     },
+    fullMessage: [
+      {
+        bn: "আসসালামু আলাইকুম। সম্মানিত অভিভাবকবৃন্দ, প্রিয় শিক্ষক-শিক্ষিকামণ্ডলী এবং আমার স্নেহের শিক্ষার্থীরা, ম্যাকস স্কুল এন্ড কলেজের পক্ষ থেকে আপনাদের সবাইকে জানাই আন্তরিক শুভেচ্ছা ও স্বাগতম।",
+        en: "Assalamu Alaikum. Respected guardians, dear teachers, and my beloved students—on behalf of MACS School & College, I extend my heartfelt greetings and warm welcome to you all.",
+      },
+      {
+        bn: "একজন সচেতন অভিভাবক যখন তাঁর সন্তানের জন্য একটি শিক্ষাপ্রতিষ্ঠান নির্বাচন করেন, তখন তিনি শুধু পাঠ্যবইয়ের পড়াশোনার কথা ভাবেন না; তিনি খোঁজেন এমন একটি নিরাপদ ও অনুপ্রেরণাদায়ক পরিবেশ, যেখানে তাঁর সন্তান পরিপূর্ণ মানুষ হিসেবে গড়ে উঠবে। ম্যাকস স্কুল এন্ড কলেজ প্রতিষ্ঠালগ্ন থেকেই সেই লক্ষ্যকে সামনে রেখে কাজ করে যাচ্ছে। আমরা বিশ্বাস করি, প্রকৃত শিক্ষা কেবল পরীক্ষার খাতায় ভালো নম্বর পাওয়ার মধ্যে সীমাবদ্ধ নয়, বরং মেধা, সৃজনশীলতা ও নৈতিক চরিত্রের সমন্বয়ে একটি আলোকিত ভবিষ্যৎ গড়ে তোলাই আমাদের মূল উদ্দেশ্য।",
+        en: "When a conscious guardian chooses an educational institution for their child, they do not think only of textbook studies; they look for a safe and inspiring environment where their child will grow into a well-rounded human being. MACS School & College has been dedicated to this goal since its very beginning. We believe that true education is not limited to scoring high marks in examinations—rather, building a bright future by combining talent, creativity, and moral character is our core mission.",
+      },
+      {
+        bn: "আপনারা জেনে আনন্দিত হবেন যে, আমাদের সুপরিকল্পিত পাঠদান পদ্ধতি ও শিক্ষকদের নিবিড় তত্ত্বাবধানের ফলে বিগত বছরগুলোতে ম্যাকস স্কুল এন্ড কলেজের শিক্ষার্থীরা অত্যন্ত চমৎকার একাডেমিক ফলাফল অর্জন করেছে। আমাদের প্রতিষ্ঠানের অন্যতম প্রধান শক্তি হলো আমাদের শিক্ষক-শিক্ষিকামণ্ডলী। তাঁরা অত্যন্ত নৈতিক, দায়িত্বশীল এবং স্নেহশীল; প্রতিটি শিক্ষার্থীর প্রতি তাঁদের আন্তরিক ব্যবহার ও মমতাময় আচরণ শিক্ষার্থীদের শেখার আগ্রহকে বহুগুণ বাড়িয়ে দেয়। তবে আমরা শিক্ষার্থীদের কেবল মুখস্থবিদ্যার মধ্যে আটকে রাখি না। সম্প্রতি আমাদের ক্যাম্পাসে আয়োজিত বিজ্ঞান মেলায় শিক্ষার্থীরা যেভাবে নিজেদের উদ্ভাবনী চিন্তা, কৌতূহল এবং বিজ্ঞানমনস্ক প্রতিভার স্বাক্ষর রেখেছে, তা আমাদের জন্য অত্যন্ত গর্বের। পুঁথিগত বিদ্যার পাশাপাশি বাস্তবমুখী জ্ঞান ও সহশিক্ষা কার্যক্রমে আমরা সমান গুরুত্ব দিয়ে থাকি।",
+        en: "You will be pleased to know that through our well-structured teaching methodology and close teacher supervision, MACS School & College students have achieved outstanding academic results over the years. One of our greatest strengths is our faculty—highly ethical, responsible, and affectionate educators whose warm care and encouragement multiply every student's eagerness to learn. Yet we never confine students to rote memorization. The innovative thinking, curiosity, and scientific talent our students showcased at our recent campus Science Fair make us truly proud. Alongside textbook knowledge, we place equal emphasis on practical learning and co-curricular activities.",
+      },
+      {
+        bn: "আধুনিক ও মানসম্মত শিক্ষার পাশাপাশি নৈতিক ও ধর্মীয় মূল্যবোধের চর্চা একজন শিক্ষার্থীকে সৎ ও দায়িত্বশীল নাগরিক হিসেবে গড়ে তোলে। সেই ভাবনা থেকেই আমাদের প্রতিষ্ঠানে প্রতিদিন শিক্ষক ও শিক্ষার্থীদের অংশগ্রহণে জামাতে যোহরের নামাজ আদায়ের নিয়মিত ব্যবস্থা রয়েছে। দৈনিক এই অনুশীলন শিক্ষার্থীদের মধ্যে সময়ানুবর্তিতা, শৃঙ্খলা, পারস্পরিক শ্রদ্ধাবোধ এবং নৈতিক দৃঢ়তা তৈরি করে, যা তাদের সারাজীবনের চলার পথে আলোকবর্তিকা হয়ে থাকে।",
+        en: "Alongside modern quality education, practicing moral and religious values shapes a student into an honest and responsible citizen. Guided by this conviction, our institution arranges daily congregational Zuhr prayers with both teachers and students participating together. This daily practice nurtures punctuality, discipline, mutual respect, and moral strength that serve as a guiding light throughout their lives.",
+      },
+      {
+        bn: "সময়ের সাথে তাল মিলিয়ে ম্যাকস স্কুল এন্ড কলেজ এখন সম্পূর্ণ সফটওয়্যার-বেজড আধুনিক ডিজিটাল প্রতিষ্ঠানে রূপান্তরিত হয়েছে। শিক্ষার্থীদের উপস্থিতি, পরীক্ষার ফলাফল ও একাডেমিক যেকোনো তথ্য এখন প্রযুক্তির মাধ্যমে অভিভাবকদের কাছে সহজেই পৌঁছে যাচ্ছে—এমনকি শিক্ষার্থী বা অভিভাবকগণ চাইলে ঘরে বসেই আমাদের ওয়েবসাইট থেকে যেকোনো সময় নিজেরাই এই তথ্যগুলো দেখে নিতে পারবেন। পাশাপাশি, শিক্ষার্থীদের শতভাগ নিরাপত্তা নিশ্চিত করতে পুরো ক্যাম্পাস ও শ্রেণিকক্ষে সার্বক্ষণিক সিসি ক্যামেরার মাধ্যমে পর্যবেক্ষণ করা হয়। এছাড়া শিক্ষার্থীদের যাতায়াতের ভোগান্তি দূর করতে ও নিরাপদে স্কুলে আসা-যাওয়ার জন্য আমাদের রয়েছে নিজস্ব স্কুল বাসের সুব্যবস্থা, যা অভিভাবকদের দুশ্চিন্তা অনেকটাই লাঘব করে।",
+        en: "Keeping pace with the times, MACS School & College has transformed into a fully software-based modern digital institution. Student attendance, examination results, and academic updates now reach guardians effortlessly through technology—and students or guardians can check these records anytime from home via our website. Furthermore, to ensure complete safety, the entire campus and all classrooms are monitored 24/7 by CCTV cameras. We also operate our own dedicated school bus service for safe and hassle-free commuting, greatly easing parents' worries.",
+      },
+      {
+        bn: "নিয়মিত মূল্যায়ন, ডিজিটাল ও আধুনিক শিক্ষণ পদ্ধতি, প্রতিটি শিক্ষার্থীর প্রতি ব্যক্তিগত যত্ন এবং নিরাপদ ও শৃঙ্খলাবদ্ধ পরিবেশ—এই সবকিছুই ম্যাকস স্কুল এন্ড কলেজকে অন্যান্য শিক্ষাপ্রতিষ্ঠান থেকে স্বতন্ত্র ও অনন্য করে তুলেছে।",
+        en: "Regular assessment, digital and modern teaching methods, individual attention to every learner, and a safe, disciplined environment—all of these set MACS School & College apart as a distinctive and exceptional institution.",
+      },
+      {
+        bn: "আসন্ন নতুন শিক্ষাবর্ষে আপনাদের সন্তানের মেধা ও নৈতিকতার সঠিক বিকাশ ঘটাতে ম্যাকস স্কুল এন্ড কলেজ পরিবার প্রস্তুত। আমি আপনাদের সবাইকে আমাদের ক্যাম্পাস পরিদর্শনের এবং সন্তানের উজ্জ্বল ভবিষ্যৎ নির্মাণে আমাদের সাথে যুক্ত হওয়ার আন্তরিক আহ্বান জানাচ্ছি। আসুন, আমরা সবাই মিলে আগামী দিনের যোগ্য, দক্ষ ও আদর্শ প্রজন্ম গড়ে তুলি।",
+        en: "The MACS School & College family is ready to nurture your child's intellect and moral growth in the upcoming academic year. I warmly invite you all to visit our campus and join us in building a bright future for your child. Together, let us raise a capable, skilled, and exemplary generation for tomorrow.",
+      },
+      {
+        bn: "সবাইকে অনেক ধন্যবাদ। আসসালামু আলাইকুম।",
+        en: "Thank you all very much. Assalamu Alaikum.",
+      },
+    ],
     signature: {
       bn: "— নুরুল ইসলাম (এমবিএ), প্রিন্সিপাল, ম্যাকস স্কুল এন্ড কলেজ, জালালপুর, পাবনা সদর, পাবনা।",
       en: "— Nurul Islam (MBA), Principal, MACS School & College, Jalalpur, Pabna Sadar, Pabna.",
     },
     cardGradient: "from-emerald-brand-900 to-emerald-brand-700",
     avatarAccent: "#065F46",
-  },
-  {
-    key: "president",
-    tabLabel: { bn: "সভাপতির বাণী", en: "President's Message" },
-    badge: { bn: "চেয়ারম্যান", en: "Chairman" },
-    name: { bn: "মোঃ আব্দুর রহমান", en: "Md. Abdur Rahman" },
-    qualification: {
-      bn: "সভাপতি, পরিচালনা পর্ষদ (২০০৭ থেকে)",
-      en: "Chairman, Governing Body (Since 2007)",
-    },
-    tenure: { bn: "২০০৭ - বর্তমান", en: "2007 - Present" },
-    institution: {
-      bn: "ম্যাকস স্কুল এন্ড কলেজ",
-      en: "MACS School & College",
-    },
-    heading: {
-      bn: "সভাপতির বাণী — পরিচালনা পর্ষদ",
-      en: "Message from the Governing Body President",
-    },
-    quote: {
-      bn: "“শিক্ষাই জাতির মেরুদণ্ড। জালালপুর ও পাবনা সদরের শিক্ষার্থীদের আধুনিক ও যুগোপযোগী শিক্ষায় শিক্ষিত করার মহান ব্রত নিয়ে ২০০৭ সালে ম্যাকস স্কুল এন্ড কলেজ প্রতিষ্ঠিত হয়েছে। পরিচালনা পর্ষদ, শিক্ষক ও অভিভাবকদের সম্মিলিত প্রচেষ্টায় প্রতিষ্ঠানটি উত্তরোত্তর সাফল্যের শিখরে এগিয়ে যাচ্ছে।”",
-      en: "“Education is the backbone of a nation. MACS School & College was founded in 2007 with the noble vision of delivering modern, value-driven education to students in Jalalpur and Pabna Sadar. Through the joint dedication of our governing body, teachers, and guardians, we continue rising toward excellence.”",
-    },
-    signature: {
-      bn: "— মোঃ আব্দুর রহমান, সভাপতি, পরিচালনা পর্ষদ, ম্যাকস স্কুল এন্ড কলেজ, জালালপুর, পাবনা।",
-      en: "— Md. Abdur Rahman, Chairman, Governing Body, MACS School & College, Jalalpur, Pabna.",
-    },
-    cardGradient: "from-emerald-brand-950 via-emerald-brand-800 to-teal-800",
-    avatarAccent: "#047857",
   },
   {
     key: "ict",
@@ -1203,165 +1053,6 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     },
     cardGradient: "from-slate-900 via-emerald-brand-900 to-emerald-brand-800",
     avatarAccent: "#033629",
-  },
-];
-
-export const PRINCIPALS_DATA: PrincipalRecord[] = [
-  {
-    serial: "1",
-    name: { bn: "নুরুল ইসলাম", en: "Nurul Islam" },
-    qualification: { bn: "এমবিএ", en: "MBA" },
-    designation: { bn: "প্রিন্সিপাল", en: "Principal" },
-    tenure: { bn: "০১/১২/২০০৭ - বর্তমান", en: "01/12/2007 - Present" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-];
-
-export const PRESIDENTS_DATA: PresidentRecord[] = [
-  {
-    serial: "1",
-    name: {
-      bn: "মোঃ আব্দুর রহমান (সভাপতি, পরিচালনা পর্ষদ)",
-      en: "Md. Abdur Rahman (Chairman, Governing Body)",
-    },
-    tenure: { bn: "২০০৭ - বর্তমান", en: "2007 - Present" },
-    status: { bn: "দায়িত্বরত", en: "Serving" },
-  },
-];
-
-// Detailed Teachers & Staff Directory Table (requirement #8)
-export const STAFF_MEMBERS_DATA: StaffMember[] = [
-  {
-    id: "st-1",
-    serial: "০১",
-    name: { bn: "নুরুল ইসলাম", en: "Nurul Islam" },
-    qualification: { bn: "এমবিএ", en: "MBA" },
-    roleType: "teacher",
-    designation: { bn: "প্রিন্সিপাল", en: "Principal" },
-    departmentOrClass: { bn: "সকল শ্রেণি (প্রশাসনিক ও একাডেমিক)", en: "All Classes (Admin & Academic)" },
-    subjectOrDuty: { bn: "প্রতিষ্ঠান প্রধান ও একাডেমিক তত্ত্বাবধান", en: "Head of Institution & Supervision" },
-    joined: { bn: "০১/১২/২০০৭", en: "01/12/2007" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-  {
-    id: "st-2",
-    serial: "০২",
-    name: { bn: "মোঃ রফিকুল ইসলাম", en: "Md. Rafiqul Islam" },
-    qualification: { bn: "এমএসসি (গণিত)", en: "M.Sc (Mathematics)" },
-    roleType: "teacher",
-    designation: { bn: "সিনিয়র শিক্ষক", en: "Senior Teacher" },
-    departmentOrClass: { bn: "শ্রেণি ৮ম – ১০ম (বিজ্ঞান)", en: "Class 8 – 10 (Science)" },
-    subjectOrDuty: { bn: "উচ্চতর গণিত ও সাধারণ গণিত", en: "Higher & General Mathematics" },
-    joined: { bn: "১৫/০১/২০১০", en: "15/01/2010" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-  {
-    id: "st-3",
-    serial: "০৩",
-    name: { bn: "ফারহানা ইয়াসমিন", en: "Farhana Yasmin" },
-    qualification: { bn: "এমএ (ইংরেজি)", en: "M.A (English)" },
-    roleType: "teacher",
-    designation: { bn: "সিনিয়র শিক্ষক", en: "Senior Teacher" },
-    departmentOrClass: { bn: "শ্রেণি ৬ষ্ঠ – ১০ম", en: "Class 6 – 10" },
-    subjectOrDuty: { bn: "ইংরেজি প্রথম ও দ্বিতীয় পত্র", en: "English 1st & 2nd Paper" },
-    joined: { bn: "০১/০৩/২০১২", en: "01/03/2012" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-  {
-    id: "st-4",
-    serial: "০৪",
-    name: { bn: "মোঃ কামরুল হাসান", en: "Md. Kamrul Hasan" },
-    qualification: { bn: "এমএসসি (পদার্থবিজ্ঞান)", en: "M.Sc (Physics)" },
-    roleType: "teacher",
-    designation: { bn: "সহকারী শিক্ষক", en: "Assistant Teacher" },
-    departmentOrClass: { bn: "শ্রেণি ৯ম – ১২শ (বিজ্ঞান)", en: "Class 9 – 12 (Science)" },
-    subjectOrDuty: { bn: "পদার্থবিজ্ঞান ও বিজ্ঞান ল্যাব", en: "Physics & Science Lab" },
-    joined: { bn: "১০/০৭/২০১৫", en: "10/07/2015" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-  {
-    id: "st-5",
-    serial: "০৫",
-    name: { bn: "তাসলিমা খাতুন", en: "Taslima Khatun" },
-    qualification: { bn: "এমএ (বাংলা)", en: "M.A (Bangla)" },
-    roleType: "teacher",
-    designation: { bn: "সহকারী শিক্ষক", en: "Assistant Teacher" },
-    departmentOrClass: { bn: "শ্রেণি ১ম – ৫ম (প্রাথমিক শাখা)", en: "Class 1 – 5 (Primary Wing)" },
-    subjectOrDuty: { bn: "বাংলা, নৈতিক শিক্ষা ও শ্রেণি শিক্ষক", en: "Bangla, Ethics & Class Teacher" },
-    joined: { bn: "০৫/০২/২০১৬", en: "05/02/2016" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-  {
-    id: "st-6",
-    serial: "০৬",
-    name: { bn: "মোঃ মাহমুদুল হাসান", en: "Md. Mahmudul Hasan" },
-    qualification: { bn: "বিএসসি ইন সিএসই", en: "B.Sc in CSE" },
-    roleType: "teacher",
-    designation: { bn: "আইসিটি শিক্ষক ও কো-অর্ডিনেটর", en: "ICT Teacher & Coordinator" },
-    departmentOrClass: { bn: "শ্রেণি ৬ষ্ঠ – ১২শ ও আইসিটি ল্যাব", en: "Class 6 – 12 & ICT Lab" },
-    subjectOrDuty: { bn: "তথ্য ও যোগাযোগ প্রযুক্তি (আইসিটি)", en: "ICT & Digital Campus Cell" },
-    joined: { bn: "০১/০৬/২০১৮", en: "01/06/2018" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-  {
-    id: "st-7",
-    serial: "০৭",
-    name: { bn: "নাজমুল হক", en: "Nazmul Haque" },
-    qualification: { bn: "এমবিএস (হিসাববিজ্ঞান)", en: "MBS (Accounting)" },
-    roleType: "staff",
-    designation: { bn: "হিসাবরক্ষক ও অফিস সহকারী", en: "Accountant & Office Assistant" },
-    departmentOrClass: { bn: "প্রশাসনিক ও হিসাব শাখা", en: "Accounts & Administration Office" },
-    subjectOrDuty: { bn: "শিক্ষার্থী বেতন, ভর্তি ফর্ম ও হিসাব সংরক্ষণ", en: "Tuition Fees, Admission & Accounts" },
-    joined: { bn: "১২/০৪/২০১৩", en: "12/04/2013" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-  {
-    id: "st-8",
-    serial: "০৮",
-    name: { bn: "মোঃ সোহেল রানা", en: "Md. Sohel Rana" },
-    qualification: { bn: "ডিপ্লোমা ইন কম্পিউটার", en: "Diploma in Computer" },
-    roleType: "staff",
-    designation: { bn: "ল্যাব সহায়ক (আইসিটি ও বিজ্ঞান)", en: "Lab Assistant (ICT & Science)" },
-    departmentOrClass: { bn: "কম্পিউটার ও বিজ্ঞান ল্যাব ভবন", en: "Computer & Science Lab Block" },
-    subjectOrDuty: { bn: "মাল্টিমিডিয়া প্রজেক্টর ও ল্যাব রক্ষণাবেক্ষণ", en: "Multimedia & Lab Maintenance" },
-    joined: { bn: "২০/০৮/২০১৯", en: "20/08/2019" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-  {
-    id: "st-9",
-    serial: "০৯",
-    name: { bn: "মোঃ আজিজুল হাকিম", en: "Md. Azizul Hakim" },
-    qualification: { bn: "এইচএসসি", en: "HSC" },
-    roleType: "staff",
-    designation: { bn: "অফিস সহায়ক ও ক্যাম্পাস তত্ত্বাবধায়ক", en: "Office Support & Campus Caretaker" },
-    departmentOrClass: { bn: "মূল ভবন ও নিরাপত্তা গেট", en: "Main Building & Security Gate" },
-    subjectOrDuty: { bn: "ক্যাম্পাস নিরাপত্তা, শৃঙ্খলা ও দাপ্তরিক সহায়তা", en: "Campus Security & Office Support" },
-    joined: { bn: "০১/০১/২০১১", en: "01/01/2011" },
-    status: { bn: "কর্মরত", en: "Active" },
-  },
-];
-
-export const APPROVAL_CODE_CARDS: ApprovalCodeCard[] = [
-  {
-    id: "code-inst",
-    label: { bn: "ইনস্টিটিউট কোড", en: "Institute Code" },
-    value: { bn: "T374I1S1000", en: "T374I1S1000" },
-    highlighted: true,
-  },
-  {
-    id: "code-est",
-    label: { bn: "স্থাপিত", en: "Established" },
-    value: { bn: "২০০৭ (2007)", en: "2007" },
-  },
-  {
-    id: "code-eiin",
-    label: { bn: "ইআইআইএন নং", en: "EIIN No" },
-    value: { bn: "বোর্ড অনুমোদিত", en: "Board Approved" },
-  },
-  {
-    id: "code-board",
-    label: { bn: "স্কুল ও কলেজ কোড", en: "Education Board" },
-    value: { bn: "রাজশাহী শিক্ষা বোর্ড", en: "Rajshahi Education Board" },
   },
 ];
 
@@ -1470,10 +1161,10 @@ export const DOWNLOAD_CATEGORIES: DownloadCategory[] = [
       {
         id: "dl-1-a",
         title: {
-          bn: "প্রাথমিক শাখা (১ম–৫ম শ্রেণি) ভর্তি নিবন্ধন ফর্ম",
-          en: "Primary Wing (Class 1–5) Admission Registration Form",
+          bn: "প্লে থেকে দশম শ্রেণি ভর্তি নিবন্ধন ফর্ম",
+          en: "Play to Class 10 Admission Registration Form",
         },
-        classOrGroup: { bn: "শ্রেণি ১ম – ৫ম", en: "Class 1 – 5" },
+        classOrGroup: { bn: "প্লে – ১০ম শ্রেণি", en: "Play – Class 10" },
         publishedDate: { bn: "০২ ডিসেম্বর ২০২৫", en: "02 Dec 2025" },
         meta: { bn: "PDF • 420 KB", en: "PDF • 420 KB" },
         fileType: "PDF",
@@ -1545,7 +1236,7 @@ export const DOWNLOAD_CATEGORIES: DownloadCategory[] = [
           bn: "আইসিটি: নাম্বার সিস্টেম ও ডিজিটাল ডিভাইস",
           en: "ICT: Number Systems & Digital Devices",
         },
-        classOrGroup: { bn: "একাদশ – দ্বাদশ শ্রেণি", en: "Class 11 – 12" },
+        classOrGroup: { bn: "নবম – দশম শ্রেণি", en: "Class 9 – 10" },
         publishedDate: { bn: "১০ নভেম্বর ২০২৫", en: "10 Nov 2025" },
         meta: { bn: "ভিডিও • ৩৪ মিনিট", en: "Video • 34 min" },
         fileType: "VIDEO",
@@ -1638,8 +1329,8 @@ export const DOWNLOAD_CATEGORIES: DownloadCategory[] = [
       {
         id: "dl-5-a",
         title: {
-          bn: "প্রাথমিক শাখা (১ম–৫ম শ্রেণি) নিয়মিত ক্লাস রুটিন",
-          en: "Primary Wing (Class 1–5) Regular Class Routine",
+          bn: "প্রাথমিক শাখা (প্লে–৫ম শ্রেণি) নিয়মিত ক্লাস রুটিন",
+          en: "Primary Wing (Play–Class 5) Regular Class Routine",
         },
         classOrGroup: { bn: "প্রভাতী শাখা", en: "Morning Shift" },
         publishedDate: { bn: "১০ জানুয়ারি ২০২৫", en: "10 Jan 2025" },
@@ -1650,8 +1341,8 @@ export const DOWNLOAD_CATEGORIES: DownloadCategory[] = [
       {
         id: "dl-5-b",
         title: {
-          bn: "মাধ্যমিক ও কলেজ শাখা (৬ষ্ঠ–১২শ) ক্লাস রুটিন",
-          en: "Secondary & College (Class 6–12) Class Routine",
+          bn: "মাধ্যমিক শাখা (৬ষ্ঠ–১০ম শ্রেণি) ক্লাস রুটিন",
+          en: "Secondary Wing (Class 6–10) Class Routine",
         },
         classOrGroup: { bn: "দিবা শাখা", en: "Day Shift" },
         publishedDate: { bn: "১০ জানুয়ারি ২০২৫", en: "10 Jan 2025" },
@@ -1674,10 +1365,10 @@ export const DOWNLOAD_CATEGORIES: DownloadCategory[] = [
       {
         id: "dl-6-a",
         title: {
-          bn: "বার্ষিক পরীক্ষার চূড়ান্ত সময়সূচি (১ম–৯ম শ্রেণি)",
-          en: "Final Annual Examination Routine (Class 1–9)",
+          bn: "বার্ষিক পরীক্ষার চূড়ান্ত সময়সূচি (প্লে–১০ম শ্রেণি)",
+          en: "Final Annual Examination Routine (Play–Class 10)",
         },
-        classOrGroup: { bn: "শ্রেণি ১ম – ৯ম", en: "Class 1 – 9" },
+        classOrGroup: { bn: "প্লে – ১০ম শ্রেণি", en: "Play – Class 10" },
         publishedDate: { bn: "১৫ নভেম্বর ২০২৫", en: "15 Nov 2025" },
         meta: { bn: "PDF • 290 KB", en: "PDF • 290 KB" },
         fileType: "PDF",

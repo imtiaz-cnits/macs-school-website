@@ -402,8 +402,8 @@ export function NewsAndNoticeSection({
                     </p>
                     <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 truncate">
                       {isBn
-                        ? "প্রথম থেকে পঞ্চম শ্রেণি পর্যন্ত অনলাইন ফর্মফিলাপ"
-                        : "Online form fill-up open for Class 1 to Class 5"}
+                        ? "প্লে থেকে দশম শ্রেণি পর্যন্ত অনলাইন ফর্মফিলাপ"
+                        : "Online form fill-up open for Play to Class 10"}
                     </p>
                   </div>
                   <button

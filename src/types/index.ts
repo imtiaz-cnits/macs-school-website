@@ -7,11 +7,7 @@ export interface LocalizedText {
 
 export type NoticeCategory = "all" | "important" | "holiday" | "exam" | "others";
 
-export type ResultCategoryKey = "board" | "admission" | "institute" | "online";
-
-export type MessageTabKey = "principal" | "president" | "ict";
-
-export type RecordTabKey = "principals" | "presidents" | "staff" | "codes";
+export type MessageTabKey = "principal" | "ict";
 
 export type GalleryCategory = "all" | "photo" | "video";
 
@@ -101,30 +97,6 @@ export interface NoticeItem {
   downloadUrl?: string;
 }
 
-export interface SubjectMark {
-  code: string;
-  name: LocalizedText;
-  marks: number;
-  grade: string;
-  gp: string;
-}
-
-export interface StudentResult {
-  name: LocalizedText;
-  roll: string;
-  gpa: string;
-  grade: string;
-  status: LocalizedText;
-  subjects: SubjectMark[];
-}
-
-export interface MarksheetViewData {
-  categoryKey: ResultCategoryKey;
-  className: string;
-  year: string;
-  student: StudentResult;
-}
-
 export interface SscStatRow {
   id: string;
   exam: string;
@@ -158,46 +130,11 @@ export interface LeadershipProfile {
   institution: LocalizedText;
   heading: LocalizedText;
   quote: LocalizedText;
+  fullMessage?: LocalizedText[];
   signature: LocalizedText;
   cardGradient: string;
   avatarAccent: string;
   photoUrl?: string;
-}
-
-export interface PrincipalRecord {
-  serial: string;
-  name: LocalizedText;
-  qualification: LocalizedText;
-  designation: LocalizedText;
-  tenure: LocalizedText;
-  status: LocalizedText;
-}
-
-export interface PresidentRecord {
-  serial: string;
-  name: LocalizedText;
-  tenure: LocalizedText;
-  status: LocalizedText;
-}
-
-export interface StaffMember {
-  id: string;
-  serial: string;
-  name: LocalizedText;
-  qualification: LocalizedText;
-  roleType: "teacher" | "staff";
-  designation: LocalizedText;
-  departmentOrClass: LocalizedText;
-  subjectOrDuty: LocalizedText;
-  joined: LocalizedText;
-  status: LocalizedText;
-}
-
-export interface ApprovalCodeCard {
-  id: string;
-  label: LocalizedText;
-  value: LocalizedText;
-  highlighted?: boolean;
 }
 
 export interface GalleryItem {

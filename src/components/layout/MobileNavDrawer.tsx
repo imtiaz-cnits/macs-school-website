@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
-  Download,
   ExternalLink,
   FilePenLine,
   Home,
@@ -44,9 +43,7 @@ export function MobileNavDrawer() {
     openInfoModal,
     isStudentLoggedIn,
     setActiveMessageTab,
-    setActiveRecordTab,
     setActiveGalleryCat,
-    setActiveResultCat,
   } = useSiteUI();
 
   const [openGroup, setOpenGroup] = useState<AccordionKey>(null);
@@ -187,21 +184,14 @@ export function MobileNavDrawer() {
                           ? `ভর্তির তথ্য (${session.bn} শিক্ষাবর্ষ)`
                           : `Admission Info (${session.en} Session)`,
                         description: isBn
-                          ? "প্রথম থেকে পঞ্চম শ্রেণি পর্যন্ত ভর্তি সংক্রান্ত যোগ্যতা, আসন সংখ্যা, প্রয়োজনীয় কাগজপত্র ও ভর্তি পরীক্ষার সময়সূচি।"
-                          : "Eligibility, seats, documents, and test schedule for Class 1 to Class 5.",
+                          ? "প্লে থেকে দশম শ্রেণি পর্যন্ত ভর্তি সংক্রান্ত যোগ্যতা, আসন সংখ্যা, প্রয়োজনীয় কাগজপত্র ও ভর্তি পরীক্ষার সময়সূচি।"
+                          : "Eligibility, seats, documents, and test schedule for Play to Class 10.",
                       })
                     }
                     className="block w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
                     • {isBn ? "ভর্তির তথ্য" : "Admission Info"}
                   </button>
-                  <Link
-                    href="/#downloads-links-hub"
-                    onClick={closeMobileMenu}
-                    className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
-                  >
-                    • {isBn ? "ভর্তির আবেদন ফর্ম" : "Admission Form"}
-                  </Link>
                   <button
                     type="button"
                     onClick={openAdmissionModal}
@@ -294,16 +284,6 @@ export function MobileNavDrawer() {
                   <Link
                     href="/#institutional-records"
                     onClick={() => {
-                      setActiveMessageTab("president");
-                      closeMobileMenu();
-                    }}
-                    className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
-                  >
-                    • {isBn ? "সভাপতির বাণী" : "President's Message"}
-                  </Link>
-                  <Link
-                    href="/#institutional-records"
-                    onClick={() => {
                       setActiveMessageTab("ict");
                       closeMobileMenu();
                     }}
@@ -312,31 +292,14 @@ export function MobileNavDrawer() {
                     • {isBn ? "আই সি টি এর বাণী" : "ICT Cell Message"}
                   </Link>
                   <Link
-                    href="/#institutional-records"
+                    href="/#result-search-section"
                     onClick={() => {
-                      setActiveRecordTab("staff");
+                      selectNavKey("results");
                       closeMobileMenu();
                     }}
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
-                    • {isBn ? "শিক্ষক-কর্মচারী পরিচিতি" : "Teachers & Staff"}
-                  </Link>
-                  <Link
-                    href="/#institutional-records"
-                    onClick={() => {
-                      setActiveRecordTab("codes");
-                      closeMobileMenu();
-                    }}
-                    className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
-                  >
-                    • {isBn ? "অনুমোদন সংক্রান্ত তথ্য" : "Approval & Codes"}
-                  </Link>
-                  <Link
-                    href="/#ssc-success"
-                    onClick={closeMobileMenu}
-                    className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
-                  >
-                    • {isBn ? "অর্জন ও কৃতি শিক্ষার্থীরা" : "SSC Achievements"}
+                    • {isBn ? "অর্জন ও কৃতি শিক্ষার্থীরা" : "Achievements & Results"}
                   </Link>
                 </div>
               </div>
@@ -439,42 +402,22 @@ export function MobileNavDrawer() {
                   <Link
                     href="/#result-search-section"
                     onClick={() => {
-                      setActiveResultCat("board");
+                      selectNavKey("results");
                       closeMobileMenu();
                     }}
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
-                    • {isBn ? "বোর্ড পরীক্ষা ফলাফল" : "Board Exam Results"}
+                    • {isBn ? "ফলাফল অনুসন্ধান" : "Result Search"}
                   </Link>
                   <Link
-                    href="/#result-search-section"
+                    href={isStudentLoggedIn ? "/portal" : "/login"}
                     onClick={() => {
-                      setActiveResultCat("admission");
+                      selectNavKey("login");
                       closeMobileMenu();
                     }}
                     className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
                   >
-                    • {isBn ? "ভর্তি পরীক্ষা ফলাফল" : "Admission Results"}
-                  </Link>
-                  <Link
-                    href="/#result-search-section"
-                    onClick={() => {
-                      setActiveResultCat("institute");
-                      closeMobileMenu();
-                    }}
-                    className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
-                  >
-                    • {isBn ? "প্রতিষ্ঠানের পরীক্ষা ফলাফল" : "Institute Exam Results"}
-                  </Link>
-                  <Link
-                    href="/#result-search-section"
-                    onClick={() => {
-                      setActiveResultCat("online");
-                      closeMobileMenu();
-                    }}
-                    className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
-                  >
-                    • {isBn ? "অনলাইন পরীক্ষা ফলাফল" : "Online Exam Results"}
+                    • {isBn ? "শিক্ষার্থী পোর্টাল" : "Student Portal"}
                   </Link>
                 </div>
               </div>
@@ -598,8 +541,8 @@ export function MobileNavDrawer() {
           </Link>
         </nav>
 
-        {/* Drawer Bottom Quick Actions */}
-        <div className="p-4 border-t border-slate-200 bg-slate-50 space-y-2 shrink-0">
+        {/* Drawer Bottom Quick Action */}
+        <div className="p-4 border-t border-slate-200 bg-slate-50 shrink-0">
           <button
             type="button"
             onClick={openAdmissionModal}
@@ -608,14 +551,6 @@ export function MobileNavDrawer() {
             <FilePenLine className="w-4 h-4" />
             <span>{tText(UI_LABELS.nav.onlineForm, language)}</span>
           </button>
-          <Link
-            href="/#downloads-links-hub"
-            onClick={closeMobileMenu}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-emerald-brand-700 text-emerald-brand-800 hover:bg-emerald-brand-50 bg-white font-heading font-bold text-sm transition-colors"
-          >
-            <Download className="w-4 h-4 shrink-0" />
-            <span>{tText(UI_LABELS.nav.formDownload, language)}</span>
-          </Link>
         </div>
       </aside>
     </div>

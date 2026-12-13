@@ -41,7 +41,7 @@ const LIQUID_CTA_SHIMMER =
   "relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 after:content-[''] after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:w-[45%] after:bg-gradient-to-r after:from-transparent after:via-white/40 after:to-transparent after:-translate-x-[140%] after:-skew-x-12 hover:after:animate-liquid-shimmer";
 
 const TARGET_EST_YEAR = 2007;
-const TARGET_STUDENTS = 1200;
+const TARGET_STUDENTS = 700;
 const TARGET_PASS_RATE = 98;
 
 export function HeroSection() {

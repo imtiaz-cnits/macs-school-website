@@ -5,6 +5,8 @@ import {
   buildSafeMediaProxyUrl,
   filterRevalidatePayload,
   normalizeAllowedMediaMime,
+  normalizeResultIdentifier,
+  sanitizePdfFilename,
   signErpRequest,
   validateMediaRequestPath,
   verifyRevalidateWebhook,
@@ -185,5 +187,65 @@ describe("Phase 1B Server-to-Server Security & Contract Verification", () => {
     assert.equal(filtered.mode, "expire");
     assert.deepEqual(filtered.tags, ["notices", "ticker"]);
     assert.deepEqual(filtered.paths, ["/", "/notices"]);
+
+    // Verify `results-filters` tag is whitelisted for on-demand public result filter revalidation
+    const resultsFiltered = filterRevalidatePayload({
+      tags: ["results-filters", "invalid-tag"],
+      mode: "expire",
+      paths: ["/", "/portal"],
+    });
+    assert.ok(resultsFiltered);
+    assert.equal(resultsFiltered.mode, "expire");
+    assert.deepEqual(resultsFiltered.tags, ["results-filters"]);
+    assert.deepEqual(resultsFiltered.paths, ["/"]);
+  });
+
+  it("normalizeResultIdentifier converts Bangla digits cleanly and rejects unsafe/invalid strings", () => {
+    assert.equal(normalizeResultIdentifier("১"), "1");
+    assert.equal(normalizeResultIdentifier("  ০১২৩৪৫৬৭৮৯  "), "0123456789");
+    assert.equal(normalizeResultIdentifier(" 24120p00057 "), "24120P00057");
+    assert.equal(normalizeResultIdentifier("MACS-2026-01"), "MACS-2026-01");
+
+    // Invalid inputs rejected
+    assert.equal(normalizeResultIdentifier(""), "");
+    assert.equal(normalizeResultIdentifier("   "), "");
+    assert.equal(normalizeResultIdentifier(null), "");
+    assert.equal(normalizeResultIdentifier("1; DROP TABLE"), "");
+    assert.equal(normalizeResultIdentifier("../secret"), "");
+    assert.equal(normalizeResultIdentifier("A".repeat(33)), "");
+  });
+
+  it("sanitizePdfFilename allows clean PDF filenames and blocks path traversal and header injection", () => {
+    assert.equal(
+      sanitizePdfFilename(
+        'inline; filename="MACS_Progress_Report_24120P00057_1st_Term_Exam_2026.pdf"',
+      ),
+      "MACS_Progress_Report_24120P00057_1st_Term_Exam_2026.pdf",
+    );
+    assert.equal(
+      sanitizePdfFilename("attachment; filename=report_01.pdf"),
+      "report_01.pdf",
+    );
+
+    const fallback = "MACS_Academic_Progress_Report.pdf";
+    assert.equal(sanitizePdfFilename(null), fallback);
+    assert.equal(
+      sanitizePdfFilename('inline; filename="../../etc/passwd.pdf"'),
+      fallback,
+    );
+    assert.equal(
+      sanitizePdfFilename('inline; filename="foo\\bar.pdf"'),
+      fallback,
+    );
+    assert.equal(
+      sanitizePdfFilename(
+        'inline; filename="ok.pdf"\r\nX-Injected: evil',
+      ),
+      fallback,
+    );
+    assert.equal(
+      sanitizePdfFilename('inline; filename="evil\0.pdf"'),
+      fallback,
+    );
   });
 });
