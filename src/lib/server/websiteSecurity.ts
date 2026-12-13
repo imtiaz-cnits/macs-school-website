@@ -343,10 +343,16 @@ export function normalizeAllowedStudentPhotoMime(
 
 /**
  * Safely extract and validate a client IPv4/IPv6 address from incoming headers.
+ * Prefers Cloudflare `cf-connecting-ip`, then `x-forwarded-for`, then `x-real-ip`.
  */
 export function extractClientIpFromHeaders(
   headers: Pick<Headers, "get">,
 ): string | undefined {
+  const cfIp = (headers.get("cf-connecting-ip") ?? "").trim();
+  if (cfIp !== "" && isIP(cfIp) !== 0) {
+    return cfIp;
+  }
+
   const forwardedFor = headers.get("x-forwarded-for");
   if (forwardedFor) {
     const firstHop = forwardedFor.split(",")[0]?.trim() ?? "";
@@ -363,14 +369,103 @@ export function extractClientIpFromHeaders(
   return undefined;
 }
 
+function parseCfVisitorProto(raw: string | null): "http:" | "https:" | "" {
+  if (!raw) {
+    return "";
+  }
+
+  try {
+    const parsed = JSON.parse(raw) as { scheme?: unknown };
+    if (parsed?.scheme === "https") return "https:";
+    if (parsed?.scheme === "http") return "http:";
+  } catch {
+    // Ignore malformed cf-visitor header
+  }
+
+  return "";
+}
+
+function normalizeHostForProtocol(rawHost: string, protocol: string): string {
+  const lower = rawHost.trim().toLowerCase();
+  if (protocol === "https:" && lower.endsWith(":443")) {
+    return lower.slice(0, -4);
+  }
+  if (protocol === "http:" && lower.endsWith(":80")) {
+    return lower.slice(0, -3);
+  }
+  return lower;
+}
+
+function parseConfiguredOrigins(rawOrigins?: readonly string[]): Set<string> {
+  const allowed = new Set<string>();
+  if (!rawOrigins) return allowed;
+
+  for (const item of rawOrigins) {
+    for (const part of item.split(",")) {
+      const trimmed = part.trim();
+      if (!trimmed) continue;
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          allowed.add(
+            `${parsed.protocol}//${normalizeHostForProtocol(parsed.host, parsed.protocol)}`,
+          );
+        }
+      } catch {
+        // Ignore unparseable env origin entries
+      }
+    }
+  }
+
+  return allowed;
+}
+
+function isMatchingSameOriginUrl(
+  parsedCandidate: URL,
+  expectedHost: string,
+  expectedProto: string,
+  configuredOrigins: Set<string>,
+): boolean {
+  const proto = parsedCandidate.protocol.toLowerCase();
+  if (proto !== "http:" && proto !== "https:") {
+    return false;
+  }
+
+  const normalizedCandidateHost = normalizeHostForProtocol(
+    parsedCandidate.host,
+    proto,
+  );
+  const normalizedCandidateOrigin = `${proto}//${normalizedCandidateHost}`;
+
+  if (configuredOrigins.has(normalizedCandidateOrigin)) {
+    return true;
+  }
+
+  const normalizedExpectedHost = normalizeHostForProtocol(expectedHost, proto);
+  if (normalizedCandidateHost !== normalizedExpectedHost) {
+    return false;
+  }
+
+  // Strictly block HTTPS -> HTTP protocol downgrades when proxy reports HTTPS.
+  if (expectedProto === "https:" && proto !== "https:") {
+    return false;
+  }
+
+  // Allow HTTPS origin when TLS terminates at a reverse proxy (Nginx/aaPanel/Cloudflare)
+  // that forwards internal loopback traffic to Next.js over HTTP without X-Forwarded-Proto.
+  return true;
+}
+
 /**
  * Strict same-origin CSRF check for state-changing BFF routes (login/logout).
- * Requires a matching Origin (preferred) or Referer host & protocol, and rejects
- * cross-site fetch metadata or sandboxed `Origin: null`.
+ * Requires a matching Origin (preferred) or Referer host, rejects cross-site
+ * fetch metadata, sandboxed `Origin: null`, and HTTPS -> HTTP downgrades, while
+ * remaining compatible with TLS-terminating reverse proxies (Nginx/aaPanel/Cloudflare).
  */
 export function isSameOriginHeaders(
   headers: Pick<Headers, "get">,
   requestUrl?: string,
+  allowedOrigins?: readonly string[],
 ): boolean {
   const secFetchSite = (headers.get("sec-fetch-site") ?? "")
     .trim()
@@ -397,18 +492,24 @@ export function isSameOriginHeaders(
   }
 
   const expectedHost = (forwardedHost || hostHeader || fallbackHost).toLowerCase();
-  if (expectedHost === "") {
+  const configuredOrigins = parseConfiguredOrigins(allowedOrigins);
+  if (expectedHost === "" && configuredOrigins.size === 0) {
     return false;
   }
 
+  const cfProto = parseCfVisitorProto(headers.get("cf-visitor"));
   const forwardedProtoRaw = (headers.get("x-forwarded-proto") ?? "")
     .split(",")[0]
     ?.trim()
     .toLowerCase();
-  const expectedProto =
+  const forwardedProto =
     forwardedProtoRaw === "http" || forwardedProtoRaw === "https"
       ? `${forwardedProtoRaw}:`
-      : fallbackProto;
+      : "";
+  const expectedProto =
+    cfProto === "https:" || forwardedProto === "https:"
+      ? "https:"
+      : cfProto || forwardedProto || fallbackProto;
 
   const originHeader = (headers.get("origin") ?? "").trim();
   if (originHeader !== "") {
@@ -418,13 +519,12 @@ export function isSameOriginHeaders(
 
     try {
       const parsedOrigin = new URL(originHeader);
-      if (parsedOrigin.host.toLowerCase() !== expectedHost) {
-        return false;
-      }
-      if (expectedProto && parsedOrigin.protocol !== expectedProto) {
-        return false;
-      }
-      return true;
+      return isMatchingSameOriginUrl(
+        parsedOrigin,
+        expectedHost,
+        expectedProto,
+        configuredOrigins,
+      );
     } catch {
       return false;
     }
@@ -434,13 +534,12 @@ export function isSameOriginHeaders(
   if (refererHeader !== "") {
     try {
       const parsedReferer = new URL(refererHeader);
-      if (parsedReferer.host.toLowerCase() !== expectedHost) {
-        return false;
-      }
-      if (expectedProto && parsedReferer.protocol !== expectedProto) {
-        return false;
-      }
-      return true;
+      return isMatchingSameOriginUrl(
+        parsedReferer,
+        expectedHost,
+        expectedProto,
+        configuredOrigins,
+      );
     } catch {
       return false;
     }

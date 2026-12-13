@@ -24,7 +24,12 @@ export function extractRequestClientIp(request: Request): string | undefined {
 }
 
 export function isSameOriginMutation(request: Request): boolean {
-  return isSameOriginHeaders(request.headers, request.url);
+  const configuredOrigins = [
+    process.env.MACS_PUBLIC_ORIGIN ?? "",
+    process.env.WEBSITE_PUBLIC_ORIGIN ?? "",
+  ].filter((v) => v.trim() !== "");
+
+  return isSameOriginHeaders(request.headers, request.url, configuredOrigins);
 }
 
 export function applyPrivateNoStoreHeaders(

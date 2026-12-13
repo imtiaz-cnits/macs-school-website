@@ -126,6 +126,15 @@ describe("Phase 2A-2 Student Portal BFF Security & Contract Verification", () =>
   it("extractClientIpFromHeaders validates IPv4/IPv6 and ignores malformed values", () => {
     assert.equal(
       extractClientIpFromHeaders(
+        new Headers({
+          "cf-connecting-ip": "198.51.100.77",
+          "x-forwarded-for": "203.0.113.42, 10.0.0.1",
+        }),
+      ),
+      "198.51.100.77",
+    );
+    assert.equal(
+      extractClientIpFromHeaders(
         new Headers({ "x-forwarded-for": "203.0.113.42, 10.0.0.1" }),
       ),
       "203.0.113.42",
@@ -247,6 +256,73 @@ describe("Phase 2A-2 Student Portal BFF Security & Contract Verification", () =>
           "sec-fetch-site": "cross-site",
         }),
         "http://localhost:3000/api/student/auth/login",
+      ),
+      false,
+    );
+
+    // Valid production HTTPS behind aaPanel Nginx reverse proxy WITHOUT X-Forwarded-Proto
+    assert.equal(
+      isSameOriginHeaders(
+        new Headers({
+          host: "macsschoolandcollege.edu.bd",
+          origin: "https://macsschoolandcollege.edu.bd",
+          "sec-fetch-site": "same-origin",
+        }),
+        "http://macsschoolandcollege.edu.bd/api/student/auth/login",
+      ),
+      true,
+    );
+
+    // Valid production HTTPS behind Cloudflare Flexible SSL (cf-visitor=https, x-forwarded-proto=http)
+    assert.equal(
+      isSameOriginHeaders(
+        new Headers({
+          host: "macsschoolandcollege.edu.bd:443",
+          "cf-visitor": '{"scheme":"https"}',
+          "x-forwarded-proto": "http",
+          origin: "https://macsschoolandcollege.edu.bd",
+        }),
+        "http://127.0.0.1:3000/api/student/auth/login",
+      ),
+      true,
+    );
+
+    // Protocol downgrade rejected when Cloudflare cf-visitor reports https
+    assert.equal(
+      isSameOriginHeaders(
+        new Headers({
+          host: "macsschoolandcollege.edu.bd",
+          "cf-visitor": '{"scheme":"https"}',
+          origin: "http://macsschoolandcollege.edu.bd",
+        }),
+        "http://127.0.0.1:3000/api/student/auth/login",
+      ),
+      false,
+    );
+
+    // Valid production HTTPS when proxy sends loopback Host but MACS_PUBLIC_ORIGIN is configured
+    assert.equal(
+      isSameOriginHeaders(
+        new Headers({
+          host: "127.0.0.1:3000",
+          origin: "https://macsschoolandcollege.edu.bd",
+          "sec-fetch-site": "same-origin",
+        }),
+        "http://127.0.0.1:3000/api/student/auth/login",
+        ["https://macsschoolandcollege.edu.bd"],
+      ),
+      true,
+    );
+
+    // Cross-origin attacker STILL rejected even when MACS_PUBLIC_ORIGIN is configured
+    assert.equal(
+      isSameOriginHeaders(
+        new Headers({
+          host: "127.0.0.1:3000",
+          origin: "https://evil.example",
+        }),
+        "http://127.0.0.1:3000/api/student/auth/login",
+        ["https://macsschoolandcollege.edu.bd"],
       ),
       false,
     );

@@ -15,6 +15,24 @@ export function proxy(request: NextRequest) {
 
   if (!OPAQUE_TOKEN_PATTERN.test(token)) {
     const loginUrl = new URL("/login", request.url);
+    const forwardedHost = request.headers
+      .get("x-forwarded-host")
+      ?.split(",")[0]
+      ?.trim();
+    const hostHeader = request.headers.get("host")?.trim();
+    const targetHost = forwardedHost || hostHeader;
+    if (targetHost) {
+      loginUrl.host = targetHost;
+    }
+    const forwardedProto = request.headers
+      .get("x-forwarded-proto")
+      ?.split(",")[0]
+      ?.trim()
+      .toLowerCase();
+    const cfVisitor = request.headers.get("cf-visitor") ?? "";
+    if (forwardedProto === "https" || cfVisitor.includes('"https"')) {
+      loginUrl.protocol = "https:";
+    }
     const redirectResponse = NextResponse.redirect(loginUrl);
     redirectResponse.headers.set("Cache-Control", PRIVATE_NO_STORE);
     redirectResponse.headers.set("Pragma", "no-cache");
