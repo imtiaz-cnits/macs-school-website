@@ -505,13 +505,7 @@ export function NoticePageClient({
                 <FilePenLine className="w-4 h-4" />
                 <span>{tText(UI_LABELS.nav.onlineForm, language)}</span>
               </button>
-              <Link
-                href="/#downloads-links-hub"
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-heading font-bold text-xs sm:text-sm hover:-translate-y-0.5 transition-all"
-              >
-                <Download className="w-4 h-4 text-amber-brand-300" />
-                <span>{isBn ? "ডাউনলোড কর্নার" : "Download Corner"}</span>
-              </Link>
+              {/* Download Corner CTA temporarily hidden while Download Corner is hidden */}
             </div>
           </div>
 
@@ -1328,7 +1322,7 @@ export function NoticePageClient({
                     className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-heading font-semibold text-xs sm:text-sm transition-colors"
                   >
                     <span>
-                      {isBn ? "ডাউনলোড কর্নার (৯টি বিভাগ)" : "Download Corner (9 Categories)"}
+                      {isBn ? "গুরুত্বপূর্ণ শিক্ষা পোর্টালসমূহ" : "Important Education Portals"}
                     </span>
                     <ArrowRight className="w-4 h-4 text-amber-brand-300" />
                   </Link>

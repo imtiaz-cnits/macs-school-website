@@ -427,8 +427,8 @@ export const NOTICES_DATA: NoticeItem[] = [
     issuedBy: { bn: "অধ্যক্ষ, ম্যাকস স্কুল এন্ড কলেজ", en: "Principal, MACS School & College" },
     targetAudience: { bn: "ভর্তিচ্ছু শিক্ষার্থী ও অভিভাবক", en: "Prospective Students & Guardians" },
     summary: {
-      bn: 'ম্যাকস স্কুল এন্ড কলেজে নতুন শিক্ষাবর্ষে প্লে থেকে দশম শ্রেণিতে ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকগণ ওয়েবসাইটের "অনলাইন ফর্মফিলাপ" বাটন থেকে আবেদন সম্পন্ন করতে পারবেন।',
-      en: 'Admission for the new academic session (Play to Class 10) has commenced at MACS School & College. Guardians may complete applications via the "Online Form Fill-up" portal.',
+      bn: 'ম্যাকস স্কুল এন্ড কলেজে নতুন শিক্ষাবর্ষে প্লে থেকে নবম শ্রেণিতে ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকগণ ওয়েবসাইটের "অনলাইন ফর্মফিলাপ" বাটন থেকে আবেদন সম্পন্ন করতে পারবেন।',
+      en: 'Admission for the new academic session (Play to Class 9) has commenced at MACS School & College. Guardians may complete applications via the "Online Form Fill-up" portal.',
     },
     details: [
       {
@@ -890,7 +890,7 @@ export const NOTICES_DATA: NoticeItem[] = [
   },
 ];
 
-// Play to Class 10 for Online Admission
+// Play to Class 9 for Online Admission
 export const ADMISSION_CLASSES: Array<{ value: string; label: LocalizedText }> =
   [
     { value: "play", label: { bn: "প্লে", en: "Play" } },
@@ -904,7 +904,6 @@ export const ADMISSION_CLASSES: Array<{ value: string; label: LocalizedText }> =
     { value: "class-7", label: { bn: "সপ্তম শ্রেণি (৭ম)", en: "Class 7" } },
     { value: "class-8", label: { bn: "অষ্টম শ্রেণি (৮ম)", en: "Class 8" } },
     { value: "class-9", label: { bn: "নবম শ্রেণি (৯ম)", en: "Class 9" } },
-    { value: "class-10", label: { bn: "দশম শ্রেণি (১০ম)", en: "Class 10" } },
   ];
 
 export const PORTAL_LOGINS: Array<{ value: string; label: LocalizedText }> = [

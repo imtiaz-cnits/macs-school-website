@@ -15,6 +15,7 @@ import {
   Headphones,
   HelpCircle,
   Home,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
@@ -42,7 +43,9 @@ export function ContactPageClient() {
     () => [
       {
         value: "admission",
-        label: isBn ? "ভর্তি সংক্রান্ত তথ্য (শ্রেণি ১–৫)" : "Admission Inquiry (Class 1–5)",
+        label: isBn
+          ? "ভর্তি সংক্রান্ত তথ্য (প্লে–৯ম শ্রেণি)"
+          : "Admission Inquiry (Play–Class 9)",
       },
       {
         value: "results",
@@ -75,7 +78,10 @@ export function ContactPageClient() {
   const [visitDate, setVisitDate] = useState("");
   const [message, setMessage] = useState("");
   const [formError, setFormError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedTicket, setSubmittedTicket] = useState<string | null>(null);
+  const [copiedTicket, setCopiedTicket] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
@@ -85,8 +91,8 @@ export function ContactPageClient() {
         id: "principal",
         title: isBn ? "অধ্যক্ষের কার্যালয় ও প্রশাসন" : "Principal's Office & Admin",
         person: isBn
-          ? "মোঃ আব্দুর রাজ্জাক (প্রধান শিক্ষক / অধ্যক্ষ)"
-          : "Md. Abdur Razzak (Head Teacher / Principal)",
+          ? "নুরুল ইসলাম (প্রিন্সিপাল)"
+          : "Nurul Islam (Principal)",
         phone: isBn ? "০১৮৯৬-২২০২৯৯" : "01896-220299",
         phoneHref: "tel:01896220299",
         hours: isBn ? "শনি–বৃহঃ • সকাল ৯:৩০ – বিকাল ৩:৩০" : "Sat–Thu • 9:30 AM – 3:30 PM",
@@ -118,8 +124,8 @@ export function ContactPageClient() {
           ? "নতুন শিক্ষাবর্ষে ভর্তির জন্য কীভাবে আবেদন করতে হবে?"
           : "How can I apply for admission in the new academic session?",
         a: isBn
-          ? "ওয়েবসাইটের উপরের \"অনলাইন ফর্মফিলাপ\" বাটনে ক্লিক করে প্লে থেকে দশম শ্রেণির ভর্তি ফর্ম অনলাইনে পূরণ করা যায়। এছাড়া অফিস চলাকালীন সরাসরি ক্যাম্পাস থেকেও ফর্ম সংগ্রহ করা যাবে।"
-          : "Click the \"Online Form Fill-up\" button in the header to apply online for Play to Class 10, or collect an offline form directly from the campus office during office hours.",
+          ? "ওয়েবসাইটের উপরের \"অনলাইন ফর্মফিলাপ\" বাটনে ক্লিক করে প্লে থেকে নবম শ্রেণির ভর্তি ফর্ম অনলাইনে পূরণ করা যায়। এছাড়া অফিস চলাকালীন সরাসরি ক্যাম্পাস থেকেও ফর্ম সংগ্রহ করা যাবে।"
+          : "Click the \"Online Form Fill-up\" button in the header to apply online for Play to Class 9, or collect an offline form directly from the campus office during office hours.",
       },
       {
         q: isBn
@@ -167,20 +173,94 @@ export function ContactPageClient() {
     setTimeout(() => setCopiedEmail(false), 2200);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleCopyTicket = () => {
+    if (!submittedTicket) return;
+    try {
+      navigator.clipboard.writeText(submittedTicket);
+    } catch {
+      // Fallback ignored gracefully
+    }
+    setCopiedTicket(true);
+    setTimeout(() => setCopiedTicket(false), 2200);
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!fullName.trim() || !phone.trim() || !message.trim()) {
+    if (isSubmitting) return;
+
+    if (fullName.trim().length < 2 || !phone.trim() || message.trim().length < 5) {
       setFormError(
         isBn
-          ? "অনুগ্রহ করে আপনার নাম, মোবাইল নম্বর এবং বার্তা সঠিকভাবে পূরণ করুন।"
-          : "Please enter your name, phone number, and message.",
+          ? "অনুগ্রহ করে আপনার পূর্ণ নাম, সঠিক মোবাইল নম্বর এবং বিস্তারিত বার্তা পূরণ করুন।"
+          : "Please enter your full name, valid mobile number, and message.",
       );
       return;
     }
 
     setFormError("");
-    const code = `MACS-MSG-${Math.floor(1000 + Math.random() * 9000)}`;
-    setSubmittedTicket(code);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          mobile: phone.trim(),
+          email: email.trim() || null,
+          department,
+          preferredVisitDate: visitDate.trim() || null,
+          message: message.trim(),
+          locale: language,
+          website_hp: honeypot,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        referenceId?: string;
+        error?: string;
+        code?: string;
+        retryAfterSeconds?: number;
+      } | null;
+
+      if (!response.ok || !data?.referenceId) {
+        if (response.status === 429) {
+          setFormError(
+            isBn
+              ? "অল্প সময়ে একাধিক বার্তা পাঠানো হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।"
+              : "Too many messages submitted recently. Please wait a moment and try again.",
+          );
+        } else if (data?.code === "CONTACT_INVALID_MOBILE") {
+          setFormError(
+            isBn
+              ? "অনুগ্রহ করে সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)।"
+              : "Please enter a valid 11-digit Bangladeshi mobile number (e.g. 017XXXXXXXX).",
+          );
+        } else {
+          setFormError(
+            data?.error ??
+              (isBn
+                ? "বার্তা পাঠানো যায়নি। অনুগ্রহ করে তথ্য যাচাই করে আবার চেষ্টা করুন।"
+                : "Could not send your message. Please check your details and try again."),
+          );
+        }
+        return;
+      }
+
+      setSubmittedTicket(data.referenceId);
+    } catch {
+      setFormError(
+        isBn
+          ? "সার্ভারের সাথে সংযোগ স্থাপন করা যাচ্ছে না। অনুগ্রহ করে কিছুক্ষণ পর চেষ্টা করুন অথবা অফিসে কল করুন।"
+          : "Unable to reach the server right now. Please try again shortly or call the school office.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetForm = () => {
@@ -189,8 +269,10 @@ export function ContactPageClient() {
     setEmail("");
     setVisitDate("");
     setMessage("");
+    setHoneypot("");
     setFormError("");
     setSubmittedTicket(null);
+    setCopiedTicket(false);
   };
 
   return (
@@ -391,6 +473,23 @@ export function ContactPageClient() {
                       <span className="font-english font-extrabold text-emerald-brand-900">
                         {submittedTicket}
                       </span>
+                      <button
+                        type="button"
+                        onClick={handleCopyTicket}
+                        className="ml-1 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-brand-50 hover:bg-emerald-brand-100 text-emerald-brand-800 text-[11px] font-bold transition cursor-pointer"
+                      >
+                        {copiedTicket ? (
+                          <>
+                            <Check className="w-3 h-3" />
+                            <span>{isBn ? "কপি হয়েছে" : "Copied"}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3" />
+                            <span>{isBn ? "কপি" : "Copy"}</span>
+                          </>
+                        )}
+                      </button>
                     </div>
                     <div>
                       <button
@@ -406,6 +505,16 @@ export function ContactPageClient() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    <input
+                      type="text"
+                      name="website_hp"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
                         <label
@@ -534,18 +643,23 @@ export function ContactPageClient() {
                       </p>
                     )}
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                      <span className="text-xs text-slate-500">
-                        {isBn
-                          ? "সাধারণত ১ কর্মদিবসের মধ্যে উত্তর দেওয়া হয়"
-                          : "Typical response time: within 1 working day"}
-                      </span>
+                    <div className="flex justify-end pt-1">
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-brand-800 hover:bg-emerald-brand-900 text-white font-heading font-bold text-sm shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
+                        disabled={isSubmitting}
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-brand-800 hover:bg-emerald-brand-900 text-white font-heading font-bold text-sm shadow-md hover:-translate-y-0.5 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                       >
-                        <Send className="w-4 h-4 text-amber-brand-300" />
-                        <span>{isBn ? "বার্তা পাঠান" : "Send Message"}</span>
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin text-amber-brand-300" />
+                            <span>{isBn ? "পাঠানো হচ্ছে..." : "Sending..."}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4 text-amber-brand-300" />
+                            <span>{isBn ? "বার্তা পাঠান" : "Send Message"}</span>
+                          </>
+                        )}
                       </button>
                     </div>
                   </form>

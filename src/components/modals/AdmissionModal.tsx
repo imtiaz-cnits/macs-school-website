@@ -612,8 +612,8 @@ export function AdmissionModal() {
       }
       subtitle={
         isBn
-          ? "প্লে থেকে দশম শ্রেণি • প্রভাতী ও দিবা শিফট"
-          : "Play to Class 10 • Morning & Day Shifts"
+          ? "প্লে থেকে নবম শ্রেণি • প্রভাতী ও দিবা শিফট"
+          : "Play to Class 9 • Morning & Day Shifts"
       }
       maxWidth="2xl"
     >
@@ -737,8 +737,8 @@ export function AdmissionModal() {
                     <div className="space-y-1.5">
                       <p>
                         {isBn
-                          ? "• ১ম–১০ম শ্রেণির জন্য পূর্ববর্তী বিদ্যালয়ের ছাড়পত্র (TC) / মার্কশিট।"
-                          : "• Transfer Certificate (TC) / previous marksheet for Class 1–10."}
+                          ? "• ১ম–৯ম শ্রেণির জন্য পূর্ববর্তী বিদ্যালয়ের ছাড়পত্র (TC) / মার্কশিট।"
+                          : "• Transfer Certificate (TC) / previous marksheet for Class 1–9."}
                       </p>
                       <a
                         href={SITE_INFO.primaryPhoneHref}
@@ -761,8 +761,8 @@ export function AdmissionModal() {
                   id="adm-class"
                   label={
                     isBn
-                      ? "ভর্তিচ্ছু শ্রেণি (প্লে–১০ম) *"
-                      : "Target Class (Play–Class 10) *"
+                      ? "ভর্তিচ্ছু শ্রেণি (প্লে–৯ম) *"
+                      : "Target Class (Play–Class 9) *"
                   }
                   options={classOptions}
                   value={targetClass}
@@ -911,13 +911,13 @@ export function AdmissionModal() {
                 </div>
               </div>
 
-              {/* Dynamic Conditional Previous School Section (shown for Nursery to Class 10) */}
+              {/* Dynamic Conditional Previous School Section (shown for Nursery to Class 9) */}
               {showPreviousSchool && (
                 <div className="rounded-2xl border border-amber-brand-300/80 bg-amber-brand-50/50 p-3.5 space-y-3 animate-fade-in">
                   <p className="text-xs font-bold text-amber-brand-900">
                     {isBn
-                      ? "পূর্ববর্তী বিদ্যালয়ের তথ্য (নার্সারি থেকে ১০ম শ্রেণির জন্য — ঐচ্ছিক)"
-                      : "Previous School Information (For Nursery to Class 10 — Optional)"}
+                      ? "পূর্ববর্তী বিদ্যালয়ের তথ্য (নার্সারি থেকে ৯ম শ্রেণির জন্য — ঐচ্ছিক)"
+                      : "Previous School Information (For Nursery to Class 9 — Optional)"}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2">

@@ -148,8 +148,8 @@ export function MainNavbar() {
                           ? `ভর্তির তথ্য (${session.bn} শিক্ষাবর্ষ)`
                           : `Admission Info (${session.en} Session)`,
                         description: isBn
-                          ? "প্লে থেকে দশম শ্রেণি পর্যন্ত ভর্তি সংক্রান্ত যোগ্যতা, আসন সংখ্যা, প্রয়োজনীয় কাগজপত্র ও ভর্তি পরীক্ষার সময়সূচি।"
-                          : "Eligibility, available seats, required documents, and admission test schedule for Play to Class 10.",
+                          ? "প্লে থেকে নবম শ্রেণি পর্যন্ত ভর্তি সংক্রান্ত যোগ্যতা, আসন সংখ্যা, প্রয়োজনীয় কাগজপত্র ও ভর্তি পরীক্ষার সময়সূচি।"
+                          : "Eligibility, available seats, required documents, and admission test schedule for Play to Class 9.",
                       })
                     }
                     className="block w-full text-left px-2.5 py-1.5 rounded-lg text-sm hover:bg-white hover:text-emerald-brand-800 transition-colors cursor-pointer"
