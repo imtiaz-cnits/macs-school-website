@@ -120,6 +120,41 @@ export interface SscStatRow {
   highlightPassRate?: boolean;
 }
 
+export type BoardExamType = "SSC" | "JSC" | "PECE";
+
+export interface BoardExamStatRow {
+  id: string;
+  exam: BoardExamType;
+  examLabel: string;
+  year: string;
+  students: number;
+  passRate: string;
+  scholarship: LocalizedText;
+  scholarshipHighlight?: boolean;
+  aPlus: number;
+  a: number;
+  aMinus: number;
+  b: number | null;
+  c: number | null;
+  f: number | null;
+  highlightPassRate?: boolean;
+}
+
+export interface SchoolAtAGlanceFact {
+  id: string;
+  label: LocalizedText;
+  value: LocalizedText;
+  sublabel?: LocalizedText;
+  tone: "emerald" | "amber" | "sky" | "slate";
+}
+
+export interface SchoolAchievementItem {
+  id: string;
+  year?: LocalizedText;
+  text: LocalizedText;
+  tone: "amber" | "emerald";
+}
+
 export interface LeadershipProfile {
   key: MessageTabKey;
   tabLabel: LocalizedText;

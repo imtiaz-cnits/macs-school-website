@@ -3,7 +3,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { NewsAndNoticeSection } from "@/components/sections/NewsAndNoticeSection";
 import { ResultSearchSection } from "@/components/sections/ResultSearchSection";
-// import { SscSuccessSection } from "@/components/sections/SscSuccessSection";
+import { SscSuccessSection } from "@/components/sections/SscSuccessSection";
 import { InstitutionalRecordsSection } from "@/components/sections/InstitutionalRecordsSection";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { DownloadsLinksSection } from "@/components/sections/DownloadsLinksSection";
@@ -24,12 +24,12 @@ export default async function HomePage() {
 
   return (
     <>
-      <NoticeTicker />
+      <NoticeTicker notices={notices} />
       <HeroSection />
       <AboutSection />
       <NewsAndNoticeSection notices={notices} events={events} />
       <ResultSearchSection resultFilters={resultFilters} />
-      {/* Temporarily hidden — uncomment SscSuccessSection to restore */}
+      <SscSuccessSection />
       <InstitutionalRecordsSection />
       <GallerySection />
       <DownloadsLinksSection />
