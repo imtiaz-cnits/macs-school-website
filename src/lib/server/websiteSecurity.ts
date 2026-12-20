@@ -1,7 +1,7 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { isIP } from "node:net";
 
-export const ALLOWED_MEDIA_BUCKETS = ["notices", "events"] as const;
+export const ALLOWED_MEDIA_BUCKETS = ["notices", "events", "teachers"] as const;
 export type AllowedMediaBucket = (typeof ALLOWED_MEDIA_BUCKETS)[number];
 
 export const ALLOWED_REVALIDATE_TAGS = [
@@ -9,19 +9,22 @@ export const ALLOWED_REVALIDATE_TAGS = [
   "ticker",
   "events",
   "results-filters",
+  "teachers",
 ] as const;
 export type AllowedRevalidateTag = (typeof ALLOWED_REVALIDATE_TAGS)[number];
 
-export const ALLOWED_REVALIDATE_PATHS = ["/", "/notices"] as const;
+export const ALLOWED_REVALIDATE_PATHS = ["/", "/notices", "/teachers"] as const;
 export type AllowedRevalidatePath = (typeof ALLOWED_REVALIDATE_PATHS)[number];
 
 const MEDIA_MIME_ALLOWLIST: Record<AllowedMediaBucket, readonly string[]> = {
   notices: ["application/pdf"],
   events: ["image/jpeg", "image/png", "image/webp"],
+  teachers: ["image/jpeg", "image/png", "image/webp"],
 };
 
 const SAFE_SEGMENT_PATTERN = /^[A-Za-z0-9._-]+$/;
-const SAFE_FULL_MEDIA_PATH_PATTERN = /^(notices|events)\/[A-Za-z0-9._/-]+$/;
+const SAFE_FULL_MEDIA_PATH_PATTERN =
+  /^(notices|events|teachers)\/[A-Za-z0-9._/-]+$/;
 
 export interface ErpSignOptions {
   token: string;

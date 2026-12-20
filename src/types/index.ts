@@ -231,3 +231,50 @@ export interface InfoModalContent {
     downloadUrl?: string;
   };
 }
+
+export type TeacherStaffRole = "teacher" | "staff";
+export type TeacherStaffStatus = "active" | "inactive" | "on_leave";
+
+export interface TeacherStaffMember {
+  id: string;
+  employeeCode?: string;
+  role: TeacherStaffRole;
+  status?: TeacherStaffStatus;
+  name: LocalizedText;
+  designation: LocalizedText;
+  department: LocalizedText;
+  subjectOrDuty: LocalizedText;
+  qualification: LocalizedText;
+  branch: LocalizedText;
+  shift?: LocalizedText;
+  joiningDate?: LocalizedText;
+  joiningYear?: LocalizedText;
+  experienceYears?: number;
+  email?: string;
+  phone?: string;
+  gender?: LocalizedText;
+  bloodGroup?: string;
+  isVerified?: boolean;
+  address?: LocalizedText;
+  photoKey?: "principal" | "ict";
+  photoUrl?: string;
+  isLeadership?: boolean;
+  sortOrder?: number;
+  bio?: LocalizedText;
+}
+
+export interface TeachersDirectorySummary {
+  totalWorkforce: number;
+  totalTeachers: number;
+  totalStaff: number;
+  branchCount: number;
+  departmentCount: number;
+}
+
+export interface TeachersDirectoryData {
+  source: "erp" | "fallback";
+  isSampleDirectory?: boolean;
+  updatedAt?: string;
+  summary: TeachersDirectorySummary;
+  members: TeacherStaffMember[];
+}

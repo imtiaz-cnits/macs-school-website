@@ -70,7 +70,7 @@ const LANG_STORAGE_KEY = "macs_site_language";
  * Dynamically binds the active Primary (Heading) and Secondary (Body) fonts
  * on the root <html> element whenever the site language changes:
  * - English ("en"): Primary = Geologica, Secondary = Google Sans
- * - Bangla  ("bn"): Primary = Hind Siliguri, Secondary = Noto Sans Bengali
+ * - Bangla  ("bn"): Primary = Shadhinata 2.0, Secondary = Noto Sans Bengali
  */
 function syncDocumentLanguageFonts(lang: Language) {
   const root = document.documentElement;
@@ -87,7 +87,7 @@ function syncDocumentLanguageFonts(lang: Language) {
   } else {
     root.style.setProperty(
       "--macs-font-primary",
-      "var(--font-hind-siliguri), var(--font-geologica), sans-serif",
+      "var(--font-shadhinata), var(--font-geologica), sans-serif",
     );
     root.style.setProperty(
       "--macs-font-secondary",
@@ -240,7 +240,9 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
         ? "contact"
         : pathname.startsWith("/notices")
           ? "notices"
-          : homeActiveNav;
+          : pathname.startsWith("/teachers")
+            ? "info"
+            : homeActiveNav;
 
   const setLanguage = useCallback((nextLang: Language) => {
     setIsLangTransitioning(true);

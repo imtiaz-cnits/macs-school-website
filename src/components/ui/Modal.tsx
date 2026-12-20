@@ -13,6 +13,10 @@ interface ModalProps {
   children: ReactNode;
   footer?: ReactNode;
   printable?: boolean;
+  panelClassName?: string;
+  headerClassName?: string;
+  bodyClassName?: string;
+  footerClassName?: string;
 }
 
 const MAX_WIDTH_CLASSES: Record<NonNullable<ModalProps["maxWidth"]>, string> = {
@@ -35,6 +39,10 @@ export function Modal({
   children,
   footer,
   printable = false,
+  panelClassName = "",
+  headerClassName = "",
+  bodyClassName = "",
+  footerClassName = "",
 }: ModalProps) {
   useEffect(() => {
     if (!isOpen) return;
@@ -70,14 +78,16 @@ export function Modal({
       }`}
     >
       <div
-        className={`bg-white rounded-3xl ${MAX_WIDTH_CLASSES[maxWidth]} w-full shadow-2xl border border-slate-200 animate-scale-in ${
+        className={`bg-white rounded-3xl ${MAX_WIDTH_CLASSES[maxWidth]} w-full shadow-2xl border border-slate-200 animate-scale-in ${panelClassName} ${
           printable
             ? "print:max-w-none print:rounded-none print:shadow-none print:border-0"
             : ""
         }`}
       >
         <div
-          className={`bg-emerald-brand-900 text-white px-5 sm:px-6 py-4 rounded-t-3xl flex items-center justify-between gap-3 ${
+          className={`bg-emerald-brand-900 text-white ${
+            headerClassName || "px-5 sm:px-6 py-4"
+          } rounded-t-3xl flex items-center justify-between gap-3 shrink-0 ${
             printable ? "print:hidden" : ""
           }`}
         >
@@ -102,11 +112,13 @@ export function Modal({
           </button>
         </div>
 
-        <div>{children}</div>
+        <div className={bodyClassName || undefined}>{children}</div>
 
         {footer && (
           <div
-            className={`px-5 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 rounded-b-3xl ${
+            className={`${
+              footerClassName || "px-5 sm:px-6 py-3.5"
+            } bg-slate-50 border-t border-slate-200 rounded-b-3xl shrink-0 ${
               printable ? "print:hidden" : ""
             }`}
           >

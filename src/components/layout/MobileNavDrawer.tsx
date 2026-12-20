@@ -292,6 +292,16 @@ export function MobileNavDrawer() {
                     • {isBn ? "আই সি টি এর বাণী" : "ICT Cell Message"}
                   </Link>
                   <Link
+                    href="/teachers"
+                    onClick={() => {
+                      selectNavKey("info");
+                      closeMobileMenu();
+                    }}
+                    className="block px-2.5 py-1.5 rounded-lg hover:bg-white hover:text-emerald-brand-800"
+                  >
+                    • {isBn ? "শিক্ষক ও কর্মচারীবৃন্দ" : "Teachers & Staff"}
+                  </Link>
+                  <Link
                     href="/#result-search-section"
                     onClick={() => {
                       selectNavKey("results");
