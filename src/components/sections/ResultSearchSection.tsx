@@ -11,13 +11,21 @@ import { useSiteUI } from "@/context/SiteUIContext";
 import { UI_LABELS, tText } from "@/data/siteData";
 import type {
   PublicResultFiltersData,
+  PublicResultMode,
   PublicResultPdfPreview,
 } from "@/types/publicResults";
 
 const EMPTY_FILTERS: PublicResultFiltersData = {
+  defaultBranchId: null,
+  branches: [],
   sessions: [],
   defaultSessionId: null,
   defaultExamId: null,
+};
+
+const BRANCH_LABEL_BN: Record<string, string> = {
+  "jalalpur branch": "জালালপুর শাখা",
+  "ekdanto branch": "একদন্ত শাখা",
 };
 
 const CLASS_LABEL_BN: Record<string, string> = {
@@ -42,6 +50,14 @@ const BANGLA_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "
 
 function toBanglaNumber(input: string | number): string {
   return String(input).replace(/\d/g, (d) => BANGLA_DIGITS[Number(d)] ?? d);
+}
+
+function formatBranchLabel(name: string, isBn: boolean): string {
+  const key = name.trim().toLowerCase();
+  if (isBn && BRANCH_LABEL_BN[key]) {
+    return BRANCH_LABEL_BN[key];
+  }
+  return name;
 }
 
 function formatClassLabel(name: string, isBn: boolean): string {
@@ -77,12 +93,22 @@ export function ResultSearchSection({
   const { language, registerNavSection } = useSiteUI();
   const isBn = language === "bn";
 
-  const sessions = resultFilters.sessions;
-  const hasPublishedResults = sessions.length > 0;
+  const branches = resultFilters.branches;
+  const hasBranches = branches.length > 0;
+
+  const initialBranch = hasBranches
+    ? (branches.find((b) => b.id === resultFilters.defaultBranchId) ??
+        branches.find((b) => b.sessions.length > 0) ??
+        branches[0] ??
+        null)
+    : null;
+
+  const initialSessions = initialBranch ? initialBranch.sessions : resultFilters.sessions;
+  const hasAnyGlobalData = hasBranches || resultFilters.sessions.length > 0;
 
   const initialSession =
-    sessions.find((s) => s.id === resultFilters.defaultSessionId) ??
-    sessions[0] ??
+    initialSessions.find((s) => s.id === resultFilters.defaultSessionId) ??
+    initialSessions[0] ??
     null;
   const initialExam =
     initialSession?.exams.find((e) => e.id === resultFilters.defaultExamId) ??
@@ -90,6 +116,9 @@ export function ResultSearchSection({
     null;
   const initialClass = initialExam?.classes[0] ?? null;
 
+  const [selectedBranchId, setSelectedBranchId] = useState<string>(
+    initialBranch ? String(initialBranch.id) : "",
+  );
   const [selectedSessionId, setSelectedSessionId] = useState<string>(
     initialSession ? String(initialSession.id) : "",
   );
@@ -133,6 +162,22 @@ export function ResultSearchSection({
   }, [revokeActiveBlob]);
 
   // Resolve active cascading selections cleanly
+  const activeBranch = useMemo(() => {
+    if (!hasBranches) return null;
+    return (
+      branches.find((b) => String(b.id) === selectedBranchId) ??
+      branches.find((b) => b.id === resultFilters.defaultBranchId) ??
+      branches[0] ??
+      null
+    );
+  }, [hasBranches, branches, selectedBranchId, resultFilters.defaultBranchId]);
+
+  const sessions = useMemo(
+    () => (activeBranch ? activeBranch.sessions : resultFilters.sessions),
+    [activeBranch, resultFilters.sessions],
+  );
+  const hasPublishedResultsForBranch = sessions.length > 0;
+
   const activeSession = useMemo(
     () =>
       sessions.find((s) => String(s.id) === selectedSessionId) ??
@@ -171,6 +216,15 @@ export function ResultSearchSection({
     return "";
   }, [availableSections, selectedSectionId]);
 
+  const branchOptions = useMemo(
+    () =>
+      branches.map((b) => ({
+        value: String(b.id),
+        label: formatBranchLabel(b.name, isBn),
+      })),
+    [branches, isBn],
+  );
+
   const sessionOptions = useMemo(
     () =>
       sessions.map((s) => ({
@@ -199,6 +253,23 @@ export function ResultSearchSection({
       })),
     [availableSections],
   );
+
+  const handleBranchChange = (nextBranchVal: string) => {
+    setSelectedBranchId(nextBranchVal);
+    setErrorMessage(null);
+    const nextBranch = branches.find((b) => String(b.id) === nextBranchVal);
+    const nextSession = nextBranch?.sessions[0] ?? null;
+    const nextExam = nextSession?.exams[0] ?? null;
+    const nextClass = nextExam?.classes[0] ?? null;
+    setSelectedSessionId(nextSession ? String(nextSession.id) : "");
+    setSelectedExamId(nextExam ? String(nextExam.id) : "");
+    setSelectedClassId(nextClass ? String(nextClass.id) : "");
+    setSelectedSectionId(
+      nextClass && nextClass.sections.length === 1
+        ? String(nextClass.sections[0].id)
+        : "",
+    );
+  };
 
   const handleSessionChange = (nextSessionVal: string) => {
     setSelectedSessionId(nextSessionVal);
@@ -250,6 +321,15 @@ export function ResultSearchSection({
     event.preventDefault();
     if (!activeSession || !activeExam || !activeClass || isLoading) return;
 
+    if (hasBranches && !activeBranch) {
+      setErrorMessage(
+        isBn
+          ? "সঠিক ফলাফল দেখতে অনুগ্রহ করে শাখা নির্বাচন করুন।"
+          : "Please select a branch to view this result.",
+      );
+      return;
+    }
+
     const trimmedInput = identifier.trim();
     if (!trimmedInput) {
       setErrorMessage(
@@ -284,6 +364,7 @@ export function ResultSearchSection({
           Accept: "application/pdf, application/json",
         },
         body: JSON.stringify({
+          ...(activeBranch ? { branchId: activeBranch.id } : {}),
           sessionYearId: activeSession.id,
           examId: activeExam.id,
           classId: activeClass.id,
@@ -314,14 +395,20 @@ export function ResultSearchSection({
         if (response.status === 404 || code === "RESULT_NOT_FOUND") {
           setErrorMessage(
             isBn
-              ? "প্রদত্ত শ্রেণি, শাখা ও রোল/আইডির জন্য কোনো প্রকাশিত ফলাফল পাওয়া যায়নি। তথ্য যাচাই করে আবার চেষ্টা করুন।"
-              : "No published result was found for the provided class, section, and roll/student ID. Please verify and try again.",
+              ? "প্রদত্ত শাখা, শ্রেণি ও রোল/আইডির জন্য কোনো প্রকাশিত ফলাফল পাওয়া যায়নি। তথ্য যাচাই করে আবার চেষ্টা করুন।"
+              : "No published result was found for the provided branch, class, and roll/student ID. Please verify and try again.",
           );
         } else if (response.status === 409 || code === "RESULT_AMBIGUOUS_ROLL") {
           setErrorMessage(
             isBn
-              ? "একই রোল নম্বরে একাধিক শিক্ষার্থী পাওয়া গেছে। সঠিক ফলাফল দেখতে শাখা নির্বাচন করুন অথবা আপনার শিক্ষার্থী আইডি (যেমন: 24120P00057) দিন।"
+              ? "একই রোল নম্বরে একাধিক শিক্ষার্থী পাওয়া গেছে। সঠিক ফলাফল দেখতে শাখা/সেকশন নির্বাচন করুন অথবা আপনার শিক্ষার্থী আইডি (যেমন: 24120P00057) দিন।"
               : "Multiple students share this roll number. Please select the Section or enter your unique Student ID (e.g. 24120P00057).",
+          );
+        } else if (code === "RESULT_BRANCH_REQUIRED") {
+          setErrorMessage(
+            isBn
+              ? "সঠিক ফলাফল দেখতে অনুগ্রহ করে শাখা নির্বাচন করুন।"
+              : "Please select a branch to view this result.",
           );
         } else if (
           response.status === 429 ||
@@ -367,6 +454,14 @@ export function ResultSearchSection({
         return;
       }
 
+      const headerMode = (response.headers.get("x-result-mode") ?? "")
+        .trim()
+        .toLowerCase();
+      const resolvedResultMode: PublicResultMode =
+        headerMode === "combined" || headerMode === "single"
+          ? headerMode
+          : (activeClass.resultMode ?? activeExam.resultMode ?? "single");
+
       const pdfBlob =
         blob.type === "application/pdf"
           ? blob
@@ -379,9 +474,15 @@ export function ResultSearchSection({
       const selectedSecObj = availableSections.find(
         (s) => String(s.id) === effectiveSectionId,
       );
+      const safeIdForFile = trimmedInput.replace(/[^A-Za-z0-9_-]/g, "_");
+      const fallbackFilename =
+        resolvedResultMode === "combined"
+          ? `progress-report-combined-3terms-${safeIdForFile}.pdf`
+          : `MACS_Progress_Report_${safeIdForFile}.pdf`;
+
       const filename = extractFilenameFromHeader(
         response.headers.get("content-disposition"),
-        `MACS_Progress_Report_${trimmedInput.replace(/[^A-Za-z0-9_-]/g, "_")}.pdf`,
+        fallbackFilename,
       );
 
       setPdfPreview({
@@ -392,6 +493,8 @@ export function ResultSearchSection({
         className: formatClassLabel(activeClass.name, isBn),
         sectionName: selectedSecObj?.name ?? null,
         identifier: trimmedInput,
+        resultMode: resolvedResultMode,
+        branchName: activeBranch ? formatBranchLabel(activeBranch.name, isBn) : null,
       });
     } catch {
       setErrorMessage(
@@ -427,7 +530,7 @@ export function ResultSearchSection({
                 </h2>
               </div>
 
-              {hasPublishedResults && activeSession && (
+              {hasPublishedResultsForBranch && activeSession && (
                 <div className="shrink-0">
                   {sessions.length > 1 ? (
                     <SearchableSelect
@@ -454,7 +557,7 @@ export function ResultSearchSection({
               )}
             </div>
 
-            {!hasPublishedResults ? (
+            {!hasAnyGlobalData ? (
               /* Calm Official Empty State (Zero Demo Fallback) */
               <div className="rounded-2xl border border-emerald-brand-200/80 bg-emerald-brand-50/50 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-white border border-emerald-brand-200 text-emerald-brand-700 flex items-center justify-center shrink-0 shadow-xs">
@@ -473,6 +576,43 @@ export function ResultSearchSection({
                   </p>
                 </div>
               </div>
+            ) : !hasPublishedResultsForBranch ? (
+              /* Branch has 0 published results: keep Select Branch visible & enabled to switch effortlessly */
+              <div className="space-y-4">
+                {hasBranches && (
+                  <div className="max-w-xs">
+                    <SearchableSelect
+                      id="inline-res-branch"
+                      label={tText(UI_LABELS.resultSearch.branchLabel, language)}
+                      options={branchOptions}
+                      value={activeBranch ? String(activeBranch.id) : ""}
+                      onChange={handleBranchChange}
+                      placeholder={tText(
+                        UI_LABELS.resultSearch.branchPlaceholder,
+                        language,
+                      )}
+                      isEnglish={!isBn}
+                      disabled={isLoading}
+                    />
+                  </div>
+                )}
+
+                <div className="rounded-2xl border border-emerald-brand-200/80 bg-emerald-brand-50/50 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-emerald-brand-200 text-emerald-brand-700 flex items-center justify-center shrink-0 shadow-xs">
+                    <FileText className="w-6 h-6" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="font-heading text-sm sm:text-base font-bold text-emerald-brand-950">
+                      {tText(UI_LABELS.resultSearch.branchEmptyState, language)}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {isBn
+                        ? "অন্য শাখার প্রকাশিত ফলাফল দেখতে উপরের ড্রপডাউন থেকে শাখা পরিবর্তন করুন।"
+                        : "Switch to another branch from the dropdown above to view published examination results."}
+                    </p>
+                  </div>
+                </div>
+              </div>
             ) : (
               <>
                 {/* Live Published Exam / Term Pills */}
@@ -485,34 +625,72 @@ export function ResultSearchSection({
                   <div className="flex flex-wrap gap-2">
                     {(activeSession?.exams ?? []).map((exam) => {
                       const isActive = activeExam?.id === exam.id;
+                      const isCombined = exam.resultMode === "combined";
                       return (
                         <button
                           key={exam.id}
                           type="button"
                           disabled={isLoading}
                           onClick={() => handleExamSelect(exam.id)}
-                          className={`py-2 sm:py-2.5 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-english font-bold transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                          className={`py-2 sm:py-2.5 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-english font-bold transition-all duration-200 inline-flex items-center gap-2 flex-wrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                             isActive
                               ? "bg-emerald-brand-800 text-white shadow-sm"
                               : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                           }`}
                         >
-                          {exam.name}
+                          <span>{exam.name}</span>
+                          {isCombined && (
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold leading-tight ${
+                                isBn ? "font-sans" : "font-english"
+                              } ${
+                                isActive
+                                  ? "bg-amber-brand-400/25 text-amber-brand-100 border border-amber-brand-300/40"
+                                  : "bg-indigo-50 text-indigo-700 border border-indigo-200/80"
+                              }`}
+                            >
+                              {tText(
+                                UI_LABELS.resultSearch.combinedBadge,
+                                language,
+                              )}
+                            </span>
+                          )}
                         </button>
                       );
                     })}
                   </div>
                 </div>
 
-                {/* Live Search Form */}
+                {/* Live Search Form: Branch -> Class -> [Section] -> Roll / Student ID -> Submit */}
                 <form
                   onSubmit={handleSubmit}
                   className={`grid grid-cols-1 sm:grid-cols-2 ${
-                    requiresSectionDropdown
-                      ? "lg:grid-cols-4"
-                      : "lg:grid-cols-3"
+                    hasBranches
+                      ? requiresSectionDropdown
+                        ? "lg:grid-cols-3"
+                        : "lg:grid-cols-4"
+                      : requiresSectionDropdown
+                        ? "lg:grid-cols-4"
+                        : "lg:grid-cols-3"
                   } gap-2.5 sm:gap-3.5 items-end`}
                 >
+                  {/* Branch Selector (placed strictly BEFORE Select Class) */}
+                  {hasBranches && (
+                    <SearchableSelect
+                      id="inline-res-branch"
+                      label={tText(UI_LABELS.resultSearch.branchLabel, language)}
+                      options={branchOptions}
+                      value={activeBranch ? String(activeBranch.id) : ""}
+                      onChange={handleBranchChange}
+                      placeholder={tText(
+                        UI_LABELS.resultSearch.branchPlaceholder,
+                        language,
+                      )}
+                      isEnglish={!isBn}
+                      disabled={isLoading || branchOptions.length === 0}
+                    />
+                  )}
+
                   {/* Published Class Selector */}
                   <SearchableSelect
                     id="inline-res-class"
@@ -535,7 +713,7 @@ export function ResultSearchSection({
                   {requiresSectionDropdown && (
                     <SearchableSelect
                       id="inline-res-section"
-                      label={isBn ? "শাখা নির্বাচন করুন" : "Select Section"}
+                      label={isBn ? "শাখা/সেকশন নির্বাচন করুন" : "Select Section"}
                       options={sectionOptions}
                       value={effectiveSectionId}
                       onChange={(val) => {
@@ -543,7 +721,7 @@ export function ResultSearchSection({
                         setErrorMessage(null);
                       }}
                       placeholder={
-                        isBn ? "শাখা নির্বাচন করুন..." : "Select section..."
+                        isBn ? "সেকশন নির্বাচন করুন..." : "Select section..."
                       }
                       isEnglish
                       disabled={isLoading}
@@ -551,7 +729,13 @@ export function ResultSearchSection({
                   )}
 
                   {/* Roll Number OR Student ID Input */}
-                  <div>
+                  <div
+                    className={
+                      hasBranches && requiresSectionDropdown
+                        ? "sm:col-span-2 lg:col-span-2"
+                        : ""
+                    }
+                  >
                     <label
                       htmlFor="inline-res-identifier"
                       className="block text-xs font-bold text-slate-600 mb-1.5"
@@ -634,6 +818,8 @@ export function ResultSearchSection({
       {/* Official Academic Progress Report PDF Preview / Download Modal */}
       <ResultMarksheetModal
         preview={pdfPreview}
+        resultMode={pdfPreview?.resultMode ?? "single"}
+        branchName={pdfPreview?.branchName ?? undefined}
         onClose={handleClosePreview}
       />
     </section>

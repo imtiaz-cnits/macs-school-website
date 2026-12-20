@@ -1,8 +1,10 @@
 import { fetchErpJson } from "./erpClient";
 import type {
+  PublicResultBranch,
   PublicResultClassOption,
   PublicResultExamOption,
   PublicResultFiltersData,
+  PublicResultMode,
   PublicResultSectionOption,
   PublicResultSessionOption,
 } from "@/types/publicResults";
@@ -21,12 +23,14 @@ interface RawSection {
 interface RawClass {
   id?: unknown;
   name?: unknown;
+  resultMode?: unknown;
   sections?: unknown;
 }
 
 interface RawExam {
   id?: unknown;
   name?: unknown;
+  resultMode?: unknown;
   startDate?: unknown;
   publishedAt?: unknown;
   classes?: unknown;
@@ -38,8 +42,16 @@ interface RawSession {
   exams?: unknown;
 }
 
+interface RawBranch {
+  id?: unknown;
+  name?: unknown;
+  sessions?: unknown;
+}
+
 interface RawPublicResultFiltersEnvelope {
   data?: {
+    defaultBranchId?: unknown;
+    branches?: unknown;
     sessions?: unknown;
     defaultSessionId?: unknown;
     defaultExamId?: unknown;
@@ -47,6 +59,8 @@ interface RawPublicResultFiltersEnvelope {
 }
 
 const EMPTY_FILTERS: PublicResultFiltersData = {
+  defaultBranchId: null,
+  branches: [],
   sessions: [],
   defaultSessionId: null,
   defaultExamId: null,
@@ -61,6 +75,10 @@ function toPositiveInt(value: unknown): number | null {
 
 function toTrimmedString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
+}
+
+function normalizeResultMode(value: unknown): PublicResultMode {
+  return value === "combined" ? "combined" : "single";
 }
 
 function sanitizeSections(raw: unknown): PublicResultSectionOption[] {
@@ -80,7 +98,10 @@ function sanitizeSections(raw: unknown): PublicResultSectionOption[] {
   return items;
 }
 
-function sanitizeClasses(raw: unknown): PublicResultClassOption[] {
+function sanitizeClasses(
+  raw: unknown,
+  fallbackMode: PublicResultMode,
+): PublicResultClassOption[] {
   if (!Array.isArray(raw)) return [];
   const items: PublicResultClassOption[] = [];
 
@@ -90,9 +111,14 @@ function sanitizeClasses(raw: unknown): PublicResultClassOption[] {
     const id = toPositiveInt(obj.id);
     const name = toTrimmedString(obj.name);
     if (id !== null && name !== "") {
+      const classMode =
+        obj.resultMode === "combined" || obj.resultMode === "single"
+          ? obj.resultMode
+          : fallbackMode;
       items.push({
         id,
         name,
+        resultMode: classMode,
         sections: sanitizeSections(obj.sections),
       });
     }
@@ -110,12 +136,14 @@ function sanitizeExams(raw: unknown): PublicResultExamOption[] {
     const obj = entry as RawExam;
     const id = toPositiveInt(obj.id);
     const name = toTrimmedString(obj.name);
-    const classes = sanitizeClasses(obj.classes);
+    const examMode = normalizeResultMode(obj.resultMode);
+    const classes = sanitizeClasses(obj.classes, examMode);
 
     if (id !== null && name !== "" && classes.length > 0) {
       items.push({
         id,
         name,
+        resultMode: examMode,
         startDate:
           typeof obj.startDate === "string" && obj.startDate.trim() !== ""
             ? obj.startDate.trim()
@@ -132,6 +160,46 @@ function sanitizeExams(raw: unknown): PublicResultExamOption[] {
   return items;
 }
 
+function sanitizeSessions(raw: unknown): PublicResultSessionOption[] {
+  if (!Array.isArray(raw)) return [];
+  const sessions: PublicResultSessionOption[] = [];
+
+  for (const entry of raw) {
+    if (!entry || typeof entry !== "object") continue;
+    const obj = entry as RawSession;
+    const id = toPositiveInt(obj.id);
+    const name = toTrimmedString(obj.name);
+    const exams = sanitizeExams(obj.exams);
+    if (id !== null && name !== "" && exams.length > 0) {
+      sessions.push({ id, name, exams });
+    }
+  }
+
+  return sessions;
+}
+
+function sanitizeBranches(raw: unknown): PublicResultBranch[] {
+  if (!Array.isArray(raw)) return [];
+  const branches: PublicResultBranch[] = [];
+
+  for (const entry of raw) {
+    if (!entry || typeof entry !== "object") continue;
+    const obj = entry as RawBranch;
+    const id = toPositiveInt(obj.id);
+    const name = toTrimmedString(obj.name);
+    if (id !== null && name !== "") {
+      // Preserve ALL active branches — including unpublished branches with `sessions: []` (Option 2A)
+      branches.push({
+        id,
+        name,
+        sessions: sanitizeSessions(obj.sessions),
+      });
+    }
+  }
+
+  return branches;
+}
+
 /**
  * Fetch published-only cascading filters for the homepage Dynamic Result Search.
  * Cached via Next.js ISR (`tags: ["results-filters"]`, `revalidate: 300`) so `/`
@@ -146,38 +214,62 @@ export async function getPublicResultFilters(): Promise<PublicResultFiltersData>
     },
   );
 
-  const rawSessions = payload?.data?.sessions;
-  if (!Array.isArray(rawSessions) || rawSessions.length === 0) {
+  if (!payload?.data) {
     return EMPTY_FILTERS;
   }
 
-  const sessions: PublicResultSessionOption[] = [];
-  for (const entry of rawSessions) {
-    if (!entry || typeof entry !== "object") continue;
-    const obj = entry as RawSession;
-    const id = toPositiveInt(obj.id);
-    const name = toTrimmedString(obj.name);
-    const exams = sanitizeExams(obj.exams);
-    if (id !== null && name !== "" && exams.length > 0) {
-      sessions.push({ id, name, exams });
-    }
+  const branches = sanitizeBranches(payload.data.branches);
+
+  if (branches.length > 0) {
+    const rawDefaultBranchId = toPositiveInt(payload.data.defaultBranchId);
+    const resolvedBranch =
+      branches.find((b) => b.id === rawDefaultBranchId) ??
+      branches.find((b) => b.sessions.length > 0) ??
+      branches[0];
+
+    const sessions = resolvedBranch.sessions;
+    const rawDefaultSessionId = toPositiveInt(payload.data.defaultSessionId);
+    const resolvedSession =
+      sessions.find((s) => s.id === rawDefaultSessionId) ??
+      sessions[0] ??
+      null;
+
+    const rawDefaultExamId = toPositiveInt(payload.data.defaultExamId);
+    const resolvedExam = resolvedSession
+      ? (resolvedSession.exams.find((e) => e.id === rawDefaultExamId) ??
+        resolvedSession.exams[0] ??
+        null)
+      : null;
+
+    return {
+      defaultBranchId: resolvedBranch.id,
+      branches,
+      sessions,
+      defaultSessionId: resolvedSession?.id ?? null,
+      defaultExamId: resolvedExam?.id ?? null,
+    };
   }
 
-  if (sessions.length === 0) {
+  // Safe backwards-compatible fallback if legacy backend payload omits `branches[]`
+  const legacySessions = sanitizeSessions(payload.data.sessions);
+  if (legacySessions.length === 0) {
     return EMPTY_FILTERS;
   }
 
-  const rawDefaultSessionId = toPositiveInt(payload?.data?.defaultSessionId);
+  const rawDefaultSessionId = toPositiveInt(payload.data.defaultSessionId);
   const resolvedSession =
-    sessions.find((s) => s.id === rawDefaultSessionId) ?? sessions[0];
+    legacySessions.find((s) => s.id === rawDefaultSessionId) ??
+    legacySessions[0];
 
-  const rawDefaultExamId = toPositiveInt(payload?.data?.defaultExamId);
+  const rawDefaultExamId = toPositiveInt(payload.data.defaultExamId);
   const resolvedExam =
     resolvedSession.exams.find((e) => e.id === rawDefaultExamId) ??
     resolvedSession.exams[0];
 
   return {
-    sessions,
+    defaultBranchId: null,
+    branches: [],
+    sessions: legacySessions,
     defaultSessionId: resolvedSession.id,
     defaultExamId: resolvedExam?.id ?? null,
   };

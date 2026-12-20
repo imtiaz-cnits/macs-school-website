@@ -119,6 +119,13 @@ export const UI_LABELS = {
   resultSearch: {
     badge: { bn: "রিয়েল-টাইম রেজাল্ট পোর্টাল", en: "Real-Time Result Portal" },
     heading: { bn: "ডায়নামিক ফলাফল অনুসন্ধান", en: "Dynamic Result Search" },
+    branchLabel: { bn: "শাখা নির্বাচন করুন", en: "Select Branch" },
+    branchPlaceholder: { bn: "শাখা নির্বাচন করুন...", en: "Select branch..." },
+    combinedBadge: { bn: "সমন্বিত ফলাফল", en: "Combined 3-Terms" },
+    branchEmptyState: {
+      bn: "এই শাখার কোনো পরীক্ষার ফলাফল এখনো প্রকাশিত হয়নি।",
+      en: "No exam results have been published for this branch yet.",
+    },
     classLabel: { bn: "শ্রেণি নির্বাচন করুন", en: "Select Class" },
     classSearchPlaceholder: { bn: "শ্রেণি খুঁজুন...", en: "Search class..." },
     yearLabel: { bn: "শিক্ষাবর্ষ / সাল", en: "Academic Year" },

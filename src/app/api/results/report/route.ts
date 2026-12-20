@@ -79,6 +79,23 @@ export async function POST(request: Request) {
     );
   }
 
+  let branchId: number | null = null;
+  if (raw.branchId !== undefined && raw.branchId !== null && raw.branchId !== "") {
+    const parsedBranch = parsePositiveInt(raw.branchId);
+    if (parsedBranch === null) {
+      return applyPrivateNoStoreHeaders(
+        NextResponse.json(
+          {
+            error: "Please select a valid branch.",
+            code: "WEBSITE_API_VALIDATION_ERROR",
+          },
+          { status: 422 },
+        ),
+      );
+    }
+    branchId = parsedBranch;
+  }
+
   const sessionYearId = parsePositiveInt(raw.sessionYearId);
   const examId = parsePositiveInt(raw.examId);
   const classId = parsePositiveInt(raw.classId);
@@ -128,6 +145,7 @@ export async function POST(request: Request) {
     method: "POST",
     path: "/api/v1/website/results/report-pdf",
     body: {
+      ...(branchId !== null ? { branchId } : {}),
       sessionYearId,
       examId,
       classId,
@@ -166,6 +184,18 @@ export async function POST(request: Request) {
     }
 
     if (upstream.status === 422) {
+      if (upstream.errorCode === "RESULT_BRANCH_REQUIRED") {
+        return applyPrivateNoStoreHeaders(
+          NextResponse.json(
+            {
+              error: "Please select a branch to view this result.",
+              code: "RESULT_BRANCH_REQUIRED",
+            },
+            { status: 422 },
+          ),
+        );
+      }
+
       return applyPrivateNoStoreHeaders(
         NextResponse.json(
           {
@@ -202,9 +232,20 @@ export async function POST(request: Request) {
     );
   }
 
+  const rawResultMode = (upstream.response.headers.get("x-result-mode") ?? "")
+    .trim()
+    .toLowerCase();
+  const resultMode: "single" | "combined" =
+    rawResultMode === "combined" ? "combined" : "single";
+
+  const fallbackFilename =
+    resultMode === "combined"
+      ? `progress-report-combined-3terms-${identifier}.pdf`
+      : `MACS_Progress_Report_${identifier}.pdf`;
+
   const safeFilename = sanitizePdfFilename(
     upstream.response.headers.get("content-disposition"),
-    `MACS_Progress_Report_${identifier}.pdf`,
+    fallbackFilename,
   );
 
   const responseHeaders = new Headers({
@@ -213,6 +254,7 @@ export async function POST(request: Request) {
     "Cache-Control": PRIVATE_NO_STORE_CACHE_CONTROL,
     Pragma: "no-cache",
     "X-Content-Type-Options": "nosniff",
+    "X-Result-Mode": resultMode,
   });
 
   const contentLength = upstream.response.headers.get("content-length");
