@@ -69,8 +69,13 @@ const LANG_STORAGE_KEY = "macs_site_language";
 /**
  * Dynamically binds the active Primary (Heading) and Secondary (Body) fonts
  * on the root <html> element whenever the site language changes:
- * - English ("en"): Primary = Geologica, Secondary = Google Sans
- * - Bangla  ("bn"): Primary = Shadhinata 2.0, Secondary = Noto Sans Bengali
+ * - English ("en"): Primary = Geologica (+ Shadhinata 2.0 for Bangla glyphs), Secondary = Google Sans
+ * - Bangla  ("bn"): Primary = Geologica (Latin) + Shadhinata 2.0 (Bangla), Secondary = Noto Sans Bengali
+ *
+ * Keeping Geologica before Shadhinata 2.0 ensures English letters inside mixed
+ * Bangla/English headings & buttons always render in Geologica rather than
+ * Shadhinata's built-in Latin glyphs, while all Bangla glyphs (U+0964–U+09FA)
+ * render exclusively in Shadhinata 2.0.
  */
 function syncDocumentLanguageFonts(lang: Language) {
   const root = document.documentElement;
@@ -78,7 +83,7 @@ function syncDocumentLanguageFonts(lang: Language) {
   if (lang === "en") {
     root.style.setProperty(
       "--macs-font-primary",
-      "var(--font-geologica), var(--font-google-sans), sans-serif",
+      "var(--font-geologica), var(--font-google-sans), var(--font-shadhinata), sans-serif",
     );
     root.style.setProperty(
       "--macs-font-secondary",
@@ -87,7 +92,7 @@ function syncDocumentLanguageFonts(lang: Language) {
   } else {
     root.style.setProperty(
       "--macs-font-primary",
-      "var(--font-shadhinata), var(--font-geologica), sans-serif",
+      "var(--font-geologica), var(--font-shadhinata), sans-serif",
     );
     root.style.setProperty(
       "--macs-font-secondary",
