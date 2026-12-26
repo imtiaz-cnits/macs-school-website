@@ -48,7 +48,8 @@ interface SiteUIContextValue {
   closeInfoModal: () => void;
 
   galleryModalIndex: number | null;
-  openGalleryModal: (index: number) => void;
+  galleryInitialSlide: number;
+  openGalleryModal: (index: number, initialSlide?: number) => void;
   closeGalleryModal: () => void;
 
   activeDownloadCategory: DownloadCategory | null;
@@ -122,6 +123,7 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
   const [galleryModalIndex, setGalleryModalIndex] = useState<number | null>(
     null,
   );
+  const [galleryInitialSlide, setGalleryInitialSlide] = useState<number>(0);
   const [activeDownloadCategory, setActiveDownloadCategory] =
     useState<DownloadCategory | null>(null);
 
@@ -284,10 +286,14 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
   }, []);
   const closeInfoModal = useCallback(() => setInfoModal(null), []);
 
-  const openGalleryModal = useCallback((index: number) => {
+  const openGalleryModal = useCallback((index: number, initialSlide = 0) => {
+    setGalleryInitialSlide(initialSlide);
     setGalleryModalIndex(index);
   }, []);
-  const closeGalleryModal = useCallback(() => setGalleryModalIndex(null), []);
+  const closeGalleryModal = useCallback(() => {
+    setGalleryModalIndex(null);
+    setGalleryInitialSlide(0);
+  }, []);
 
   const openDownloadCategoryModal = useCallback((category: DownloadCategory) => {
     setActiveDownloadCategory(category);
@@ -321,6 +327,7 @@ export function SiteUIProvider({ children }: { children: ReactNode }) {
         openInfoModal,
         closeInfoModal,
         galleryModalIndex,
+        galleryInitialSlide,
         openGalleryModal,
         closeGalleryModal,
         activeDownloadCategory,

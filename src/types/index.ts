@@ -172,6 +172,22 @@ export interface LeadershipProfile {
   photoUrl?: string;
 }
 
+export interface GalleryMediaSlide {
+  id: string;
+  type: Exclude<GalleryCategory, "all">;
+  title: LocalizedText;
+  description: LocalizedText;
+  eventTag: LocalizedText;
+  date?: LocalizedText;
+  time?: LocalizedText;
+  location?: LocalizedText;
+  duration?: LocalizedText;
+  bg?: string;
+  icon?: "atom" | "book-open-check" | "building-2" | "play-circle";
+  mediaUrl?: string;
+  videoUrl?: string;
+}
+
 export interface GalleryItem {
   id: string;
   title: LocalizedText;
@@ -186,6 +202,8 @@ export interface GalleryItem {
   icon: "atom" | "book-open-check" | "building-2" | "play-circle";
   duration?: LocalizedText;
   mediaUrl?: string;
+  videoUrl?: string;
+  slides?: GalleryMediaSlide[];
 }
 
 export interface DownloadSubItem {

@@ -163,6 +163,8 @@ export const UI_LABELS = {
     tabAll: { bn: "সব দৃশ্যাবলী", en: "All Media" },
     tabPhoto: { bn: "ছবিঘর", en: "Photos" },
     tabVideo: { bn: "ভিডিও", en: "Videos" },
+    viewAll: { bn: "সবগুলো দেখুন", en: "View All" },
+    showLess: { bn: "কম দেখুন", en: "Show Less" },
   },
   downloads: {
     heading: {
@@ -1555,6 +1557,60 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     },
     bg: "from-slate-800 to-emerald-brand-900",
     icon: "atom",
+    slides: [
+      {
+        id: "gal-olympiad-1",
+        type: "photo",
+        title: {
+          bn: "৪১ সায়েন্স অলিম্পিয়াড প্রাইজ গিভিং সেরিমনি",
+          en: "41 Science Olympiad Prize Giving Ceremony",
+        },
+        description: {
+          bn: "৪১তম বিজ্ঞান অলিম্পিয়াডে কৃতিত্বপূর্ণ সাফল্য অর্জনকারী ম্যাকস স্কুল এন্ড কলেজের মেধাবী শিক্ষার্থীদের মাঝে ক্রেস্ট, সনদপত্র ও পুরস্কার বিতরণ অনুষ্ঠান।",
+          en: "Prize distribution ceremony honoring talented MACS School & College students with crests and certificates at the 41st Science Olympiad.",
+        },
+        eventTag: { bn: "বিজ্ঞান অলিম্পিয়াড", en: "Science Olympiad" },
+        date: { bn: "১৮ নভেম্বর ২০২৫", en: "18 Nov 2025" },
+        time: { bn: "সকাল ১০:৩০ মি.", en: "10:30 AM" },
+        bg: "from-slate-800 to-emerald-brand-900",
+        icon: "atom",
+      },
+      {
+        id: "gal-olympiad-2",
+        type: "photo",
+        title: {
+          bn: "বিজ্ঞান প্রজেক্ট প্রদর্শনী ও মূল্যায়ন পর্ব",
+          en: "Science Project Exhibition & Judging",
+        },
+        description: {
+          bn: "ক্ষুদে বিজ্ঞানীদের তৈরি উদ্ভাবনী প্রজেক্ট পর্যবেক্ষণ করছেন বিচারকমণ্ডলী ও শিক্ষকবৃন্দ।",
+          en: "Judges and faculty members evaluating innovative projects presented by young student scientists.",
+        },
+        eventTag: { bn: "প্রজেক্ট প্রদর্শনী", en: "Project Showcase" },
+        date: { bn: "১৮ নভেম্বর ২০২৫", en: "18 Nov 2025" },
+        time: { bn: "সকাল ১১:১৫ মি.", en: "11:15 AM" },
+        bg: "from-teal-900 to-emerald-brand-800",
+        icon: "atom",
+      },
+      {
+        id: "gal-olympiad-3",
+        type: "video",
+        title: {
+          bn: "অলিম্পিয়াড পুরস্কার বিতরণের হাইলাইট ভিডিও",
+          en: "Olympiad Award Ceremony Highlight Video",
+        },
+        description: {
+          bn: "কৃতি শিক্ষার্থীদের হাতে ক্রেস্ট তুলে দেওয়ার মুহূর্ত ও অতিথিদের অনুপ্রেরণামূলক বক্তব্যের সংক্ষিপ্ত ভিডিও ক্লিপ।",
+          en: "Short highlight reel capturing award moments and inspiring speeches from guests and teachers.",
+        },
+        eventTag: { bn: "হাইলাইট ভিডিও", en: "Highlight Video" },
+        date: { bn: "১৮ নভেম্বর ২০২৫", en: "18 Nov 2025" },
+        time: { bn: "দুপুর ১২:০০ মি.", en: "12:00 PM" },
+        duration: { bn: "০২:৪৫ মিনিট", en: "02:45 min" },
+        bg: "from-emerald-brand-950 to-slate-900",
+        icon: "play-circle",
+      },
+    ],
   },
   {
     id: "gal-books",
@@ -1574,6 +1630,39 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     },
     bg: "from-amber-brand-600 to-orange-700",
     icon: "book-open-check",
+    slides: [
+      {
+        id: "gal-books-1",
+        type: "photo",
+        title: { bn: "বুক গিভিং সেরিমনি", en: "Book Giving Ceremony" },
+        description: {
+          bn: "নতুন শিক্ষাবর্ষের প্রথম দিনে শিক্ষার্থীদের হাতে নতুন পাঠ্যপুস্তক তুলে দেওয়ার আনন্দঘন বই উৎসব অনুষ্ঠান।",
+          en: "Joyful textbook festival handing over brand new curriculum books to students on the opening day of the academic session.",
+        },
+        eventTag: { bn: "পাঠ্যপুস্তক উৎসব", en: "Book Festival" },
+        date: { bn: "০১ জানুয়ারি ২০২৫", en: "01 Jan 2025" },
+        time: { bn: "সকাল ০৯:০০ মি.", en: "09:00 AM" },
+        bg: "from-amber-brand-600 to-orange-700",
+        icon: "book-open-check",
+      },
+      {
+        id: "gal-books-2",
+        type: "photo",
+        title: {
+          bn: "প্রাথমিক শাখার শিক্ষার্থীদের নতুন বই গ্রহণ",
+          en: "Primary Wing Students Receiving Textbooks",
+        },
+        description: {
+          bn: "নতুন বই হাতে প্লে থেকে পঞ্চম শ্রেণির শিক্ষার্থীদের উচ্ছ্বসিত গ্রুপ ছবি ও শুভেচ্ছা বিনিময়।",
+          en: "Joyful group moments as Play to Class 5 students receive their new books for the academic year.",
+        },
+        eventTag: { bn: "প্রাথমিক শাখা", en: "Primary Wing" },
+        date: { bn: "০১ জানুয়ারি ২০২৫", en: "01 Jan 2025" },
+        time: { bn: "সকাল ১০:০০ মি.", en: "10:00 AM" },
+        bg: "from-orange-700 to-amber-brand-800",
+        icon: "book-open-check",
+      },
+    ],
   },
   {
     id: "gal-auditorium",
@@ -1593,6 +1682,40 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     },
     bg: "from-emerald-brand-800 to-teal-700",
     icon: "building-2",
+    slides: [
+      {
+        id: "gal-auditorium-1",
+        type: "photo",
+        title: { bn: "ম্যাকস অডিটোরিয়াম অ্যাসেম্বলি", en: "MACS Auditorium Assembly" },
+        description: {
+          bn: "জাতীয় সংগীত, শপথ পাঠ ও নৈতিক শিক্ষামূলক আলোচনাসহ ম্যাকস অডিটোরিয়ামে অনুষ্ঠিত নিয়মিত শিক্ষার্থী সমাবেশ।",
+          en: "Regular student assembly held in the MACS Auditorium featuring the national anthem, oath taking, and moral guidance.",
+        },
+        eventTag: { bn: "ম্যাকস অডিটোরিয়াম", en: "MACS Auditorium" },
+        date: { bn: "১২ অক্টোবর ২০২৫", en: "12 Oct 2025" },
+        time: { bn: "সকাল ০৮:১৫ মি.", en: "08:15 AM" },
+        bg: "from-emerald-brand-800 to-teal-700",
+        icon: "building-2",
+      },
+      {
+        id: "gal-auditorium-2",
+        type: "video",
+        title: {
+          bn: "সমাবেশে শপথ পাঠ ও প্রিন্সিপালের বক্তব্য",
+          en: "Oath Taking & Principal's Address",
+        },
+        description: {
+          bn: "শিক্ষার্থীদের শৃঙ্খলা ও নৈতিক মূল্যবোধ বিষয়ে প্রিন্সিপাল মহোদয়ের দিকনির্দেশনামূলক বক্তব্যের ভিডিও।",
+          en: "Video highlight of the morning oath taking and Principal's guidance on discipline and values.",
+        },
+        eventTag: { bn: "সমাবেশ ভিডিও", en: "Assembly Video" },
+        date: { bn: "১২ অক্টোবর ২০২৫", en: "12 Oct 2025" },
+        time: { bn: "সকাল ০৮:৪০ মি.", en: "08:40 AM" },
+        duration: { bn: "০৩:১৫ মিনিট", en: "03:15 min" },
+        bg: "from-emerald-brand-950 to-teal-900",
+        icon: "play-circle",
+      },
+    ],
   },
   {
     id: "gal-sports",
@@ -1619,6 +1742,64 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     duration: { bn: "০৪:৩৫ মিনিট", en: "04:35 min" },
     bg: "from-emerald-brand-950 to-indigo-900",
     icon: "play-circle",
+    slides: [
+      {
+        id: "gal-sports-1",
+        type: "video",
+        title: {
+          bn: "অ্যানুয়াল স্পোর্টস এন্ড কালচারাল ইভেন্ট",
+          en: "Annual Sports & Cultural Event",
+        },
+        description: {
+          bn: "বার্ষিক ক্রীড়া প্রতিযোগিতা, কুচকাওয়াজ, যেমন খুশি তেমন সাজো এবং শিক্ষার্থীদের মনোজ্ঞ সাংস্কৃতিক পরিবেশনার হাইলাইট ভিডিও।",
+          en: "Highlight video of annual athletics, parade march-past, creative competitions, and student cultural performances.",
+        },
+        eventTag: {
+          bn: "বার্ষিক ক্রীড়া ও সাংস্কৃতিক অনুষ্ঠান",
+          en: "Annual Sports & Culture",
+        },
+        date: { bn: "২২ ফেব্রুয়ারি ২০২৫", en: "22 Feb 2025" },
+        time: { bn: "বিকাল ০৩:০০ মি.", en: "03:00 PM" },
+        duration: { bn: "০৪:৩৫ মিনিট", en: "04:35 min" },
+        bg: "from-emerald-brand-950 to-indigo-900",
+        icon: "play-circle",
+      },
+      {
+        id: "gal-sports-2",
+        type: "photo",
+        title: {
+          bn: "বার্ষিক ক্রীড়া কুচকাওয়াজ ও মশাল প্রজ্বালন",
+          en: "Annual Sports Parade & Torch Lighting",
+        },
+        description: {
+          bn: "উদ্বোধনী পর্বে শিক্ষার্থীদের সুশৃঙ্খল কুচকাওয়াজ ও জাতীয় পতাকা উত্তোলন।",
+          en: "Students presenting a disciplined march-past parade during the opening ceremony.",
+        },
+        eventTag: { bn: "ক্রীড়া উদ্বোধন", en: "Sports Opening" },
+        date: { bn: "২২ ফেব্রুয়ারি ২০২৫", en: "22 Feb 2025" },
+        time: { bn: "বিকাল ০৩:২০ মি.", en: "03:20 PM" },
+        bg: "from-indigo-900 to-emerald-brand-900",
+        icon: "building-2",
+      },
+      {
+        id: "gal-sports-3",
+        type: "video",
+        title: {
+          bn: "সাংস্কৃতিক পরিবেশনা ও পুরস্কার বিতরণী",
+          en: "Cultural Performances & Prize Distribution",
+        },
+        description: {
+          bn: "সংগীত, নৃত্য ও আবৃত্তিসহ বিজয়ী শিক্ষার্থীদের হাতে ট্রফি তুলে দেওয়ার ভিডিও।",
+          en: "Video showcasing student music, dance, recitation, and championship trophy presentation.",
+        },
+        eventTag: { bn: "সাংস্কৃতিক পর্ব", en: "Cultural Segment" },
+        date: { bn: "২২ ফেব্রুয়ারি ২০২৫", en: "22 Feb 2025" },
+        time: { bn: "বিকাল ০৪:৪৫ মি.", en: "04:45 PM" },
+        duration: { bn: "০৩:৫০ মিনিট", en: "03:50 min" },
+        bg: "from-slate-900 to-indigo-950",
+        icon: "play-circle",
+      },
+    ],
   },
 ];
 
